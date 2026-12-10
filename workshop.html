@@ -16,7 +16,7 @@
       <nav class="nav-links" aria-label="Primary navigation">
         <a href="index.html">Overview</a>
         <a class="active" href="workshop.html">Part I: Workshop Learnings</a>
-        <a href="project.html">Part II: Group Project</a>
+        <a href="project.html">Part II: Team Magenta Project</a>
         <button id="themeToggle" class="theme-btn" type="button">Dark Mode</button>
       </nav>
     </div>
@@ -25,279 +25,403 @@
   <main>
     <section class="hero">
       <div class="container">
-        <span class="eyebrow">Part I · Workshop Learnings</span>
-        <h1>7-Day Workshop Journal &amp; Technical Takeaways</h1>
+        <span class="eyebrow">Part I · Workshop Learnings · As of 10 December 2026</span>
+        <h1>Design as Problem Solving — Seven-Day Learning Journal</h1>
         <p class="lead">
-          Structured learning notes across Makerspace fabrication tracks (DIY Electronics, CAD &amp; 3D Printing, Laser Cutter, CNC Router, Hand &amp; Power Tools) and Design Thinking methodology (Empathize, Define, Ideate, Prototype, Systems Thinking, and User Testing).
+          Standalone learning documentation from the seven-day residential Faculty Development Programme organised by <strong>Maker Bhavan Foundation</strong> at the <strong>IIT Delhi Makerspace</strong> (5–11 December 2026). Every claim cites its source ID and separates brochure plans, participant notes, session transcripts, and proposed institutional applications.
         </p>
+        <div class="hero-actions">
+          <a class="btn" href="IITD_Workshop_Learning.md">Download / View Markdown</a>
+          <a class="btn" href="project.html">Part II: Team Magenta Case Study →</a>
+        </div>
       </div>
     </section>
 
     <section class="section">
-      <div class="container">
-        <h2 class="section-title">Core Skill Pillars</h2>
-        <p class="section-subtitle">Key technical and design capabilities covered across the 7 days.</p>
+      <div class="container doc-layout">
+        <aside class="toc" aria-label="Workshop sections">
+          <div class="toc-title">Contents</div>
+          <a href="#context">1. Programme &amp; Context</a>
+          <a href="#journal">2. Seven-Day Journal</a>
+          <a href="#methods">3. Cross-Cutting Methods</a>
+          <a href="#sanjivani">4. Sanjivani Tinkerers’ Lab</a>
+          <a href="#register">5. Source &amp; Gap Register</a>
+        </aside>
 
-        <div class="grid-3" style="margin-bottom: 2.25rem;">
-          <div class="card">
-            <span class="part-tag tag-red">Makerspace</span>
-            <h3>DIY Electronics</h3>
-            <p>Microcontrollers, sensors, actuators, breadboarding, power budgeting, and safe circuit debugging.</p>
-          </div>
-          <div class="card">
-            <span class="part-tag tag-red">Makerspace</span>
-            <h3>CAD &amp; 3D Printing</h3>
-            <p>2D/3D parametric modeling, tolerances, slicing parameters, supports, and rapid additive prototyping.</p>
-          </div>
-          <div class="card">
-            <span class="part-tag tag-red">Makerspace</span>
-            <h3>Laser, CNC &amp; Power Tools</h3>
-            <p>2D vector cutting/engraving, CNC routing toolpaths, and safe workshop fabrication with hand/power tools.</p>
-          </div>
-          <div class="card">
-            <span class="part-tag tag-blue">Design Thinking</span>
-            <h3>Empathize &amp; Define</h3>
-            <p>User observation, interviewing for real human needs, and framing actionable problem statements (JK).</p>
-          </div>
-          <div class="card">
-            <span class="part-tag tag-teal">Design Thinking</span>
-            <h3>Ideate &amp; Low-Fi Prototyping</h3>
-            <p>Divergent/convergent ideation (SV) and physical, digital, communication, and behavioural prototypes (PK).</p>
-          </div>
-          <div class="card">
-            <span class="part-tag tag-amber">Systems &amp; Delivery</span>
-            <h3>Systems, Spiral Dev &amp; Testing</h3>
-            <p>Systems thinking, high-fidelity iteration, project management (JD), innovation (PVMR), poster making (TS), and user testing.</p>
-          </div>
-        </div>
+        <div class="doc-content">
+          <!-- 1. Context -->
+          <section id="context" class="doc-section">
+            <span class="part-tag tag-red">1 · Programme &amp; Participant Context</span>
+            <h2>Programme Context</h2>
+            <p>
+              The programme <strong>Design as Problem Solving</strong> is a seven-day residential Faculty Development Programme hosted at <strong>IIT Delhi</strong> (venue: <strong>IIT Delhi Makerspace</strong>) and organised by the <strong>Maker Bhavan Foundation (MBF)</strong> <span class="cite">L-S1</span>. MBF runs this programme so faculty experience hands-on engineering, design thinking, and digital fabrication themselves and bring studio-style, user-centered project courses back to their home institutions <span class="cite">L-S1</span>.
+            </p>
+            <div class="meta-grid">
+              <div class="meta-item">
+                <div class="meta-label">Participant</div>
+                <div class="meta-value">Dr. Kiran N. Wakchaure</div>
+              </div>
+              <div class="meta-item">
+                <div class="meta-label">Institution</div>
+                <div class="meta-value">Sanjivani University</div>
+              </div>
+              <div class="meta-item">
+                <div class="meta-label">Dates &amp; Cutoff</div>
+                <div class="meta-value">5–11 Dec 2026 (as of 10 Dec 2026)</div>
+              </div>
+              <div class="meta-item">
+                <div class="meta-label">Format</div>
+                <div class="meta-value">7-day residential; 2 rotating Makerspace groups (~20 each)</div>
+              </div>
+            </div>
+            <div class="callout" style="margin-top: 1rem;">
+              <strong>Evidence Hygiene Note:</strong> This document distinguishes <em>brochure / schedule plans</em> (<span class="cite">L-S1</span>, schedule PDF), <em>participant notes</em> (<span class="cite">L-C5</span>, <span class="cite">L-C6</span>), <em>transcript / chat-supported content</em> (<span class="cite">L-C1</span>–<span class="cite">L-C4B</span>, <span class="cite">L-S2</span>–<span class="cite">L-S4</span>), and <em>proposed applications</em>. Day 7 and unrecorded Makerspace observations remain explicit placeholders. For the full design case study, see <a href="project.html">Part II: Team Magenta Project</a>.
+            </div>
+          </section>
 
-        <h2 class="section-title">Day-by-Day Learnings (Days 1–7)</h2>
-        <p class="section-subtitle">Filter by track or review all 7 days in sequence. Add your personal observations, photos, and code/CAD links under each day's notes box.</p>
+          <!-- 2. Seven-Day Journal -->
+          <section id="journal" class="doc-section">
+            <span class="part-tag tag-red">2 · Seven-Day Learning Journal</span>
+            <h2>Day-by-Day Learnings (Days 1–7)</h2>
+            <p>Filter days by evidence type or phase:</p>
 
-        <div class="filter-bar" role="group" aria-label="Filter workshop days">
-          <button class="filter-pill active" data-filter="all" type="button">All Days (1–7)</button>
-          <button class="filter-pill" data-filter="makerspace" type="button">Makerspace Foundations</button>
-          <button class="filter-pill" data-filter="design" type="button">Design Thinking</button>
-          <button class="filter-pill" data-filter="project-build" type="button">Project Prototyping &amp; Testing</button>
-        </div>
+            <div class="filter-bar" role="group" aria-label="Filter workshop days">
+              <button class="filter-pill active" data-filter="all" type="button">All Days (1–7)</button>
+              <button class="filter-pill" data-filter="documented" type="button">Session Notes / Transcripts</button>
+              <button class="filter-pill" data-filter="plan-only" type="button">Plan / Placeholder</button>
+              <button class="filter-pill" data-filter="makerspace" type="button">Makerspace Days</button>
+            </div>
 
-        <div class="day-list">
-          <!-- Day 1 -->
-          <article class="day-card" data-category="makerspace">
-            <div class="day-header">
-              <div>
-                <div class="day-meta">
-                  <span class="day-num">Day 1</span>
-                  <span class="day-date">5th December, Saturday</span>
+            <div class="day-list">
+              <!-- Day 1 -->
+              <article class="day-card" data-category="plan-only makerspace">
+                <div class="day-header">
+                  <div>
+                    <div class="day-meta">
+                      <span class="day-num">Day 1</span>
+                      <span class="day-date">5 December 2026 (Saturday)</span>
+                      <span class="status-badge status-gap">Plan Only + Delay Note</span>
+                    </div>
+                    <h3 style="margin: 0.45rem 0 0;">Makerspace Foundations I <span class="cite">L-S1</span></h3>
+                  </div>
                 </div>
-                <h3 style="margin: 0.45rem 0 0;">Theme: Makerspace Foundations I</h3>
-              </div>
-              <span class="part-tag tag-red">Makerspace</span>
-            </div>
-            <div class="sessions-grid">
-              <div class="session-box">
-                <div class="session-time">Session 1 · 10 am – 1 pm</div>
-                <div class="session-title">DIY Electronics (Makerspace)</div>
-              </div>
-              <div class="session-box">
-                <div class="session-time">Session 2 · 2 pm – 5 pm</div>
-                <div class="session-title">CAD — 2D/3D Design &amp; 3D Printing (Makerspace)</div>
-              </div>
-            </div>
-            <div class="notes-box">
-              <strong>Key Learnings &amp; Reflections</strong>
-              <ul>
-                <li><em>DIY Electronics:</em> Add notes on circuits, microcontrollers/sensors practiced, and troubleshooting tips.</li>
-                <li><em>CAD &amp; 3D Printing:</em> Add notes on 2D/3D CAD workflow, tolerances, print settings, and part design.</li>
-              </ul>
-            </div>
-          </article>
-
-          <!-- Day 2 -->
-          <article class="day-card" data-category="design">
-            <div class="day-header">
-              <div>
-                <div class="day-meta">
-                  <span class="day-num">Day 2</span>
-                  <span class="day-date">6th December, Sunday</span>
+                <div class="sessions-grid">
+                  <div class="session-box">
+                    <div class="session-time">Schedule PDF · Session 1 (10 am – 1 pm)</div>
+                    <div class="session-title">DIY Electronics (Makerspace)</div>
+                  </div>
+                  <div class="session-box">
+                    <div class="session-time">Schedule PDF · Session 2 (2 pm – 5 pm)</div>
+                    <div class="session-title">CAD — 2D/3D Design &amp; 3D Printing (Makerspace)</div>
+                  </div>
                 </div>
-                <h3 style="margin: 0.45rem 0 0;">Theme: Design as Problem Solving · Empathize · Define</h3>
-              </div>
-              <span class="part-tag tag-blue">Design Thinking</span>
-            </div>
-            <div class="sessions-grid">
-              <div class="session-box">
-                <div class="session-time">Session 1 · 10 am – 1 pm</div>
-                <div class="session-title">Empathize — Understanding Real Human Needs (JK)</div>
-              </div>
-              <div class="session-box">
-                <div class="session-time">Session 2 · 2 pm – 5 pm</div>
-                <div class="session-title">Define — Framing the Right Problem (JK)</div>
-              </div>
-            </div>
-            <div class="notes-box">
-              <strong>Key Learnings &amp; Reflections</strong>
-              <ul>
-                <li><em>Empathize (JK):</em> Add insights on user interviews, field observation, and uncovering latent needs without jumping to solutions.</li>
-                <li><em>Define (JK):</em> Add notes on synthesizing insights into a clear, actionable problem framing.</li>
-              </ul>
-            </div>
-          </article>
-
-          <!-- Day 3 -->
-          <article class="day-card" data-category="makerspace">
-            <div class="day-header">
-              <div>
-                <div class="day-meta">
-                  <span class="day-num">Day 3</span>
-                  <span class="day-date">7th December, Monday</span>
+                <div class="notes-box">
+                  <strong>Planned Content &amp; Recorded Context</strong>
+                  <ul>
+                    <li><strong>Brochure Plan (Days 1–2 combined):</strong> Hand and power tools, laser cutting, CNC routing, DIY electronics, CAD and 3D printing; build a simple integrated product <span class="cite">L-S1</span>.</li>
+                    <li><strong>Recorded Chat Note:</strong> On 5 December, a four-hour train delay and expected late arrival were reported (naming Dr. Kiran Wakchaure and Dr. Vasudev Senger); Day 1 workshop attendance details remain unconfirmed <span class="cite">L-C1</span>.</li>
+                  </ul>
                 </div>
-                <h3 style="margin: 0.45rem 0 0;">Theme: Makerspace Foundations II</h3>
-              </div>
-              <span class="part-tag tag-red">Makerspace</span>
-            </div>
-            <div class="sessions-grid">
-              <div class="session-box">
-                <div class="session-time">Session 1 · 10 am – 1 pm</div>
-                <div class="session-title">Laser Cutter · CNC Router · Hand &amp; Power Tools (Makerspace)</div>
-              </div>
-              <div class="session-box">
-                <div class="session-time">Session 2 · 2 pm – 5 pm</div>
-                <div class="session-title">Building an Integrated Product (Makerspace)</div>
-              </div>
-            </div>
-            <div class="notes-box">
-              <strong>Key Learnings &amp; Reflections</strong>
-              <ul>
-                <li><em>Fabrication Tools:</em> Document kerf compensation, material settings for laser cutting, CNC workflow, and workshop safety practices.</li>
-                <li><em>Integrated Product:</em> Document how mechanical structure, fabrication methods, and electronics came together in the mini-build.</li>
-              </ul>
-            </div>
-          </article>
-
-          <!-- Day 4 -->
-          <article class="day-card" data-category="design">
-            <div class="day-header">
-              <div>
-                <div class="day-meta">
-                  <span class="day-num">Day 4</span>
-                  <span class="day-date">8th December, Tuesday</span>
+                <div class="gap-box">
+                  <strong>Open Gaps:</strong> Daily Makerspace facilitator names, specific activities completed, and participant observations for Day 1 are not yet recorded <span class="cite">L-S1, L-C1</span>.
                 </div>
-                <h3 style="margin: 0.45rem 0 0;">Theme: Ideate · Prototyping</h3>
-              </div>
-              <span class="part-tag tag-teal">Ideation &amp; Low-Fi</span>
-            </div>
-            <div class="sessions-grid">
-              <div class="session-box">
-                <div class="session-time">Session 1 · 10 am – 1 pm</div>
-                <div class="session-title">Ideation — Generating and Selecting Ideas (SV)</div>
-              </div>
-              <div class="session-box">
-                <div class="session-time">Session 2 · 2 pm – 5 pm</div>
-                <div class="session-title">Low-Fidelity Prototyping — Physical · Digital · Communication · Behaviour (PK)</div>
-              </div>
-            </div>
-            <div class="notes-box">
-              <strong>Key Learnings &amp; Reflections</strong>
-              <ul>
-                <li><em>Ideation (SV):</em> Notes on divergent brainstorming techniques and criteria/matrices used to down-select concepts.</li>
-                <li><em>Low-Fi Prototyping (PK):</em> Notes on rapid prototyping across Physical, Digital, Communication, and Behaviour dimensions to test assumptions cheaply.</li>
-              </ul>
-            </div>
-          </article>
+              </article>
 
-          <!-- Day 5 -->
-          <article class="day-card" data-category="design project-build">
-            <div class="day-header">
-              <div>
-                <div class="day-meta">
-                  <span class="day-num">Day 5</span>
-                  <span class="day-date">9th December, Wednesday</span>
+              <!-- Day 2 -->
+              <article class="day-card" data-category="documented">
+                <div class="day-header">
+                  <div>
+                    <div class="day-meta">
+                      <span class="day-num">Day 2</span>
+                      <span class="day-date">6 December 2026 (Sunday)</span>
+                      <span class="status-badge status-doc">Chat Documented + Plan</span>
+                    </div>
+                    <h3 style="margin: 0.45rem 0 0;">Design as Problem Solving · Empathize · Define</h3>
+                  </div>
                 </div>
-                <h3 style="margin: 0.45rem 0 0;">Theme: Prototyping · Think in Systems</h3>
-              </div>
-              <span class="part-tag tag-amber">Systems &amp; High-Fi</span>
-            </div>
-            <div class="sessions-grid">
-              <div class="session-box">
-                <div class="session-time">Session 1 · 10 am – 1 pm</div>
-                <div class="session-title">Prototyping for the Project (JD, Makerspace)</div>
-              </div>
-              <div class="session-box">
-                <div class="session-time">Session 2 · 2 pm – 5 pm</div>
-                <div class="session-title">Think in Systems, High-Fidelity Prototyping · Innovation &amp; Spiral Development · Project Management (JD)</div>
-              </div>
-            </div>
-            <div class="notes-box">
-              <strong>Key Learnings &amp; Reflections</strong>
-              <ul>
-                <li><em>Systems Thinking (JD):</em> Mapping subsystem interactions, failure modes, and feedback loops.</li>
-                <li><em>Spiral Development &amp; Project Management:</em> Iterative build-test cycles, milestone planning, and transitioning from low-fi to high-fi.</li>
-              </ul>
-            </div>
-          </article>
+                <div class="sessions-grid">
+                  <div class="session-box">
+                    <div class="session-time">Documented Session · Prof. Jyoti Kumar (JK)</div>
+                    <div class="session-title">Design as Problem Solving — Empathize &amp; Define <span class="cite">L-C2</span></div>
+                  </div>
+                  <div class="session-box">
+                    <div class="session-time">Schedule PDF (10 am – 1 pm &amp; 2 pm – 5 pm)</div>
+                    <div class="session-title">Empathize — Real Human Needs (JK) · Define — Framing the Right Problem (JK)</div>
+                  </div>
+                </div>
+                <div class="notes-box">
+                  <strong>Key Learnings <span class="cite">L-C2</span></strong>
+                  <ul>
+                    <li>Frame problems around users and contexts; remove preselected/assumed solutions from the brief (e.g., start with a person confronting polluted air before choosing an intervention such as a mask) <span class="cite">L-C2</span>.</li>
+                    <li>Use interviews and observation to uncover latent needs, and represent evidence through personas, journeys, scenarios, and empathy maps <span class="cite">L-C2</span>.</li>
+                    <li>Recognize <em>well-defined</em>, <em>ill-defined</em>, and <em>wicked</em> problems, and match investigation and framing to problem uncertainty <span class="cite">L-C2</span>.</li>
+                    <li>Generate alternatives, build tangible prototypes, and practice <em>make-then-reflect</em> to see what a build reveals <span class="cite">L-C2</span>.</li>
+                    <li><em>Recovered discussion themes (no verbatim transcript):</em> science of the artificial, imagination, design vs. technology, Double Diamond, analysis → creativity → decision → implementation, bounded rationality, satisficing, documentation, and AI <span class="cite">L-C2</span>.</li>
+                  </ul>
+                </div>
+                <div class="gap-box">
+                  <strong>Open Gaps:</strong> Makerspace activities actually completed during Days 1–2 and full session transcript <span class="cite">L-S1, L-C2</span>.
+                </div>
+              </article>
 
-          <!-- Day 6 -->
-          <article class="day-card" data-category="project-build">
-            <div class="day-header">
-              <div>
-                <div class="day-meta">
-                  <span class="day-num">Day 6</span>
-                  <span class="day-date">10th December, Thursday</span>
+              <!-- Day 3 -->
+              <article class="day-card" data-category="plan-only makerspace">
+                <div class="day-header">
+                  <div>
+                    <div class="day-meta">
+                      <span class="day-num">Day 3</span>
+                      <span class="day-date">7 December 2026 (Monday)</span>
+                      <span class="status-badge status-gap">Plan Only</span>
+                    </div>
+                    <h3 style="margin: 0.45rem 0 0;">Makerspace Foundations II / Empathise &amp; Define Plan</h3>
+                  </div>
                 </div>
-                <h3 style="margin: 0.45rem 0 0;">Theme: Prototyping</h3>
-              </div>
-              <span class="part-tag tag-amber">Build &amp; Poster</span>
-            </div>
-            <div class="sessions-grid">
-              <div class="session-box">
-                <div class="session-time">Session 1 · 10 am – 1 pm</div>
-                <div class="session-title">Product Design and Innovation (PVMR) · Prototyping for the Project (JD, Makerspace)</div>
-              </div>
-              <div class="session-box">
-                <div class="session-time">Session 2 · 2 pm – 5 pm</div>
-                <div class="session-title">Prototyping for the Project (JD, Makerspace) · Poster Making (TS)</div>
-              </div>
-            </div>
-            <div class="notes-box">
-              <strong>Key Learnings &amp; Reflections</strong>
-              <ul>
-                <li><em>Product Design &amp; Innovation (PVMR):</em> Add key takeaways on industrial design, manufacturability, and value creation.</li>
-                <li><em>Poster Making (TS):</em> Add visual communication principles used for the final group showcase poster.</li>
-              </ul>
-            </div>
-          </article>
+                <div class="sessions-grid">
+                  <div class="session-box">
+                    <div class="session-time">Schedule PDF · Session 1 &amp; 2</div>
+                    <div class="session-title">Laser Cutter · CNC Router · Hand &amp; Power Tools · Building an Integrated Product (Makerspace)</div>
+                  </div>
+                  <div class="session-box">
+                    <div class="session-time">Brochure Plan · Day 3 <span class="cite">L-S1</span></div>
+                    <div class="session-title">Empathise and Define — Interview &amp; observe users; frame a clear problem statement</div>
+                  </div>
+                </div>
+                <div class="gap-box">
+                  <strong>Open Gaps:</strong> Facilitator details, Makerspace fabrication notes (laser cutter/CNC/tools), and fieldwork interview evidence are not recorded in the exported notes <span class="cite">L-S1</span>.
+                </div>
+              </article>
 
-          <!-- Day 7 -->
-          <article class="day-card" data-category="project-build">
-            <div class="day-header">
-              <div>
-                <div class="day-meta">
-                  <span class="day-num">Day 7</span>
-                  <span class="day-date">11th December, Friday</span>
+              <!-- Day 4 -->
+              <article class="day-card" data-category="documented">
+                <div class="day-header">
+                  <div>
+                    <div class="day-meta">
+                      <span class="day-num">Day 4</span>
+                      <span class="day-date">8 December 2026 (Tuesday)</span>
+                      <span class="status-badge status-doc">Partial Chat Transcript</span>
+                    </div>
+                    <h3 style="margin: 0.45rem 0 0;">Ideate · Low-Fidelity Prototyping</h3>
+                  </div>
                 </div>
-                <h3 style="margin: 0.45rem 0 0;">Theme: Test · Refine · Present</h3>
-              </div>
-              <span class="part-tag tag-blue">Test &amp; Present</span>
+                <div class="sessions-grid">
+                  <div class="session-box">
+                    <div class="session-time">Documented Session · Prof. Srinivasan Venkataraman (SV)</div>
+                    <div class="session-title">Design Thinking and Ideation <span class="cite">L-C4A, L-C4B</span></div>
+                  </div>
+                  <div class="session-box">
+                    <div class="session-time">Schedule PDF · Session 2 (2 pm – 5 pm)</div>
+                    <div class="session-title">Low-Fidelity Prototyping — Physical · Digital · Communication · Behaviour (PK)</div>
+                  </div>
+                </div>
+                <div class="notes-box">
+                  <strong>Key Learnings <span class="cite">L-C4A, L-C4B</span></strong>
+                  <ul>
+                    <li>Use concept sketching and structured ideation to make design hypotheses visible <span class="cite">L-C4B</span>.</li>
+                    <li>Generate alternatives before evaluating (e.g., generate 20–30 ideas and narrow to 2–3 candidates); decompose the problem and combine promising partial solutions <span class="cite">L-C4B</span>.</li>
+                    <li>Use the moderated <strong>“Yes, And”</strong> exercise (group of ~5–15 people, like a sequential stand-up story build) to reduce bias and widen participation from quieter members <span class="cite">L-C4B</span>.</li>
+                    <li>Iterate through <em>generate → evaluate → modify → select</em> <span class="cite">L-C4B</span>.</li>
+                  </ul>
+                </div>
+                <div class="gap-box">
+                  <strong>Open Gaps:</strong> Complete Day 4 transcript, Session 2 (PK) low-fidelity prototyping notes, and full activity outputs <span class="cite">L-S1, L-C4B</span>.
+                </div>
+              </article>
+
+              <!-- Day 5 -->
+              <article class="day-card" data-category="documented">
+                <div class="day-header">
+                  <div>
+                    <div class="day-meta">
+                      <span class="day-num">Day 5</span>
+                      <span class="day-date">9 December 2026 (Wednesday)</span>
+                      <span class="status-badge status-doc">Participant Notes</span>
+                    </div>
+                    <h3 style="margin: 0.45rem 0 0;">Think in Systems · High-Fidelity Prototyping</h3>
+                  </div>
+                </div>
+                <div class="sessions-grid">
+                  <div class="session-box">
+                    <div class="session-time">Documented Session · Dr. Jay Dhariwal (JD)</div>
+                    <div class="session-title">Systems Thinking, High-Fidelity Prototyping &amp; Project Management Triage <span class="cite">L-C5</span></div>
+                  </div>
+                  <div class="session-box">
+                    <div class="session-time">Schedule PDF · Session 1 &amp; 2</div>
+                    <div class="session-title">Prototyping for the Project (JD, Makerspace) · Innovation &amp; Spiral Development (JD)</div>
+                  </div>
+                </div>
+                <div class="notes-box">
+                  <strong>Key Learnings <span class="cite">L-C5</span></strong>
+                  <ul>
+                    <li>Use the <strong>Iceberg Model</strong> to move beneath visible events toward recurring patterns, underlying structures, and root mental models <span class="cite">L-C5</span>.</li>
+                    <li>Examine system archetypes—including <em>tragedy of the commons</em>; examples noted during session include Singapore urban heat and doomscrolling <span class="cite">L-C5</span>.</li>
+                    <li>Use prototype fidelity and project-management triage to focus limited time and resources on the most consequential questions <span class="cite">L-C5</span>.</li>
+                    <li>Additional topics noted for follow-up: Maslow’s model and the nine planetary boundaries <span class="cite">L-C5</span>.</li>
+                  </ul>
+                </div>
+                <div class="gap-box">
+                  <strong>Open Gaps:</strong> Full Day 5 transcript, studio activity evidence, and explicit framing linking the Maslow and planetary-boundaries references <span class="cite">L-C5</span>.
+                </div>
+              </article>
+
+              <!-- Day 6 -->
+              <article class="day-card" data-category="documented makerspace">
+                <div class="day-header">
+                  <div>
+                    <div class="day-meta">
+                      <span class="day-num">Day 6</span>
+                      <span class="day-date">10 December 2026 (Thursday)</span>
+                      <span class="status-badge status-doc">Transcripts + Synthesized Notes</span>
+                    </div>
+                    <h3 style="margin: 0.45rem 0 0;">Product Design &amp; Innovation · Project Prototyping</h3>
+                  </div>
+                </div>
+                <div class="sessions-grid">
+                  <div class="session-box">
+                    <div class="session-time">Session 1 · Dr. P. V. Madhusudhan Reddy (PVMR)</div>
+                    <div class="session-title">Product Design and Innovation <span class="cite">L-C6, L-S2, L-S3, L-S4</span></div>
+                  </div>
+                  <div class="session-box">
+                    <div class="session-time">Session 2 · Dr. Jay Dhariwal (JD) &amp; Makerspace (plus Poster Making TS)</div>
+                    <div class="session-title">Prototyping for the Project <span class="cite">L-C6, L-S2</span></div>
+                  </div>
+                </div>
+                <div class="notes-box">
+                  <strong>Key Learnings <span class="cite">L-S2, L-S3, L-S4, L-C6</span></strong>
+                  <ul>
+                    <li><strong>Start with student experience:</strong> Before redesigning courses, ask why students disengage—lecture/exam dominance, disconnected theory (fluid mechanics, EM theory), and procedural labs without parameter exploration <span class="cite">L-S2, L-S3</span>.</li>
+                    <li><strong>Introduction to Engineering &amp; Balsa Glider Exercise:</strong> A common first-semester non-graded course (~1,200 students/cohort) featuring 8–10 alumni/senior career talks (infrastructure like Atal Setu/Tunnel, FASTag, assistive tech) and a same-day balsa glider build + outdoor flight test. Failed flights spark inquiry across three lenses: <em>Science</em> (lift/drag), <em>Design</em> (shape/geometry), and <em>Fabrication</em> (cut/alignment) <span class="cite">L-S2, L-S3</span>.</li>
+                    <li><strong>Product Realization (2 credits, 14 weeks):</strong> 8 weeks rotating through shops (carpentry, machining, 3D printing; 50% assessment) + 6 weeks team product build in groups of 4–5 (50% assessment, faculty check feasibility twice, 3-minute project video; examples: automated plant watering + app, modified elderly chair). Empowers hands-on learners equally <span class="cite">L-S2, L-S3</span>.</li>
+                    <li><strong>Social Immersion &amp; Inclusive Innovation:</strong> 1-credit immersion and 4-credit semester projects solving non-market-driven challenges (e.g., ergonomic sleeping mat for cycle-rickshaw pullers who sleep on rickshaws to prevent theft; rapidly erectable &lt;₹20,000 worker housing in Noida; Chirala handloom street-sizing gadget) <span class="cite">L-S4</span>.</li>
+                    <li><strong>Maker → Innovator → Entrepreneur &amp; Valleys of Death:</strong> Progression from PoC → functional working product → MVP → market, noting that team completeness/trust and head-and-tail market validation (e.g., living with night-market vegetable vendors for two weeks; verifying doctor adoption in medical devices) drive survival <span class="cite">L-S4</span>.</li>
+                    <li><strong>Prototyping Principle (JD):</strong> Prototype the smallest interaction or measurement setup that resolves one uncertainty (e.g., scan repeatability and shopper usability before full calibration) <span class="cite">L-S2</span>.</li>
+                  </ul>
+                </div>
+                <div class="gap-box">
+                  <strong>Open Gaps:</strong> Makerspace build photographs, actual Day 6 test results, Poster Making (TS) notes, and separate project-prototyping transcript <span class="cite">L-S2, L-C6</span>.
+                </div>
+              </article>
+
+              <!-- Day 7 -->
+              <article class="day-card" data-category="plan-only">
+                <div class="day-header">
+                  <div>
+                    <div class="day-meta">
+                      <span class="day-num">Day 7</span>
+                      <span class="day-date">11 December 2026 (Friday)</span>
+                      <span class="status-badge status-plan">Scheduled After Export Date</span>
+                    </div>
+                    <h3 style="margin: 0.45rem 0 0;">Test · Refine · Present <span class="cite">L-S1</span></h3>
+                  </div>
+                </div>
+                <div class="sessions-grid">
+                  <div class="session-box">
+                    <div class="session-time">Schedule PDF · Session 1 (10 am – 1 pm)</div>
+                    <div class="session-title">Refining Prototypes · User Testing · Iteration · Group Presentations (JD, PK, SV, Makerspace)</div>
+                  </div>
+                  <div class="session-box">
+                    <div class="session-time">Schedule PDF · Session 2 (2 pm – 5 pm)</div>
+                    <div class="session-title">Group Presentations · Q&amp;A · Next Steps · Certificates (JD, PK, SV)</div>
+                  </div>
+                </div>
+                <div class="placeholder-box">
+                  <strong>Day 7 Placeholder (Pending 11 Dec 2026):</strong> Planned activities include testing with users, iterating the prototype, and presenting the full design journey to the panel <span class="cite">L-S1</span>. Live demo outcomes, user feedback, refinements, panel Q&amp;A, and final results will be added after Day 7.
+                </div>
+              </article>
             </div>
-            <div class="sessions-grid">
-              <div class="session-box">
-                <div class="session-time">Session 1 · 10 am – 1 pm</div>
-                <div class="session-title">Refining Prototypes · User Testing · Iteration · Group Presentations (JD, PK, SV, Makerspace)</div>
+          </section>
+
+          <!-- 3. Cross-Cutting Methods -->
+          <section id="methods" class="doc-section">
+            <span class="part-tag tag-blue">3 · Cross-Cutting Methods &amp; Exercises</span>
+            <h2>Methods &amp; Pedagogical Frameworks</h2>
+            <div class="grid-2" style="margin-top: 0.75rem;">
+              <div class="card">
+                <h3>1. Problem Framing &amp; Design Process <span class="cite">L-C2</span></h3>
+                <p>Keep humans at the center; distinguish well-defined, ill-defined, and wicked problems; strip assumed solutions from briefs; use personas, empathy maps, journeys, scenarios, and Double Diamond / make-then-reflect loops.</p>
               </div>
-              <div class="session-box">
-                <div class="session-time">Session 2 · 2 pm – 5 pm</div>
-                <div class="session-title">Group Presentations · Q&amp;A · Next Steps · Certificates (JD, PK, SV)</div>
+              <div class="card">
+                <h3>2. Structured Ideation (“Yes, And”) <span class="cite">L-C4B</span></h3>
+                <p>Decompose problems, sketch concepts to make hypotheses tangible, run moderated 5–15 person “Yes, And” rounds so quieter participants contribute, generate 20–30 ideas, and narrow systematically to 2–3 candidates.</p>
+              </div>
+              <div class="card">
+                <h3>3. Systems Thinking &amp; Prototyping Triage <span class="cite">L-C5, L-S2</span></h3>
+                <p>Apply the Iceberg Model (events → patterns → structures → mental models), look for feedback loops and archetypes, and prototype the smallest setup that resolves a critical uncertainty.</p>
+              </div>
+              <div class="card">
+                <h3>4. Curriculum &amp; Studio Pedagogy <span class="cite">L-S2, L-S3, L-S4</span></h3>
+                <p>Pair science with hands-on fabrication and immediate testing (balsa glider), split lab courses into shop training + open team builds (8 + 6 weeks), and build student agency through real-world community problems.</p>
               </div>
             </div>
-            <div class="notes-box">
-              <strong>Key Learnings &amp; Reflections</strong>
-              <ul>
-                <li><em>User Testing &amp; Iteration:</em> Summarize what changed after real user feedback and live testing.</li>
-                <li><em>Presentations &amp; Next Steps:</em> Record jury Q&amp;A feedback and roadmap for post-workshop development.</li>
-              </ul>
+          </section>
+
+          <!-- 4. Sanjivani Transfer -->
+          <section id="sanjivani" class="doc-section">
+            <span class="part-tag tag-teal">4 · Institutional Transfer</span>
+            <h2>Applications to Sanjivani University Tinkerers’ Lab</h2>
+            <p>
+              Based on the workshop learnings and Maker Bhavan Foundation’s partner model <span class="cite">L-S1</span>, the following transfers are proposed for <strong>Sanjivani University’s Tinkerers’ Lab</strong>:
+            </p>
+            <ul>
+              <li><strong>Pair fabrication with performance tests &amp; reflection:</strong> Require every makerspace exercise (CAD/3D printing, laser cutting, electronics) to conclude with a visible performance test and structured diagnosis across Science, Design, and Fabrication <span class="cite">L-S2</span>.</li>
+              <li><strong>Integrate problem-framing &amp; ideation into student reviews:</strong> Add stakeholder mapping, solution-free problem framing, and structured ideation (“Yes, And” / concept matrices) to student project checkpoints <span class="cite">L-C2, L-C4B</span>.</li>
+              <li><strong>Assess iteration evidence, not just final hardware:</strong> Grade teams on user-test observations, prototype iterations, and documented trade-offs alongside the final physical/phygital build <span class="cite">L-S1, L-S2</span>.</li>
+              <li><strong>Lab operations &amp; student pipeline:</strong> Adopt MBF-style SOPs, MIS tracking for inventory/equipment health, 3-day student design-thinking bootcamps, and project pipelines toward AICTE’s InventX and Vishwakarma Awards <span class="cite">L-S1</span>.</li>
+            </ul>
+          </section>
+
+          <!-- 5. Source & Gap Register -->
+          <section id="register" class="doc-section">
+            <span class="part-tag tag-amber">5 · Verification &amp; Auditability</span>
+            <h2>Source &amp; Gap Register</h2>
+            <div class="table-wrap" style="margin-top: 0.75rem;">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Source ID</th>
+                    <th>Record / File</th>
+                    <th>Coverage &amp; Evidence Type</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><span class="cite">L-S1</span></td>
+                    <td><code>Design_as_Problem_Solving FDP @ IIT D.pdf</code></td>
+                    <td>Official MBF programme brochure, logistics, planned schedule, institutional partnership model</td>
+                  </tr>
+                  <tr>
+                    <td><span class="cite">Schedule PDF</span></td>
+                    <td><a href="IIT%20Delhi%20_%20FDP2.0%20Schedule.pdf">IIT Delhi _ FDP2.0 Schedule.pdf</a></td>
+                    <td>Day-wise session timetable (Days 1–7, 10 am–1 pm &amp; 2 pm–5 pm, faculty initials)</td>
+                  </tr>
+                  <tr>
+                    <td><span class="cite">L-C1</span></td>
+                    <td>Train Delay Message</td>
+                    <td>5 Dec travel delay note naming Dr. Kiran Wakchaure &amp; Dr. Vasudev Senger</td>
+                  </tr>
+                  <tr>
+                    <td><span class="cite">L-C2</span></td>
+                    <td>Day 2 Jyoti sir</td>
+                    <td>Excerpt + recovered summary of Prof. Jyoti Kumar’s Day 2 session</td>
+                  </tr>
+                  <tr>
+                    <td><span class="cite">L-C4A, L-C4B</span></td>
+                    <td>Design Thinking Session / Day 4</td>
+                    <td>8 Dec Prof. Srinivasan Venkataraman reference + partial transcript/summary of ideation &amp; “Yes, And”</td>
+                  </tr>
+                  <tr>
+                    <td><span class="cite">L-C5</span></td>
+                    <td>Day 5</td>
+                    <td>Participant notes on Dr. Jay Dhariwal’s systems thinking, Iceberg Model, and triage</td>
+                  </tr>
+                  <tr>
+                    <td><span class="cite">L-C6, L-S2, L-S3, L-S4</span></td>
+                    <td>Day 6 Prototyping, Notes &amp; Transcripts</td>
+                    <td>Dr. P. V. Madhusudhan Reddy (PVMR) full transcripts + synthesized notes + Team Magenta prototype link</td>
+                  </tr>
+                </tbody>
+              </table>
             </div>
-          </article>
+          </section>
         </div>
       </div>
     </section>
@@ -305,8 +429,8 @@
 
   <footer class="site-footer">
     <div class="container footer-inner">
-      <span>Part I: Workshop Learnings · FDP 2.0 IIT Delhi Makerspace</span>
-      <span><a href="index.html">Overview</a> · <a href="project.html">Next: Part II Group Project →</a></span>
+      <span>Part I: Workshop Learnings · Dr. Kiran N. Wakchaure (Sanjivani University)</span>
+      <span><a href="index.html">Overview</a> · <a href="project.html">Part II: Team Magenta Project →</a></span>
     </div>
   </footer>
 

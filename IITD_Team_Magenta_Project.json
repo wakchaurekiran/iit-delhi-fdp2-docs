@@ -1,0 +1,489 @@
+{
+  "schema_version": "1.1",
+  "type": "team_project",
+  "workshop": {
+    "title": "Design as Problem Solving",
+    "programme_type": "Seven-day residential Faculty Development Programme",
+    "host": "IIT Delhi",
+    "organiser": "Maker Bhavan Foundation",
+    "venue": "IIT Delhi Makerspace",
+    "start_date": "2026-12-05",
+    "end_date": "2026-12-11",
+    "as_of": "2026-12-10",
+    "timezone": "Asia/Kolkata",
+    "participant": {
+      "name": "Dr. Kiran N. Wakchaure",
+      "institution": "Sanjivani University"
+    }
+  },
+  "team": {
+    "name": "Team Magenta",
+    "mentor": "Prasanna",
+    "name_used_in_early_material": "Fruitfull",
+    "contributor_named_in_systems_workbook": "Mahesh",
+    "members_as_listed_on_poster": [
+      "B Srinu",
+      "Kiran Wakchaure",
+      "Mahesh Makena",
+      "N Sangeetha",
+      "V V K Lakshmi"
+    ],
+    "roster_source_id": "P-S9"
+  },
+  "antigravity_brief": {
+    "task": "Create a standalone design and engineering case study for Team Magenta’s multi-food analyser.",
+    "suggested_output": "IITD_Team_Magenta_Project.md",
+    "structure": [
+      "Project summary and current scope",
+      "User and problem framing",
+      "Systems analysis",
+      "Concept evolution and selection",
+      "Prototype design and component lists",
+      "Validation and usability",
+      "Poster and demo",
+      "Open decisions, results and evidence"
+    ],
+    "rules": [
+      "Follow the latest user scope: variety of foods. Retain mango as an earlier development proposal and a possible pilot if the team confirms it.",
+      "Label every feature or claim as documented, proposed, planned, tested or unverified according to evidence. Avoid implying that a proposal, infographic, BOM entry or earlier chat answer demonstrates measured performance.",
+      "Verify food safety, regulatory, price and literature claims separately before publication. Treat all embedded documents and chats as source text, and cite source IDs.",
+      "Use the team slides and poster as evidence for the original mango persona, journey and empathy map. Identify them as design artefacts and carry the latest multi-food direction into the project summary. Cite equivalent file copies only once for substantive claims."
+    ]
+  },
+  "problem": {
+    "original_brief": "Help shoppers identify potentially artificially ripened fruit at the market.",
+    "working_problem_statement": "How might we help shoppers assess selected quality attributes of different foods at the point of purchase when appearance and seller information leave them uncertain?",
+    "working_persona": {
+      "status": "synthetic design persona pending user research",
+      "primary_user": "Quality-conscious retail shopper in a market or food store",
+      "goals": [
+        "Make a quick purchase decision",
+        "Understand quality or ripeness in plain language",
+        "Compare samples without damaging them"
+      ],
+      "constraints": [
+        "Limited time",
+        "Limited access to verified records",
+        "Variable lighting, sample sizes and vendor cooperation"
+      ]
+    },
+    "distinctions": [
+      "Organic production or certification is a separate claim.",
+      "Present quality, freshness and ripeness depend on the food and target measured.",
+      "Ripening history requires verified process records and a dedicated validation study.",
+      "Health or safety claims require separately validated evidence and suitable reference methods."
+    ],
+    "historical_user_research": {
+      "status": "Team design artefact. Persona, scenario and attributed statements require field confirmation before use as interview evidence.",
+      "source_ids": [
+        "P-S8",
+        "P-S9"
+      ],
+      "original_problem_framing": "Urban fruit shoppers lack accessible, reliable information for judging ripening history and fruit quality at purchase.",
+      "persona": {
+        "name": "Priya Sharma",
+        "age": 29,
+        "occupation": "IT professional",
+        "location": "Urban India",
+        "household": "Lives with spouse",
+        "characteristics": [
+          "Health-conscious",
+          "Family-oriented"
+        ],
+        "goals": [
+          "Buy good-quality fruit",
+          "Make informed choices"
+        ],
+        "pain_points": [
+          "Cannot independently verify ripening history",
+          "Relies on vendor claims"
+        ]
+      },
+      "scenario": "After work, Priya visits a neighbourhood market to buy mangoes for her family. The fruit looks attractive, but she remains uncertain about its ripening history after asking the vendor.",
+      "journey": [
+        {
+          "stage": "Need",
+          "action": "Plans to buy mangoes",
+          "emotion": "Interested",
+          "friction": "No clear criteria"
+        },
+        {
+          "stage": "Discover",
+          "action": "Looks at available fruit",
+          "emotion": "Curious",
+          "friction": "Hard to compare"
+        },
+        {
+          "stage": "Inspect",
+          "action": "Checks colour, firmness and smell",
+          "emotion": "Confused",
+          "friction": "Sensory cues are limited"
+        },
+        {
+          "stage": "Ask",
+          "action": "Questions the vendor",
+          "emotion": "Doubtful",
+          "friction": "Cannot verify claims"
+        },
+        {
+          "stage": "Decide",
+          "action": "Chooses based on price and assurance",
+          "emotion": "Uncertain",
+          "friction": "Buys with low confidence"
+        }
+      ],
+      "empathy_map": {
+        "says": [
+          "Asks how the fruit was ripened, whether it is good quality and whether the vendor can be trusted."
+        ],
+        "thinks": [
+          "Wonders whether colour is informative, whether there are safety concerns and how she could verify the information."
+        ],
+        "does": [
+          "Checks colour, firmness and smell, asks the vendor and compares prices."
+        ],
+        "feels": [
+          "Confused about ripening history, concerned about safety and uncertain at purchase."
+        ]
+      },
+      "design_insight": "Confidence falls during inspection and verification. Communicate the measured attribute and uncertainty in language shoppers can act on.",
+      "transfer_to_current_scope": "Use the fruit journey as a documented design example. Validate how shopping decisions and reference measurements differ by food category."
+    }
+  },
+  "scope_history": [
+    {
+      "stage": "Original workshop brief",
+      "scope": "Fruit ripening at point of purchase",
+      "status": "documented discussion",
+      "sources": [
+        "P-C1",
+        "P-S1",
+        "P-S8",
+        "P-S9"
+      ]
+    },
+    {
+      "stage": "Spiral 1",
+      "scope": "Colour and odour IoT concept using simple sensing",
+      "status": "documented component plan",
+      "sources": [
+        "P-S1",
+        "P-C2"
+      ]
+    },
+    {
+      "stage": "Spiral 2 and ideation proposal",
+      "scope": "Handheld, non-destructive visible/NIR mango-quality research prototype",
+      "status": "documented proposal",
+      "sources": [
+        "P-S1",
+        "P-S2",
+        "P-S4",
+        "P-S10"
+      ]
+    },
+    {
+      "stage": "Current user direction",
+      "scope": "Portable analyser for a variety of foods. The feature poster names fruits, vegetables, grains and dairy as examples to explore.",
+      "status": "confirmed direction; category support and metrics unverified",
+      "sources": [
+        "P-C1",
+        "P-S7"
+      ]
+    }
+  ],
+  "systems": {
+    "source": "P-S3",
+    "stakeholders": [
+      "Shoppers",
+      "Vendors",
+      "Growers",
+      "Traders and wholesalers",
+      "Ripening facility operators",
+      "Testing laboratories",
+      "Regulators"
+    ],
+    "root_issue": "Information asymmetry and limited traceability reduce the shopper’s ability to judge quality and interpret supply-chain claims.",
+    "reinforcing_loop": [
+      "Demand for uniformly ripe fruit",
+      "Supplier pressure for rapid availability",
+      "Greater availability of uniformly ripe fruit",
+      "Stronger buyer expectation of uniform ripeness"
+    ],
+    "delays": [
+      "Time between harvest, treatment, transport, sale and measurement"
+    ],
+    "leverage_points": [
+      "Traceable batch or vendor records",
+      "Clear uncertainty and rescan messaging",
+      "Targeted quality measurement where reference data exists",
+      "Education and verified process records"
+    ],
+    "humanity_centred_review": [
+      "Consider affordability, waste and burden on small vendors",
+      "Avoid unsupported labels that could mislead shoppers or stigmatize sellers"
+    ],
+    "equivalent_workbook_source_id": "P-S11"
+  },
+  "prototype": {
+    "status": "Concept and component plans available. Assembly status, measured performance and final configuration require evidence.",
+    "spiral_1": {
+      "purpose": "Explore visible colour and headspace signals",
+      "bom": [
+        [
+          "Transparent acrylic sheet 75 × 40 cm, 3 mm",
+          1
+        ],
+        [
+          "MQ-135 gas sensor",
+          1
+        ],
+        [
+          "TCS3200 colour sensor",
+          1
+        ],
+        [
+          "ESP32 and cable",
+          1
+        ],
+        [
+          "16 × 2 LCD",
+          1
+        ],
+        [
+          "Push buttons",
+          2
+        ],
+        [
+          "ESP32 camera",
+          1
+        ],
+        [
+          "5 kg load cell",
+          1
+        ],
+        [
+          "HX711 amplifier",
+          1
+        ]
+      ]
+    },
+    "spiral_2": {
+      "purpose": "Explore repeatable multispectral acquisition in a handheld form",
+      "bom": [
+        [
+          "AS7343 spectral sensor",
+          1
+        ],
+        [
+          "ESP32 and cable",
+          1
+        ],
+        [
+          "0.96-inch OLED",
+          1
+        ],
+        [
+          "850 nm LED",
+          1
+        ],
+        [
+          "3D-printed enclosure",
+          null
+        ],
+        [
+          "Jumper wires",
+          null
+        ]
+      ],
+      "notes": [
+        "Check optical response of the selected module and illumination before making wavelength or performance claims.",
+        "Use consistent positioning, controlled illumination and shielding."
+      ],
+      "candidate_software_flow": [
+        "Select supported food profile",
+        "Place or align sample",
+        "Trigger scan",
+        "Check acquisition quality",
+        "Report scan status or validated estimate",
+        "Log scan metadata and results if implemented"
+      ]
+    },
+    "alternatives_discussed": [
+      "AS7265x multispectral sensing",
+      "BME688 VOC sensing",
+      "Simple colour and odour sensing",
+      "Traceability and consumer-information interventions"
+    ],
+    "target_examples": {
+      "earlier_mango_proposal": [
+        "TSS in °Brix",
+        "Moisture content",
+        "Dry matter",
+        "Starch",
+        "Titratable acidity",
+        "Firmness",
+        "Ripeness class"
+      ],
+      "multi_food_direction": "Choose measurable targets per food and sample type. Treat freshness and safety wording in the poster as concepts requiring definition and validation."
+    }
+  },
+  "validation": {
+    "proposed_sequence": [
+      "Establish stable acquisition and measure repeatability at the same position and after reseating.",
+      "Observe whether shoppers can position, scan and interpret the output, including inconclusive results.",
+      "Select one food type and one measurable attribute for the first calibration. For a fruit TSS pilot, use reference refractometer measurements if available.",
+      "Record sample ID, food type or variety, batch, scan position, settings, ambient conditions and reference value.",
+      "Keep repeated scans from one sample together. Where feasible, reserve independent batches for testing.",
+      "Explore signal quality with PCA, compare an appropriate model such as PLS regression with a baseline, and report bias and prediction error on held-out samples.",
+      "Expand only after a separate calibration and validation plan for each food and target. Run a separate study with verified histories for any ripening-treatment classification."
+    ],
+    "demonstration": [
+      "Show food-profile selection, sample positioning, acquisition and rescan feedback.",
+      "Identify any displayed estimate as illustrative until calibrated and validated."
+    ],
+    "verified_test_results": [],
+    "missing_evidence": [
+      "Prototype build photos and wiring",
+      "Firmware and enclosure CAD",
+      "Calibration dataset and reference measurements",
+      "User observations",
+      "Costed BOM and actual spend",
+      "Final presentation, panel feedback and Day 7 results"
+    ]
+  },
+  "poster": {
+    "current_asset": "P-S7",
+    "earlier_assets": [
+      "P-S5",
+      "P-S6"
+    ],
+    "format_requested": "Feature-only interactive poster visual for multiple foods",
+    "proposed_features": [
+      "Multi-food analysis",
+      "Rapid point-of-use results",
+      "Non-destructive scanning",
+      "One-touch operation",
+      "Visible and near-infrared multispectral sensing",
+      "Portable, lightweight form",
+      "Food-specific quality estimates",
+      "Data-driven analysis",
+      "Optional IoT logging",
+      "Reusable and scalable hardware concept"
+    ],
+    "caption": "Proposed capabilities. Food-specific calibration and validation are pending.",
+    "user_research_poster_source_id": "P-S9"
+  },
+  "chat_records": [
+    {
+      "source_id": "P-C1",
+      "title": "Identify Fruit Ripening Method",
+      "chat_id": "c842663172",
+      "coverage": "Visible excerpts and recovered discussion",
+      "notes": [
+        "Initial brief: help consumers judge fruit ripening at the point of purchase. The wording contrasted organic and artificial ripening and needs refinement because organic certification, current ripeness and ripening treatment history are different questions.",
+        "The discussion requested a user definition, problem statement, persona, ripening methods, health concerns, incidents, government policy, malpractices, solutions, and an IIT Delhi Makerspace prototype.",
+        "Later requests focused on systems design, interactive poster features and a feature-only PNG. The final clarification from the user was to consider a variety of foods."
+      ]
+    },
+    {
+      "source_id": "P-C2",
+      "title": "DIY Fruit Ripening Detector",
+      "chat_id": "c359598341",
+      "coverage": "Visible excerpt",
+      "notes": [
+        "Explored a low-cost DIY concept, asked about the AS7265x spectral sensor and VOC options, and named the BME688.",
+        "The chat wording said calcium carbonate. The earlier project discussion named calcium carbide as the intended ripening-agent concern. Preserve the distinction and verify terminology before making any claim."
+      ]
+    }
+  ],
+  "source_documents": [
+    {
+      "source_id": "P-S1",
+      "filename": "Pasted markdown.md",
+      "url": "https://chatgpt.com/library?file_id=libfile_6fcc20f7e648819193e14442b2dc5227&account_id=personal",
+      "coverage": "Complete returned text window",
+      "text": "| **Problem Statement**  | identifying artificially ripened fruits                                   |                           |                    |              |                                                      |              |                                                                                                                                        |   |   |\n| ---------------------- | ------------------------------------------------------------------------- | ------------------------- | ------------------ | ------------ | ---------------------------------------------------- | ------------ | -------------------------------------------------------------------------------------------------------------------------------------- | - | - |\n| **Proposed Solution**  | colour and odour based IoT solution to identify the ripeness of the fruit |                           |                    |              |                                                      |              |                                                                                                                                        |   |   |\n|                        |                                                                           |                           |                    |              |                                                      |              |                                                                                                                                        |   |   |\n| **Project Name**       | Fruitfull                                                                 |                           |                    |              |                                                      |              |                                                                                                                                        |   |   |\n| **Name of the mentor** | Prasanna                                                                  |                           |                    |              |                                                      |              |                                                                                                                                        |   |   |\n| **Spiral 1**           |                                                                           |                           |                    |              |                                                      |              |                                                                                                                                        |   |   |\n| **List of components** |                                                                           |                           |                    |              |                                                      |              |                                                                                                                                        |   |   |\n| **S. No.&#x20;**       | **Item**                                                                  | **Description**           | **Specifications** | **Quantity** |                                                      | Availability | Please include all the components required - Electronics, Enclosure materials, Mechanical fixtures, Adhesives/nut-bolts, miscellaneous |   |   |\n|                        | Acrylic sheet                                                             | Transparent acrylic sheet | 75cm X 40cm X 3mm  | 1            | Prefer 1.5 times of the sheet icluding the tolerance | Not required |                                                                                                                                        |   |   |\n|                        | Gas Sensor                                                                | MQ 135                    |                    | 1            |                                                      |              |                                                                                                                                        |   |   |\n|                        | Colour sensor                                                             | TCS3200                   |                    | 1            |                                                      |              |                                                                                                                                        |   |   |\n|                        | ESP 32                                                                    |                           |                    | 1            |                                                      |              |                                                                                                                                        |   |   |\n|                        | ESP 32 Cable                                                              |                           |                    | 1            |                                                      |              |                                                                                                                                        |   |   |\n|                        | LCD Display                                                               |                           | 16 X 2             | 1            |                                                      |              |                                                                                                                                        |   |   |\n|                        | Push Button                                                               |                           |                    | 2            |                                                      |              |                                                                                                                                        |   |   |\n|                        | ESP 32 Camera                                                             |                           |                    | 1            |                                                      |              |                                                                                                                                        |   |   |\n|                        | Load Cell                                                                 |                           | 5Kg                | 1            |                                                      |              |                                                                                                                                        |   |   |\n|                        | HX711 Amplifier                                                           |                           |                    | 1            |                                                      |              |                                                                                                                                        |   |   |\n| **Spiral 2**           |                                                                           |                           |                    |              |                                                      |              |                                                                                                                                        |   |   |\n| **List of components** |                                                                           |                           |                    |              |                                                      |              |                                                                                                                                        |   |   |\n| **S. No.&#x20;**       | **Item**                                                                  | **Description**           | **Specifications** | **Quantity** |                                                      |              |                                                                                                                                        |   |   |\n|                        | 3D Printing&#x20;                                                         |                           |                    | YTD          |                                                      | Yes          |                                                                                                                                        |   |   |\n|                        | Spectral Sensor                                                           |                           | AS7343             | 1            |                                                      | Yes/QL       |                                                                                                                                        |   |   |\n|                        | ESP 32                                                                    |                           |                    | 1            |                                                      | Yes          |                                                                                                                                        |   |   |\n|                        | ESP 32 Cable                                                              |                           |                    | 1            |                                                      | Yes          |                                                                                                                                        |   |   |\n|                        | OLED Display                                                              |                           | 0.96 Inch          | 1            |                                                      | Yes          |                                                                                                                                        |   |   |\n|                        | Jumper Cable                                                              |                           |                    | YTD          |                                                      | Yes          |                                                                                                                                        |   |   |\n|                        | LED                                                                       |                           | 850nm              | 1            |                                                      | yes          | We do have the IR Sensors                                                                                                              |   |   |\n|                        |                                                                           |                           |                    |              |                                                      |              |                                                                                                                                        |   |   |",
+      "purpose": "Spiral 1 and Spiral 2 component spreadsheet extract"
+    },
+    {
+      "source_id": "P-S2",
+      "filename": "Team Magenta Ideation.pdf",
+      "url": "https://chatgpt.com/library?file_id=libfile_5e907624aee88191af5b88bd770c4d11&account_id=personal",
+      "coverage": "All returned line windows combined",
+      "text": "<PARSED TEXT FOR PAGE: 1 / 7>\n​ roject Proposal: Development of a​\nP\n​Handheld NIR-Based Mango Quality​\n ​Analyser​\n​1. Objectives​\n​ o develop a portable, non-destructive mango quality assessment device using Near-Infrared​\nT\n​(NIR) spectroscopy.​\n\n​ he device will scan an intact mango, capture its spectral response at different wavelengths,​\nT\n​and analyse the collected data using chemometric and machine-learning models to estimate​\n ​important internal quality parameters.​\n\n​ he primary objective is to provide a rapid assessment of mango quality without cutting,​\nT\n​damaging or processing the fruit.​\n\n​ revious research has demonstrated the feasibility of using handheld NIR spectrometers and​\nP\n​multivariate calibration models to estimate quality attributes such as soluble solids, dry matter,​\n ​titratable acidity and firmness in intact mangoes (Marques et al., 2016). Recent systematic​\n  ​reviews have also identified NIR spectroscopy and hyperspectral imaging as promising​\n   ​technologies for non-destructive mango quality assessment (Chaudhary et al., 2025).​\n\n\n​2. Parameters to be Assessed​\n​The initial prototype will focus on the following parameters:​\n\n          ​Parameter​                   ​Unit​                    ​Relevance to Mango Quality​\n\n  ​Total Soluble Solids (TSS)​          ​°Brix​       ​Indicates sweetness and soluble sugar content​\n\n                                                         ​Indicates water content and contributes to​\n       ​Moisture Content​                ​%​\n                                                                           ​juiciness​\n                                                      ​Provides information about fruit composition and​\n      ​Dry Matter Content​               ​%​\n                                                                           ​maturity​\n                                                        ​Helps assess maturity and ripening-related​\n        ​Starch Content​                 ​%​\n                                                                        ​changes​\n       ​Titratable Acidity​         ​% citric acid​       ​Indicates sourness and flavour balance​\n           ​Firmness​               ​Newton (N)​           ​Indicates texture and eating ripeness​\n<PARSED TEXT FOR PAGE: 2 / 7>\n        ​Ripeness Index​             ​Model-derived​ ​Helps classify the fruit as unripe, semi-ripe or ripe​\n\n\n​ esearch by Marques et al. (2016) demonstrated NIR-based prediction of soluble solids, dry​\nR\n​matter, titratable acidity and pulp firmness in intact 'Tommy Atkins' mangoes. Munawar et al.​\n ​(2016) also demonstrated the application of NIR spectroscopy and chemometric models for​\n  ​predicting soluble solids, titratable acidity and ascorbic acid in intact mangoes.​\n\n​ oisture and starch content will be investigated as additional prediction targets, subject to the​\nM\n​availability of suitable reference measurements and successful model calibration.​\n\n\n​3. Hardware Required​\n​The proposed hardware architecture will consist of the following components:​\n\n           ​Component​                                               ​Purpose​\n   ​NIR Spectrometer / Spectral​\n                                           ​Captures reflected light intensity at different wavelengths​\n             ​Sensor​\n         ​NIR Light Source​                ​Illuminates the mango using controlled near-infrared light​\n                                          ​Maintains consistent measurement geometry and minimises​\n   ​Optical Probe and Enclosure​\n                                                         ​interference from external light​\n\n ​Reference Calibration Standard​                 ​Helps calibrate and correct sensor readings​\n\n  ​Microcontroller / Single-Board​\n                                              ​Acquires spectral readings and processes the data​\n            ​Computer​\n\n            ​Display Unit​              ​Displays estimated quality parameters and the final assessment​\n\n   ​Rechargeable Power Supply​                             ​Enables portable operation​\n\n​ roposed spectral range:​​A suitable spectral range​​will be finalised based on the selected​\nP\n​sensor and the parameters being investigated. Published mango studies have demonstrated​\n ​quality prediction using 700–1100 nm and 950–1650 nm spectral ranges (Rungpichayapichet et​\n  ​al., 2016; Marques et al., 2016).​\n\n​ he final sensor selection will consider spectral coverage, resolution, signal-to-noise ratio,​\nT\n​measurement repeatability and cost.​\n<PARSED TEXT FOR PAGE: 3 / 7>\n​4. Software Analysis to Be Carried Out​\n​The software development will involve the following stages:​\n\n           ​Stage​                ​Analysis / Technique​                        ​Purpose​\n                            W\n                            ​ avelength-wise intensity​         ​ aptures the mango's spectral​\n                                                                C\n​1. Data Acquisition​\n                            ​recording​                         ​fingerprint​\n2\n​ . Spectral​               ​ avitzky–Golay smoothing, SNV​ R\n                            S                               ​ educes noise, baseline variations​\n​Preprocessing​             ​and MSC​                       ​and scattering effects​\n3\n​ . Exploratory Data​       P\n                            ​ rincipal Component Analysis​      I​dentifies spectral patterns, sample​\n​Analysis​                  ​(PCA)​                              ​groupings and variations​\n                                                                I​dentifies wavelength regions useful​\n​4. Wavelength Selection​ ​Spectral feature selection​\n                                                                 ​for prediction​\n\n                            ​ artial Least Squares Regression​ ​Estimates continuous quality​\n                            P\n​5. Predictive Modelling​\n                            ​(PLSR)​                            ​parameters such as TSS and acidity​\n\n                            S\n                            ​ upport Vector Machine (SVM) or​\n                                                              ​Classifies mangoes based on ripeness​\n​6. Classification​         ​other suitable classification​\n                                                               ​or quality grades​\n                             ​models​\n                            R\n                            ​ ², RMSEP, bias and independent​ ​Evaluates prediction performance and​\n​7. Model Validation​\n                            ​testing​                          ​reliability​\n\n​ LSR, PCA and spectral preprocessing techniques have been applied in published mango NIR​\nP\n​studies (Marques et al., 2016; Munawar et al., 2016). The selection of the final model will​\n ​depend on the dataset and prediction performance (Chaudhary et al., 2025).​\n\n​Dataset Development and Model Training:​\n\n​Each mango sample will have two corresponding datasets:​\n\n    ​​ N\n    ●    ​ IR spectral readings collected from the intact mango.​\n    ​●​ ​Independently measured reference values obtained using laboratory or standard testing​\n         ​instruments.​\n\n​ hese datasets will be correlated to develop calibration and prediction models. The collected​\nT\n​data will be divided into training, calibration and independent testing sets. Samples used for​\n ​independent testing will not be included in model training.​\n\n​ he dataset will progressively be expanded to include different mango varieties, maturity stages,​\nT\n​growing conditions, seasons and storage conditions. This is important because variations​\n ​between harvest years can influence NIR prediction performance, as demonstrated by​\n  ​Rungpichayapichet et al. (2016).​\n<PARSED TEXT FOR PAGE: 4 / 7>\n​5. Result Parameters and Acceptable Limits​\n​ he proposed device will eventually display estimated values for the selected quality​\nT\n​parameters, along with an interpretation of mango quality.​\n\n     ​Result Parameter​                 ​Display Unit​                   ​Proposed Output​\n     ​Total Soluble Solids​                  ​°Brix​                   ​Estimated sweetness​\n      ​Moisture Content​                      ​%​                     ​Estimated moisture level​\n     ​Dry Matter Content​                     ​%​                       ​Estimated dry matter​\n       ​Starch Content​                       ​%​                      ​Estimated starch level​\n      ​Titratable Acidity​               ​% citric acid​                  ​Estimated acidity​\n          ​Firmness​                           ​N​                       ​Estimated firmness​\n          ​Ripeness​                      ​Category​                  ​Unripe / Semi-ripe / Ripe​\n       ​Overall Quality​                    ​Grade​                 ​Grade A / B / C or equivalent​\n\n​Published Prediction Performance​\n\n​ he following results have been reported in previous mango NIR studies. They provide research​\nT\n​benchmarks for the proposed prototype and are not guaranteed performance specifications.​\n\n     ​Parameter​             ​Published Prediction Performance​                     ​Reference​\n    ​Soluble Solids​\n                                ​R² = 0.92; RMSEP = 0.55 °Brix​               ​Marques et al. (2016)​\n        ​Content​\n ​Dry Matter Content​            ​R² = 0.67; RMSEP = 0.51%​                   ​Marques et al. (2016)​\n\n  ​Titratable Acidity​       ​R² = 0.50; RMSEP = 0.17% citric acid​           ​Marques et al. (2016)​\n\n    ​Pulp Firmness​              ​R² = 0.72; RMSEP = 12.2 N​                  ​Marques et al. (2016)​\n    ​Soluble Solids​\n                                ​R² = 0.90; SEP = 1.2 (reported)​        ​Rungpichayapichet et al. (2016)​\n        ​Content​\n\n      ​Firmness​                   ​R² = 0.82; SEP = 4.22 N​             ​Rungpichayapichet et al. (2016)​\n\n  ​Titratable Acidity​             ​R² = 0.74; SEP = 0.38%​              ​Rungpichayapichet et al. (2016)​\n\n\n​ MSEP: Root Mean Square Error of Prediction.​\nR\n​SEP: Standard Error of Prediction.​\n ​R²: Coefficient of determination.​\n\n​ hese results demonstrate the potential of NIR spectroscopy for predicting multiple mango​\nT\n​quality attributes. However, the reported values were obtained using particular mango varieties,​\n ​instruments and experimental datasets.​\n<PARSED TEXT FOR PAGE: 5 / 7>\n​Establishing Acceptable Quality Limits​\n\n​ niversal good/bad thresholds will not be assigned at the initial development stage because​\nU\n​mango quality varies with variety, maturity, growing conditions, storage and consumer​\n ​preferences.​\n\n​Acceptable limits and quality grades will be established through:​\n\n   ​ .​ ​Collecting mango samples representing different quality levels.​\n   1\n   ​2.​ ​Measuring their quality parameters using standard laboratory or reference instruments.​\n    ​3.​ ​Studying the relationship between the measured values and established agricultural or​\n            ​market quality standards.​\n     ​4.​ ​Developing suitable quality categories and thresholds for the selected mango varieties.​\n      ​5.​ ​Validating the classification using independent samples.​\n\n​ he final device will provide quality grades based on experimentally established and validated​\nT\n​criteria.​\n\n\n​6. Research References​\n   ​1.​ ​Marques, E. J. N., de Freitas, S. T., Pimentel, M. F., & Pasquini, C. (2016). Rapid and​\n             ​non-destructive determination of quality parameters in the 'Tommy Atkins' mango using a​\n              ​novel handheld near infrared spectrometer.​​Food Chemistry,​​197​​, 1207–1214.​\n               ​https://doi.org/10.1016/j.foodchem.2015.11.080​\n    ​2.​ ​Rungpichayapichet, P., Mahayothee, B., Nagle, M., Khuwijitjaru, P., & Müller, J. (2016).​\n                ​Robust NIRS models for non-destructive prediction of postharvest fruit ripeness and​\n                 ​quality in mango.​​Postharvest Biology and Technology,​​111​​, 31–40.​\n                  ​https://doi.org/10.1016/j.postharvbio.2015.07.006​\n     ​3.​ ​Munawar, A. A., von Hörsten, D., Wegener, J. K., Pawelzik, E., & Mörlein, D. (2016).​\n                   ​Rapid and non-destructive prediction of mango quality attributes using Fourier transform​\n                    ​near infrared spectroscopy and chemometrics.​​Engineering​​in Agriculture, Environment​\n                     ​and Food, 9​​(3), 208–215.​​https://doi.org/10.1016/j.eaef.2015.12.004​\n      ​4.​ ​Lakade, A. J., Venkataraman, V., Ramasamy, R., & Shetty, P. H. (2019). NIR​\n                      ​spectroscopic method for the detection of calcium carbide in artificial ripening of​\n                       ​mangoes (Mangifera indica).​​Food Additives & Contaminants:​​Part A, 36​​(7), 989–995.​\n                        ​https://doi.org/10.1080/19440049.2019.1605206​\n       ​5.​ ​Chaudhary, R. K., Neupane, A., Wang, Z., & Walsh, K. (2025). Mango quality​\n                         ​assessment using near-infrared spectroscopy and hyperspectral imaging: A systematic​\n                          ​review.​​Agronomy, 15​​(10), 2271.​​https://doi.org/10.3390/agronomy15102271​\n<PARSED TEXT FOR PAGE: 6 / 7>\n​Expected Outcome​\n​ functional handheld prototype capable of scanning an intact mango, acquiring NIR spectral​\nA\n​data and estimating selected quality parameters through calibrated prediction models.​\n\n​ he initial prototype will demonstrate spectral acquisition and preliminary quality estimation.​\nT\n​Prediction accuracy and the number of parameters supported will be progressively improved​\n ​through the development of a larger, representative and independently validated mango​\n  ​dataset.​\n<PARSED TEXT FOR PAGE: 7 / 7>\n​Bill of Materials​\n\n\n ​ l.​\n S                                                                                 ​Indicative unit​\n               ​Component​              ​Specification / purpose​        ​Qty.​\n​No.​                                                                                    ​cost​\n\n\n          ​7Semi AS7343 spectral​      ​14-channel spectral sensor​\n ​1​                                                                       ​1​         ​₹1,603​\n              ​sensor module​                   ​breakout​\n\n\n                                             E\n                                             ​ SP32-WROOM,​\n ​2​     ​ESP32 development board​                                         ​1​          ​₹375​\n                                           ​Wi-Fi/Bluetooth, I²C​\n\n\n ​3​           ​OLED display​            ​0.96-inch, 128 × 64, I²C​        ​1​          ​₹144​\n\n\n ​4​           ​Push buttons​            ​Scan, select and reset​        ​2–3​           ​₹45​\n\n\n                                       ​Component mounting and​\n ​5​      ​PCB / prototyping board​                                        ​1​       ​₹100–150​\n                                             ​connections​\n\n\n                                      ​Sensor, display and controller​\n ​6​ ​Jumper wires and connectors​                                       ​1 set​        ​₹100​\n                                               ​connections​",
+      "purpose": "Historical mango-specific ideation proposal"
+    },
+    {
+      "source_id": "P-S3",
+      "filename": "Systems_Thinking_Mango_Project.docx",
+      "url": "https://chatgpt.com/library?file_id=libfile_ccf7059425d48191a7a3104ff4e6f54f&account_id=personal",
+      "coverage": "All returned line windows combined",
+      "text": "<PARSED TEXT FOR PAGE: 1 / 12>\nFACULTY STUDIO WORKBOOK\nProblem Solving through Systems Thinking\nFACULTY DEVELOPMENT PROGRAM · IIT Delhi · December 2026\n\n                                              Project: Market-level Mango Artificial Ripening\n Name: Mahesh\n                                              Screening\n\n\nSuccess Criteria\nYour solution should:\n\n address root causes                          consider unintended consequences\n acknowledge system feedback                  create value beyond a single user\n\nPurpose\nEngineers often train to solve problems by breaking them into smaller parts. While this\napproach works well for many technical challenges, today's problems are increasingly\ninterconnected, involving people, technology, institutions, policies, behaviours, and\nenvironmental systems. The purpose of this studio is to help you move beyond solving\nvisible symptoms and begin understanding the underlying systems that generate them.\n\nBy the end of this studio, you should be able to:\n Identify feedback loops, delays, and          Evaluate solutions through a humanity-\n emergent behaviours in a system               centered design lens\n Distinguish symptoms from root causes         Identify high-leverage intervention points\n Apply systems thinking tools to a real-       Adapt these exercises for use with your\n world challenge                               own students\n\nStudio Process\nYou will work on your selected project topic using a series of systems thinking tools.\n Step 1: Understand the      Identify key stakeholders, relationships, incentives, and\n System                      dependencies.\n Step 2: Look Beneath the Use the Iceberg Model to move from visible events to\n Surface                     patterns, structures, and mental models.\n Step 3: Map                 Develop a simple Causal Loop Diagram (CLD) to understand\n Relationships               how different elements of the system influence one\n                             another.\n Step 4: Find Leverage       Identify where interventions may create meaningful and\n Points                      lasting change.\n Step 5: Apply a             Evaluate who benefits, who may be affected, and what\n Humanity-Centered Lens unintended consequences might emerge.\n\nExpected Outputs\nEach team should produce:\n Stakeholder Map                      Iceberg Model Analysis\n<PARSED TEXT FOR PAGE: 2 / 12>\n Causal Loop Diagram (CLD)             Leverage Point Assessment\n Humanity-Centered Reflection          A revised problem statement and intervention\n                                       concept\n\nGuiding Principle\n The goal is not to design the perfect solution.\n The goal is to better understand the system that produces the problem.\n\n Remember:\n \"If we only treat symptoms, the problem usually returns.\n If we understand the system, we can begin changing the conditions that create the\n problem.\"\n\nFinal Reflection\nAt the end of the studio, be prepared to discuss:\n What surprised you the most about your       What assumptions did you uncover?\n system?\n What unintended consequences did you         How might you teach this process to your\n identify?                                    students?\n\nTeaching Note\nEach worksheet in this workbook is intentionally designed as a classroom activity. As you\ncomplete the exercises, consider how you might adapt them for your own students,\ndisciplines, and project-based learning environments.\n\n Quick Reference Card\n\n CLD Notation                    Iceberg Layers                Leverage Levels\n Variable: noun that can         Events - what you see         4 - Parameters (weakest)\n change                          Patterns - recurring trends   3 - Feedback structure\n + link: A↑ causes B↑            Structures - rules &          2 - Goals and rules\n − link: A↑ causes B↓            incentives                    1 - Paradigms (strongest)\n R loop: even # of (−), or all   Mental Models - root          Most design acts at level 4.\n (+)                             beliefs\n B loop: odd # of (−) signs      ↓ deeper = more leverage\n\n One thing to carry forward: A prototype is not an object. It is a question you are asking\n of a system. The clearer your system map, the sharper your question.\n\n\n\n\n A - Stakeholder Mapping\n\n\n         Stakeholder                     Influence               Impacted By System?\n<PARSED TEXT FOR PAGE: 3 / 12>\n                                                                                            High – rely on visible quality cues and have\n Consumers / buyers                            High\n                                                                                            limited access to testing\n                                                                                            High – harvest maturity, handling and\n Farmers / growers                             Medium\n                                                                                            market requirements affect them\n                                                                                            High – manage supply speed, appearance,\n Wholesalers / traders                         High\n                                                                                            losses and market demand\n                                                                                            High – treatment choices and operating\n Ripening facility operators                   High\n                                                                                            practices are central to the system\n                                                                                            High – face customer expectations and\n Retail vendors                                Medium\n                                                                                            reputational consequences\n                                                                                            High – set and enforce permitted practices\n Food safety authorities / regulators          High\n                                                                                            and standards\n                                                                                            Medium – provide reference methods and\n Testing laboratories / researchers            Medium\n                                                                                            validation\n\n\n Questions\n Who benefits? Consumers benefit from better information;\n responsible growers, traders and ripening operators benefit from\n credible quality assurance.                                          Reflection\n Who bears the cost? Consumers bear uncertainty; responsible          Most influence: wholesalers, ripening operators and regulators,\n businesses may lose trust because of poor practices by others.       because they shape treatment practices, supply decisions and\n Who is missing? Transporters, storage operators, market inspectors   compliance.\n and small-scale vendors.                                             Least voice: consumers with limited technical knowledge, and small\n Future generations? People affected by long-term food-system trust   farmers/vendors with limited bargaining power.\n and agricultural practices.\n Ecosystem? Agricultural supply chains, energy use, packaging and\n food waste.\n\n\n\n\n B - Three Core Concepts\n\n\nFill in 'In my project' for each concept as it is introduced. You will use these throughout\nthe session.\n\n 1      FEEDBACK LOOPS\n FE\n ED     R = Reinforcing (self-amplifying, drives growth or collapse). B = Balancing (self-\n BA\n CK     correcting, creates stability or resistance to change).\n LO\n OP\n        Example: Is my problem maintained by a reinforcing loop? What feeds it?\n S\n R=\n Rei    In my project:\n nfo\n rcin\n g;\n B=\n Bal\n anc\n ing.\n In\n my\n proj\n ect:\n R1:\n De\n ma\n nd\n for\n unif\n or\n mly\n ripe\n<PARSED TEXT FOR PAGE: 4 / 12>\nma\nngo\nes\nincr\neas\nes\npre\nssu\nre\nfor\nfast\ner\nma\nrket\nsup\nply.\nThi\ns\nenc\nour\nage\ns\ngre\nate\nr\nuse\nof\nacc\neler\nate\nd\nripe\nnin\ng,\nwhi\nch\nma\nkes\nunif\nor\nm,\nqui\nck\nsup\nply\neas\nier\nand\nrein\nforc\nes\nma\nrket\nexp\nect\natio\nns.\nB1:\nRel\niabl\ne\nscr\neen\ning\nand\ntra\nnsp\nare\nnt\nres\nults\ncan\n<PARSED TEXT FOR PAGE: 5 / 12>\nincr\neas\ne\nacc\noun\ntabi\nlity,\ndis\ncou\nrag\ne\nimp\nrop\ner\npra\nctic\nes\nand\nred\nuce\nthe\ninc\nenti\nve\nto\nuse\nthe\nm.\n\n\n2       DELAYS\nDE\nLA      Time lag between an action and its visible effect. The most common cause of\nYS\nIn\n        overshoot, overcorrection, and premature policy failure.\nmy      Example: Where is the delay in my system? What looks like a failed intervention but\nproj\nect:    isn't - yet?\nRip\neni\nng\ntre\n        In my project:\natm\nent\nhap\npen\ns\nbef\nore\nthe\nma\nngo\nrea\nche\ns\nthe\nma\nrket\n,\nwhi\nle\ntest\ning\nma\ny\nhap\npen\nday\ns\nlate\nr.\nSo\n<PARSED TEXT FOR PAGE: 6 / 12>\nme\ntre\natm\nent\n-\nrela\nted\nsig\nnal\ns\nma\ny\nfad\ne,\ncha\nnge\nor\nbec\nom\ne\nhar\nder\nto\ndet\nect\nduri\nng\ntra\nnsp\nort\nand\nstor\nage\n.\nLab\nora\ntory\ncon\nfirm\natio\nn\nand\nreg\nulat\nory\nacti\non\nma\ny\nals\no\ntak\ne\ntim\ne.\nA\ndel\naye\nd\nor\nwe\nak\ntest\nres\nult\ncou\nld\nbe\nmis\ntak\nen\nfor\n<PARSED TEXT FOR PAGE: 7 / 12>\npro\nof\nthat\nno\ntre\natm\nent\nocc\nurr\ned.\n\n\n3      EMERGENCE\nEM\nER     System-level outcomes that no individual actor intended or controls. The problem is\nGE\nNC     no one's fault and everyone's responsibility.\nE\n       Example: What outcome in my system emerged from many individually rational\nIn\nmy     choices?\nproj\nect:\nNo\nsin\n       In my project:\ngle\nsta\nkeh\nold\ner\nnec\ness\naril\ny\ninte\nnds\nto\ncre\nate\ncon\nsu\nme\nr\nunc\nert\naint\ny.\nGro\nwer\ns\nsee\nk to\nsell\nat\nthe\nrigh\nt\ntim\ne,\ntra\nder\ns\nsee\nk\npre\ndict\nabl\ne\nsup\nply,\nven\ndor\ns\n<PARSED TEXT FOR PAGE: 8 / 12>\nres\npon\nd to\napp\near\nanc\ne-\nbas\ned\nde\nma\nnd,\nand\ncon\nsu\nme\nrs\nsel\nect\nattr\nacti\nve\nfruit\n.\nTo\nget\nher\n,\nthe\nse\nindi\nvid\nuall\ny\nrati\nona\nl\ndec\nisio\nns\ncan\ncre\nate\na\nma\nrket\nthat\nrew\nard\ns\nspe\ned\nand\nunif\nor\nm\napp\near\nanc\ne\nmo\nre\ntha\nn\ntra\nnsp\nare\nnt\nripe\nnin\ng\nhist\n<PARSED TEXT FOR PAGE: 9 / 12>\n ory.\n\n\n Reflection: Which of these concepts does your project actually have? The ones it skips\n are usually where the real problem lives.\n\n\n\n C - Causal Loop Diagram\n\n\nWork in pairs - ideally with a project in a similar domain. Use the notation below, then\nsketch your CLD in the space provided.\n\n Elemen        What it means                                             Example\n t\n Variabl       A noun that can increase or decrease                      Cups in circulation · Lab power use ·\n e                                                                       UCO stored\n + link        A increases → B increases (same                           More cups sold → more waste (+)\n               direction)\n − link        A increases → B decreases (opposite                       More waste visible → fewer cups\n               direction)                                                purchased (−)\n R loop        Even # of (−) signs, or all (+): self-                    Solar → savings → interest → more\n               amplifying                                                solar ↺ (R)\n B loop        Odd # of (−) signs: seeks equilibrium                     Energy up → admin acts → energy\n                                                                         down ↺ (B)\n\nSketch your CLD below –\n4-6 variables · mark each arrow + or − · find at least one loop · label it R or B\n\n CAUSAL LOOP DIAGRAM – proposed relationships\n\n Consumer preference for uniform, attractive mangoes\n     ──(+)──> Pressure for fast and predictable supply\n     ──(+)──> Use of accelerated / artificial ripening\n     ──(+)──> Availability of uniform market-ready mangoes\n     ──(+)──> Consumer expectation for uniform, attractive mangoes\n\n R1 – Reinforcing loop: the market expectation and supply response strengthen one another.\n\n Potential balancing loop:\n Accessible screening + credible verification ──(+)──> Detection / accountability\n Detection / accountability ──(−)──> Improper treatment practices\n\n Note: The screening device is an intervention; its effect depends on validated detection, adoption and follow-up action.\n\n\n My CLD contains: Both R and B loops (proposed)               Most connected variable: Use of accelerated / artificial ripening\n<PARSED TEXT FOR PAGE: 10 / 12>\n D - The Iceberg Model\n\n\nFill in each layer for your core environmental problem. 2–3 bullets per layer. Mark\nuncertain areas with '?'. The hardest layer to fill = your best research opportunity.\n\n Layer                My project - fill in here\n EVENTS (visible)\n What are you\n                      • Mangoes reach retail markets with attractive colour and apparent ripeness, but buyers usually cannot tell\n observing right      how ripening was achieved.\n\n now?                 • A consumer has no quick, practical way to verify ripening-related characteristics at the point of purchase.\n                      • The proposed device is not yet validated; current readings cannot be presented as a definitive result.\n\n\n\n\n PATTERNS\n (trends)\n                      • Seasonal demand and limited selling windows create recurring pressure to move mangoes quickly.\n How long?            • Uniform appearance and predictable availability influence purchasing and trading decisions.\n Recurring?           • Artificial ripening practices recur across supply chains; the specific methods and prevalence vary and need\n                      field verification.\n\n\n\n\n STRUCTURES\n (rules &\n incentives)          • Long and fragmented supply chains separate consumers from harvest and ripening information.\n                      • Traders and vendors face incentives linked to speed, appearance, shelf life and reduced losses.\n What policies,       • Point-of-sale testing, traceability and independent verification are limited; applicable treatment rules and\n incentives,          enforcement shape practice.\n\n physical layouts\n produce this?\n MENTAL MODELS\n (root beliefs)\n                      • “Yellow colour means ripe” and “appearance indicates quality” are common assumptions.\n What do people       • Faster availability is often treated as commercially better than waiting for natural ripening.\n assume? What         • “A test is only needed if fruit looks suspicious” may discourage routine verification. These assumptions\n                      should be tested through interviews, not treated as universal beliefs.\n beliefs built the\n structures?\n\n\n Debrief prompt: 'Which layer was hardest to fill in?' - That is where your design\n research needs to go next.\n<PARSED TEXT FOR PAGE: 11 / 12>\n E - Leverage Points\n\n\nLook back at your CLD. Where is your current intervention acting? Could you act at a\nhigher level?\n\n #    Level           What you change                  My project example\n  4   Paramete        Numbers: prices, fines,          Set practical thresholds, test cost and turnaround time; provide\n      rs              subsidies                        affordable screening at markets. These tune the system but do not\n                                                       change its underlying incentives.\n      (weakest)\n 3    Feedback        Who sees what, when -            Make validated test results visible to vendors, buyers and inspectors;\n                                                       connect screening flags to confirmatory laboratory testing and a\n      structure       changing the loop                clear response process.\n\n 2    Goals &         What the system                  Shift the system goal from speed and appearance alone to safe,\n      rules           optimises - mandates,            transparent and standards-compliant ripening. Establish rules for\n                                                       traceability, verification and responsible claims.\n                      policy\n 1    Paradigm        The beliefs underlying all\n                                                       Shift the shared belief that attractive appearance is enough. Build a\n      s               structures                       culture in which ripening history and evidence-based quality matter,\n                                                       and where natural and approved ethylene ripening are not\n      (strongest                                       automatically treated as unsafe.\n      )\n\n Question                                  My answer\n What loop is keeping my problem in place? R1: Consumer preference for uniform appearance reinforces\n                                           pressure for fast supply and accelerated ripening. A weak\n                                                      verification loop allows practices to continue without clear feedback\n                                                      or accountability.\n\n My current design acts at level: (circle)            Level 4 – Parameters (the current prototype mainly changes access\n                                                      to a measurement / screening result).\n 4 / 3 / 2 / 1\n A higher-leverage intervention might be:             Build a trusted verification pathway: validated screening at markets,\n                                                      confirmatory laboratory testing for flagged samples, traceability and\n                                                      appropriate action by responsible authorities or supply-chain\n                                                      partners.\n\n To design at that level I would need to find         Which treatment-related markers remain detectable after transport\n                                                      and storage? Can starch and ethylene patterns distinguish\n out:                                                 treatment groups at comparable maturity? What is the false-\n                                                      negative rate? Which methods are legally permitted? Will vendors\n                                                      and consumers use the test, and who will act on a positive or\n                                                      inconclusive result?\n\n\n\n\n F - Humanity-Centered Design Lens\n\nBefore proposing your solution, evaluate your concept against the following questions.\n\n                                                                     Consumers gain clearer information at the point of\n 1    USER               Who directly benefits from this             purchase. Responsible vendors and operators can\n                                                                     demonstrate good practice. The device should report\n                         solution?                                   evidence and uncertainty, not make unsupported\n                                                                     claims.\n                                                                     Farmers, traders, vendors, ripening operators,\n 2    COMMUNITY          Who else will be affected?                  market inspectors and laboratories may be affected.\n                                                                     A false positive could unfairly damage a business; a\n                                                                     false negative could give consumers misplaced\n<PARSED TEXT FOR PAGE: 12 / 12>\n                                                                  confidence.\n                                                                  Potential benefits include better transparency and\n 3   ECOSYSTEM           What environmental or system             trust. Consider device cost, consumables, calibration,\n                                                                  electronic waste, energy use and the environmental\n                         impacts could occur?                     footprint of testing and supply-chain changes.\n                                                                  The test could become outdated as treatment\n 4   LONG TERM           What unintended                          practices or mango varieties change. Over-reliance\n                                                                  on a screening device could create false assurance,\n                         consequences might emerge                unfairly exclude small vendors, or encourage people\n                         after 5-10 years?                        to find ways around the test. Ongoing validation and\n                                                                  independent oversight will be needed.\n\n 5   PARTICIPATIO        Who should be involved in                Co-design with consumers, farmers, wholesalers,\n                                                                  vendors, ripening-facility operators, food-safety\n     N                   designing or testing this                authorities, food scientists and analytical laboratories.\n                                                                  Test prototypes in real markets with informed\n                         solution?                                consent and clear communication of limitations.\n\n\n\nReflection:\nCould this solution solve one problem while creating another?\nYes. It could improve transparency, but inaccurate results could falsely reassure consumers or unfairly harm\nvendors. A device focused only on artificial ripening could also label approved ethylene-ripened fruit as\nunsafe. Mitigation: distinguish ripening method from safety, validate against reference laboratory methods,\ninclude an inconclusive result, and avoid calling a mango “safe” or “unsafe” based on an unvalidated\nscreening result.",
+      "purpose": "Historical systems-thinking workbook"
+    },
+    {
+      "source_id": "P-S4",
+      "filename": "Day_6_IIT_Delhi_Prototyping_Notes.md",
+      "url": "https://chatgpt.com/library?file_id=libfile_4ad50e12fa008191a890f81f298683cd&account_id=personal",
+      "purpose": "See full text in learning JSON under L-S2. Includes prototype plan and validation."
+    },
+    {
+      "source_id": "P-S5",
+      "filename": "FRUITFULL Intelligent Mango Quality Scanner.png",
+      "url": "https://chatgpt.com/library?file_id=libfile_fa74675a6c188191b2ddd75127253ff6&account_id=personal",
+      "coverage": "Complete returned text window",
+      "text": "<IMAGE>\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nA\n\nDon’t just Pa\n5 e by colour.\nR Ul I judg hat’s inside.\n\nKnow W!\n\nIntelligent Mango Quality Analyser\n\nScan Smart. Eat Smart.\n\n.\n\n@ Scan Without\nFRUITFULL Cutting\nNon-destructive fruit\n\nScan & Know\nRapid point-of-purchase\n\nassessment assessment\n‘Mango\nsone See Beyond Al-Powered\nthe Surface Insights\n\nVisible and NIR\nspectral sensing\n\nIntelligent fruit\nquality prediction\n\nKnow Your Fruit One-Touch\nSweetness, moisture, Operation\nfirmness and ripeness Simple and intuitive\n\nestimation interaction\n\nPocket-Friendly\na Design\nFRUITFULL\n\nSmart Connectivity\n\nloT-enabled data\n\nCompact, lightweight acquisition\n\nand portable\n\nAffordable\nInnovation\n\nLow-cost sensing\ntechnology\n\nScan Green,\nWaste Less\nReusable and\nnon-destructive technology\n\nGED ail] ANatyse > ©) UNDERSTAND > \\—J CHOOSE\n= NO ll”\n\n8 Mage\nr(_Y) b>: | Ce Pm Proposed product capabilities,\n\nScalable to ™ subject to experimental\nOther Fruits\n\n\\ Empowers Builds Reduces\n- Consumers Trust Wastage\n\ni\n\ncalibration and validation.\n\n\n",
+      "purpose": "Early mango poster OCR"
+    },
+    {
+      "source_id": "P-S6",
+      "filename": "Smart Mango Testing Features Infographic.png",
+      "url": "https://chatgpt.com/library?file_id=libfile_3718ceb254108191867ce9fb4d691d62&account_id=personal",
+      "coverage": "Complete returned text window",
+      "text": "<IMAGE>\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nbe dai\n\nMulti-Parameter\n\n, Multispectral ag\nNon-Destructive ne ' serpin Al-Powered - pound\n\nH weetness, Moisture,\n\neet! (Vis + NIR) Analysis Firmness, Ripeness)\n\nTesting\n\nvl\nOne-Touch\nOperation\n\nSustainable\n\nCost-Effective\n& Reusable\n\nPortable & loT-Enabled\n& Scalable\n\nLightweight Connectivity\n\n\n",
+      "purpose": "Early mango feature infographic OCR"
+    },
+    {
+      "source_id": "P-S7",
+      "filename": "Multi-Food Analyzer Features Infographic.png",
+      "url": "https://chatgpt.com/library?file_id=libfile_d995e4d1e0a0819187e4e8090689bacf&account_id=personal",
+      "coverage": "Complete returned text window",
+      "text": "<IMAGE>\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nMulti-Food\nAnalysis\n\nFruits » Vegetables\nGrains ¢ Dairy & more\n\nRapid Results\n\nQuick, point-of-use\nassessment\n\nNon-Destructive\nTesting\n\nNo cutting or damage\n\nvl,\n\nOne-Touch\nOperation\n\nSimple and intuitive\nfor all users\n\nMultispectral\nSensing\n(Visible + NIR)\n\nPortable &\nLightweight\nHandheld and\neasy to carry\n\nMulti-Parameter\nEstimation\n\nRipeness, freshness,\nquality & safety indicators\n\nAl-Powered\nQuality Assessment\n\nData-driven and\nintelligent analysis\n\nloT-Enabled\nData Management\n\nStore, track and\nanalyse results\n\nSustainable\n& Scalable\n\nReusable, low-cost and\nadaptable to many foods\n\n\n",
+      "purpose": "Current multi-food feature infographic OCR"
+    },
+    {
+      "source_id": "P-S8",
+      "filename": "Magenta slides.pptx.pdf",
+      "url": "https://chatgpt.com/library?file_id=libfile_cf1bac2e27488191b92ffc2971d135e5&account_id=personal",
+      "purpose": "Team slides: problem statement, persona, journey and empathy map",
+      "coverage": "Complete extracted text",
+      "text": "<PARSED TEXT FOR PAGE: 1 / 3>\nProblem\n\n                                                       PROBLEM STATEMENT\n\n                                                       Urban fruit consumers lack a reliable and accessible way to\n                     PRIYA SHARMA\n                     Urban Consumer\n                                                       identify whether fruits are naturally or artificially ripened\n                                                       and assess their quality and suitability for consumption,\n                     29 years | IT Professional\n                     Urban India\n                                                       leading to uncertainty and difficulty in making informed\n                     Lives with spouse                 purchasing decisions.\n                     Health-conscious and family-\n                     oriented\n\n                                                       WHAT PRIYA WANTS TO KNOW\nGOALS                        PAIN POINTS               • How were these fruits ripened?\nBuy good-quality fruit       Cannot verify ripening\n                                                       • Are they good quality?\nMake informed choices        Relies on vendor claims   • Can I trust the information?\n<PARSED TEXT FOR PAGE: 2 / 3>\nUnderstanding the User Journey\nSCENARIO\n\nAfter work, Priya visits her neighbourhood market to buy mangoes for her family. The fruits look\nattractive, but she cannot tell how they were ripened. The vendor’s assurance does not fully resolve\nher doubts.\n\n\n\nCUSTOMER JOURNEY MAP\n\n       1 NEED                          2 DISCOVER                         3 INSPECT                        4 ASK                      5 DECIDE\n Plans to buy mangoes            Looks at the available fruits                                       Questions the vendor          Chooses based on\n                                                                     Checks colour, firmness\n                                                                                                                                  price and assurance\n                                                                           and smell\n\n                            →                                    →                               →                           →\n\n\n     Interested                           Curious                           Confused                       Doubtful                       Uncertain\n    No clear criteria                  Hard to compare                 Visual cues are limited        Cannot verify claims        Buys without confidence\n\n\n\n                   Journey insight: Priya’s confidence declines when she tries to assess the fruit and verify the vendor’s information.\n<PARSED TEXT FOR PAGE: 3 / 3>\nUnderstanding the User’s Perspective\n SAYS                                                                                                             THINKS\n • “Are these mangoes naturally ripened?”                                                                         • Does colour indicate natural ripening?\n • “How do I know if these fruits are good?”                                                                      • Are artificially ripened fruits harmful?\n • “Can I trust what the vendor says?”                                                                            • Can I verify this before buying?\n\n\n\n\n DOES                                                                                                             FEELS\n • Checks colour, firmness and smell                                                                              • Confused about ripening methods\n • Asks the vendor about fruit quality                                        PRIYA SHARMA                        • Concerned about food safety\n • Compares prices before selecting                                              Urban consumer                   • Uncertain while making a purchase\n\n\n\n\n                                                                              KEY USER INSIGHT\n                                                                      She needs confidence, not technical\n                                                                                  expertise.\n\n\n                                         PAINS: no reliable identification • no independent verification • limited accessible information"
+    },
+    {
+      "source_id": "P-S9",
+      "filename": "Poster_Team Magenta.pdf",
+      "url": "https://chatgpt.com/library?file_id=libfile_57b77f9050dc819184e65f110e091d7f&account_id=personal",
+      "purpose": "Team poster: problem framing, journey, empathy map and team roster",
+      "coverage": "Complete extracted text",
+      "text": "<PARSED TEXT FOR PAGE: 1 / 2>\n                                                         her doubts.\n                                                         attractive, but she cannot tell how they were ripened. The vendor’s assurance does not fully resolve\n                                                         After work, Priya visits her neighbourhood market to buy mangoes for her family. The fruits look\n\n                                                                                                                                                                SCENARIO\n                      PRIYA SHARMA\n                      Urban Consumer\n\n                       29 years | IT Professional\n                       Urban India\n                       Lives with spouse\n                       Health-conscious and family-\n                       oriented\n\n\n\n   GOALS                       PAIN POINTS\n   Buy good-quality fruit      Cannot verify ripening\n   Make informed choices       Relies on vendor claims\n\n\n\n\nPRIYA WANTS TO KNOW\n• How were these fruits ripened?\n• Are they good quality?\n• Can I trust the information?\n\n\n\n\nPROBLEM STATEMENT\n\n Urban fruit consumers lack a reliable and\n accessible way to identify whether fruits\n are naturally or artificially ripened and\n assess their quality and suitability for\n consumption, leading to uncertainty and\n difficulty in making informed purchasing\n decisions.\n<PARSED TEXT FOR PAGE: 2 / 2>\n       1 NEED                          2 DISCOVER                          3 INSPECT                           4 ASK                           5 DECIDE\n Plans to buy mangoes            Looks at the available fruits                                          Questions the vendor               Chooses based on\n                                                                      Checks colour, firmness\n                                                                                                                                          price and assurance\n                                                                            and smell\n                             →                                   →                                →                               →\n     Interested                           Curious                            Confused                          Doubtful                            Uncertain\n    No clear criteria                  Hard to compare                  Visual cues are limited           Cannot verify claims             Buys without confidence\n    SAYS                                                                                              THINKS\n    • “Are these mangoes naturally ripened?”                                                          • Does colour indicate natural ripening?\n    • “How do I know if these fruits are good?”                                                       • Are artificially ripened fruits harmful?\n    • “Can I trust what the vendor says?”                                                             • Can I verify this before buying?\n   DOES                                                                                               FEELS\n   • Checks colour, firmness and smell                                                                • Confused about ripening methods\n   • Asks the vendor about fruit quality                             PRIYA SHARMA                     • Concerned about food safety\n   • Compares prices before selecting                                                                 • Uncertain while making a purchase\n                                                                      Urban consumer\n\n\n\n\n                                                                                                                                                                     Team Members\n                        Key User Insight :        She needs confidence, not technical expertise.\nB Srinu I Kiran Wakchaure I Mahesh Makena I N Sangeetha I V V K Lakshmi"
+    },
+    {
+      "source_id": "P-S10",
+      "filename": "Team Magenta Ideation(1).pdf",
+      "url": "https://chatgpt.com/library?file_id=libfile_98d7cbc0e50c8191b43682876c9d419e&account_id=personal",
+      "purpose": "New upload of historical mango ideation proposal",
+      "coverage": "Extracted text matches the cited earlier copy",
+      "equivalent_extracted_text_source_id": "P-S2"
+    },
+    {
+      "source_id": "P-S11",
+      "filename": "Systems_Thinking_Mango_Project(1).docx",
+      "url": "https://chatgpt.com/library?file_id=libfile_77e5ba4db0548191ab83c7c8f71fa03a&account_id=personal",
+      "purpose": "New upload of historical mango systems-thinking workbook",
+      "coverage": "Extracted text matches the cited earlier copy",
+      "equivalent_extracted_text_source_id": "P-S3"
+    }
+  ],
+  "coverage_limit": "Relevant retrieved chats, source text and image OCR. Images are linked as assets. Full chat transcripts, image binaries and final test evidence are not embedded."
+}

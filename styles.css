@@ -590,6 +590,143 @@ tr:last-child td {
   font-size: 0.92rem;
 }
 
+.status-badge {
+  display: inline-block;
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  padding: 0.18rem 0.52rem;
+  border-radius: 5px;
+  vertical-align: middle;
+}
+
+.status-doc {
+  background: var(--teal-soft);
+  color: var(--teal);
+}
+
+.status-plan {
+  background: var(--blue-soft);
+  color: var(--blue);
+}
+
+.status-gap {
+  background: var(--amber-soft);
+  color: var(--amber);
+}
+
+.status-warn {
+  background: var(--accent-soft);
+  color: var(--accent-text);
+}
+
+.cite {
+  display: inline-block;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.74rem;
+  font-weight: 600;
+  padding: 0.08rem 0.38rem;
+  border-radius: 4px;
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  color: var(--text-muted);
+  vertical-align: baseline;
+}
+
+.meta-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 0.85rem;
+  margin-top: 1rem;
+}
+
+.meta-item {
+  background: var(--surface-alt);
+  border-radius: 9px;
+  padding: 0.85rem 1rem;
+}
+
+.meta-label {
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-muted);
+}
+
+.meta-value {
+  font-weight: 600;
+  margin-top: 0.2rem;
+  color: var(--text);
+}
+
+.journey-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 0.75rem;
+  margin-top: 0.85rem;
+}
+
+.journey-step {
+  background: var(--surface-alt);
+  border-radius: 9px;
+  padding: 0.85rem;
+  border-top: 3px solid var(--blue);
+}
+
+.journey-step h4 {
+  margin: 0 0 0.35rem;
+  font-size: 0.92rem;
+}
+
+.journey-step p {
+  margin: 0.2rem 0;
+  font-size: 0.82rem;
+  color: var(--text-muted);
+}
+
+.iceberg-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  margin-top: 0.85rem;
+}
+
+.iceberg-layer {
+  border-radius: 9px;
+  padding: 0.9rem 1rem;
+  border: 1px solid var(--border);
+  background: var(--surface-alt);
+}
+
+.iceberg-layer h4 {
+  margin: 0 0 0.35rem;
+  font-size: 0.92rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.iceberg-layer ul {
+  margin: 0;
+  padding-left: 1.15rem;
+  font-size: 0.88rem;
+  color: var(--text-muted);
+}
+
+.gap-box {
+  margin-top: 0.85rem;
+  border-left: 3px solid var(--amber);
+  background: var(--amber-soft);
+  padding: 0.75rem 1rem;
+  border-radius: 0 8px 8px 0;
+  font-size: 0.88rem;
+}
+
+.gap-box strong {
+  color: var(--amber);
+}
+
 .site-footer {
   border-top: 1px solid var(--border);
   padding: 2rem 0;

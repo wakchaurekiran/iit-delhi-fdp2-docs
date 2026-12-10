@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Part II: Group Project · IIT Delhi Makerspace FDP 2.0</title>
+  <title>Part II: Team Magenta Project · IIT Delhi Makerspace FDP 2.0</title>
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -16,7 +16,7 @@
       <nav class="nav-links" aria-label="Primary navigation">
         <a href="index.html">Overview</a>
         <a href="workshop.html">Part I: Workshop Learnings</a>
-        <a class="active" href="project.html">Part II: Group Project</a>
+        <a class="active" href="project.html">Part II: Team Magenta Project</a>
         <button id="themeToggle" class="theme-btn" type="button">Dark Mode</button>
       </nav>
     </div>
@@ -25,180 +25,462 @@
   <main>
     <section class="hero">
       <div class="container">
-        <span class="eyebrow">Part II · Group Project Documentation</span>
-        <h1>[Group Project Title]</h1>
+        <span class="eyebrow">Part II · Team Magenta Case Study · As of 10 December 2026</span>
+        <h1>Portable Multi-Food Quality Analyser (Team Magenta)</h1>
         <p class="lead">
-          A problem-solving prototype designed and built during FDP 2.0 at the IIT Delhi Makerspace — following the complete Empathize → Define → Ideate → Prototype → Systems → Test &amp; Refine workflow.
+          Design and engineering case study for <strong>Team Magenta</strong> at IIT Delhi Makerspace FDP 2.0. Covers the current <strong>multi-food</strong> portable visible/NIR analyser direction <span class="cite">P-C1, P-S7</span> alongside earlier fruit-ripening and mango-specific design artefacts, systems analysis, BOM plans, and open validation tasks.
         </p>
+        <div class="hero-actions">
+          <a class="btn" href="IITD_Team_Magenta_Project.md">Download / View Markdown</a>
+          <a class="btn" href="workshop.html">← Part I: Workshop Learnings</a>
+        </div>
       </div>
     </section>
 
     <section class="section">
       <div class="container doc-layout">
         <aside class="toc" aria-label="Project sections">
-          <div class="toc-title">Project Sections</div>
-          <a href="#overview">1. Overview &amp; Team</a>
-          <a href="#empathize">2. Empathize &amp; Field Insights</a>
-          <a href="#define">3. Define Problem Statement</a>
-          <a href="#ideation">4. Ideation &amp; Selection</a>
-          <a href="#low-fi">5. Low-Fidelity Prototyping</a>
-          <a href="#systems-high-fi">6. Systems &amp; High-Fidelity Build</a>
-          <a href="#testing">7. User Testing &amp; Iteration</a>
-          <a href="#poster-bom">8. Poster, BOM &amp; Files</a>
+          <div class="toc-title">Case Study Sections</div>
+          <a href="#summary">1. Summary &amp; Scope</a>
+          <a href="#framing">2. User &amp; Problem Framing</a>
+          <a href="#systems">3. Systems Analysis</a>
+          <a href="#evolution">4. Concept Evolution</a>
+          <a href="#prototype">5. Prototype &amp; BOMs</a>
+          <a href="#validation">6. Validation &amp; Usability</a>
+          <a href="#poster">7. Poster &amp; Demo</a>
+          <a href="#evidence">8. Open Decisions &amp; Sources</a>
         </aside>
 
         <div class="doc-content">
-          <section id="overview" class="doc-section">
-            <span class="part-tag tag-blue">1 · Overview &amp; Team</span>
-            <h2>Project Summary &amp; Team Members</h2>
+          <!-- 1. Summary & Scope -->
+          <section id="summary" class="doc-section">
+            <span class="part-tag tag-blue">1 · Project Summary &amp; Current Scope</span>
+            <h2>Team Magenta — Overview &amp; Scope Evolution</h2>
             <p>
-              Provide a 3–4 sentence summary of the problem your team chose, who it serves, and what your final prototype demonstrates.
+              Team Magenta is developing a portable, non-destructive optical quality analyser concept <span class="cite">P-S2, P-S7</span>. While earlier workshop deliverables framed the problem around artificial mango ripening (initially under the working name <em>Fruitfull</em> <span class="cite">P-S1</span>), the current user-confirmed direction broadens the hardware platform to a <strong>portable analyser for a variety of foods</strong>—including fruits, vegetables, grains, and dairy as candidate categories to explore <span class="cite">P-C1, P-S7</span>—with mango retained as the earlier development proposal and a candidate pilot if confirmed by the team.
             </p>
-            <div class="table-wrap" style="margin-top: 1rem;">
+
+            <div class="meta-grid">
+              <div class="meta-item">
+                <div class="meta-label">Team &amp; Mentor</div>
+                <div class="meta-value">Team Magenta · Mentor: Prasanna <span class="cite">P-S1</span></div>
+              </div>
+              <div class="meta-item">
+                <div class="meta-label">Poster Roster <span class="cite">P-S9</span></div>
+                <div class="meta-value">B Srinu · Kiran Wakchaure · Mahesh Makena · N Sangeetha · V V K Lakshmi</div>
+              </div>
+              <div class="meta-item">
+                <div class="meta-label">Early Working Name</div>
+                <div class="meta-value">Fruitfull <span class="cite">P-S1</span> (Systems workbook: Mahesh <span class="cite">P-S3</span>)</div>
+              </div>
+              <div class="meta-item">
+                <div class="meta-label">Current Evidence Status</div>
+                <div class="meta-value"><span class="status-badge status-plan">Concept &amp; BOM Planned · Build/Tests Pending</span></div>
+              </div>
+            </div>
+
+            <div class="table-wrap" style="margin-top: 1.25rem;">
               <table>
                 <thead>
                   <tr>
-                    <th>Team Member</th>
-                    <th>Institution / Affiliation</th>
-                    <th>Role / Contribution</th>
+                    <th>Stage</th>
+                    <th>Scope</th>
+                    <th>Evidence Status</th>
+                    <th>Sources</th>
                   </tr>
                 </thead>
                 <tbody>
                   <tr>
-                    <td>Member 1 (Update Name)</td>
-                    <td>Institution</td>
-                    <td>Problem Framing, CAD / Fabrication</td>
+                    <td>Original workshop brief</td>
+                    <td>Fruit ripening at point of purchase</td>
+                    <td><span class="status-badge status-doc">Documented discussion</span></td>
+                    <td><span class="cite">P-C1, P-S1, P-S8, P-S9</span></td>
                   </tr>
                   <tr>
-                    <td>Member 2 (Update Name)</td>
-                    <td>Institution</td>
-                    <td>Electronics &amp; Firmware</td>
+                    <td>Spiral 1</td>
+                    <td>Colour and odour IoT concept using simple sensing</td>
+                    <td><span class="status-badge status-plan">Documented component plan</span></td>
+                    <td><span class="cite">P-S1, P-C2</span></td>
                   </tr>
                   <tr>
-                    <td>Member 3 (Update Name)</td>
-                    <td>Institution</td>
-                    <td>User Research, Testing &amp; Poster</td>
+                    <td>Spiral 2 &amp; ideation proposal</td>
+                    <td>Handheld, non-destructive visible/NIR mango-quality research prototype</td>
+                    <td><span class="status-badge status-plan">Documented proposal</span></td>
+                    <td><span class="cite">P-S1, P-S2, P-S4</span></td>
+                  </tr>
+                  <tr>
+                    <td><strong>Current user direction</strong></td>
+                    <td>Portable analyser for a variety of foods (poster names fruits, vegetables, grains, dairy as examples to explore)</td>
+                    <td><span class="status-badge status-warn">Confirmed direction; category metrics unverified</span></td>
+                    <td><span class="cite">P-C1, P-S7</span></td>
                   </tr>
                 </tbody>
               </table>
             </div>
           </section>
 
-          <section id="empathize" class="doc-section">
-            <span class="part-tag tag-blue">2 · Day 2 (JK)</span>
-            <h2>Empathize — Understanding Real Human Needs</h2>
-            <p>Document who you observed or interviewed, what pain points emerged, and what surprised the team.</p>
-            <div class="placeholder-box">
-              <strong>Add Field Evidence:</strong> Stakeholders interviewed, observation notes, quotes, and environment constraints.
-            </div>
-          </section>
+          <!-- 2. User & Problem Framing -->
+          <section id="framing" class="doc-section">
+            <span class="part-tag tag-blue">2 · User &amp; Problem Framing</span>
+            <h2>Working Problem Statement &amp; Historical Design Artefacts</h2>
 
-          <section id="define" class="doc-section">
-            <span class="part-tag tag-blue">3 · Day 2 (JK)</span>
-            <h2>Define — Framing the Right Problem</h2>
             <div class="callout">
-              <strong>Problem Statement:</strong> <em>[Target User]</em> needs a way to <em>[core need]</em> because <em>[root insight from empathy research]</em>.
+              <strong>Working Problem Statement (Multi-Food Scope):</strong> How might we help shoppers assess selected quality attributes of different foods at the point of purchase when appearance and seller information leave them uncertain?
             </div>
-            <p>List functional requirements, non-functional constraints (cost, portability, safety, power), and success metrics.</p>
-          </section>
 
-          <section id="ideation" class="doc-section">
-            <span class="part-tag tag-teal">4 · Day 4 (SV)</span>
-            <h2>Ideation — Generating &amp; Selecting Ideas</h2>
-            <p>Summarize the alternative concepts generated and the decision criteria used to select the final solution.</p>
-            <div class="placeholder-box">
-              <strong>Add Concept Matrix / Sketches:</strong> Compare top 3 concepts across feasibility, user impact, cost, and buildability within workshop time.
-            </div>
-          </section>
-
-          <section id="low-fi" class="doc-section">
-            <span class="part-tag tag-teal">5 · Day 4 (PK)</span>
-            <h2>Low-Fidelity Prototyping</h2>
-            <p>Document rapid low-fidelity experiments across the four lenses taught in Session 2 on Day 4:</p>
-            <div class="grid-2" style="margin-top: 0.85rem;">
-              <div class="session-box">
-                <div class="session-time">Physical</div>
-                <div class="session-title">Cardboard / foam / quick mockups to test ergonomics and form factor.</div>
+            <div class="grid-2" style="margin-top: 1rem;">
+              <div class="card">
+                <span class="status-badge status-warn">Synthetic Persona · Pending User Research</span>
+                <h3 style="margin-top: 0.5rem;">Working Primary User</h3>
+                <p><strong>Quality-conscious retail shopper</strong> in a market or food store.</p>
+                <ul>
+                  <li><strong>Goals:</strong> Make a quick purchase decision; understand quality or ripeness in plain language; compare samples without damaging them.</li>
+                  <li><strong>Constraints:</strong> Limited time; limited access to verified records; variable lighting, sample sizes, and vendor cooperation.</li>
+                </ul>
               </div>
-              <div class="session-box">
-                <div class="session-time">Digital</div>
-                <div class="session-title">UI wireframes, logic flowcharts, or simulated sensor outputs.</div>
-              </div>
-              <div class="session-box">
-                <div class="session-time">Communication</div>
-                <div class="session-title">How the product communicates status, alerts, and affordances to users.</div>
-              </div>
-              <div class="session-box">
-                <div class="session-time">Behaviour</div>
-                <div class="session-title">Role-play / Wizard-of-Oz tests of real human interaction with the solution.</div>
+              <div class="card">
+                <span class="status-badge status-doc">Analytical Distinctions</span>
+                <h3 style="margin-top: 0.5rem;">Separating Distinct Questions <span class="cite">P-C1</span></h3>
+                <ul>
+                  <li>Organic production or certification is a separate regulatory/supply-chain claim.</li>
+                  <li>Present quality, freshness, and ripeness depend on the specific food and target measured.</li>
+                  <li>Ripening history requires verified process records and a dedicated validation study.</li>
+                  <li>Health or safety claims require separately validated evidence and reference methods.</li>
+                </ul>
               </div>
             </div>
-          </section>
 
-          <section id="systems-high-fi" class="doc-section">
-            <span class="part-tag tag-amber">6 · Days 5–6 (JD, PVMR, Makerspace)</span>
-            <h2>Systems Thinking &amp; High-Fidelity Prototype</h2>
+            <h3 style="margin-top: 1.5rem;">Historical Mango Design Artefact — Persona, Journey &amp; Empathy Map <span class="cite">P-S8, P-S9</span></h3>
             <p>
-              Describe your system block diagram, spiral development iterations, and Makerspace fabrication steps (3D printing, laser cutting, CNC routing, DIY electronics, and assembly).
+              <em>Note:</em> Team slides (<span class="cite">P-S8</span>) and poster (<span class="cite">P-S9</span>) document the original mango-shopping framing. These are <strong>team design artefacts</strong>; the persona, scenario, and attributed quotes require field confirmation before being cited as interview evidence.
             </p>
-            <div class="placeholder-box">
-              <strong>Add System Diagram &amp; Build Photos:</strong> Save images in <code>assets/</code> and link them here (e.g., <code>&lt;img src="assets/prototype.jpg" alt="High-fidelity prototype"&gt;</code>).
+            <div class="card" style="margin-top: 0.75rem;">
+              <p><strong>Original Framing:</strong> Urban fruit shoppers lack accessible, reliable information for judging ripening history and fruit quality at purchase <span class="cite">P-S8, P-S9</span>.</p>
+              <p><strong>Design Persona — Priya Sharma</strong> (29, IT professional, Urban India, lives with spouse; health-conscious and family-oriented). <em>Scenario:</em> After work, Priya visits a neighbourhood market to buy mangoes; the fruit looks attractive, but the vendor’s assurance does not resolve her doubts <span class="cite">P-S8, P-S9</span>.</p>
+
+              <div class="journey-grid">
+                <div class="journey-step">
+                  <h4>1. Need</h4>
+                  <p><strong>Action:</strong> Plans to buy mangoes</p>
+                  <p><strong>Emotion:</strong> Interested</p>
+                  <p><strong>Friction:</strong> No clear criteria</p>
+                </div>
+                <div class="journey-step">
+                  <h4>2. Discover</h4>
+                  <p><strong>Action:</strong> Looks at available fruit</p>
+                  <p><strong>Emotion:</strong> Curious</p>
+                  <p><strong>Friction:</strong> Hard to compare</p>
+                </div>
+                <div class="journey-step">
+                  <h4>3. Inspect</h4>
+                  <p><strong>Action:</strong> Checks colour, firmness, smell</p>
+                  <p><strong>Emotion:</strong> Confused</p>
+                  <p><strong>Friction:</strong> Sensory cues limited</p>
+                </div>
+                <div class="journey-step">
+                  <h4>4. Ask</h4>
+                  <p><strong>Action:</strong> Questions the vendor</p>
+                  <p><strong>Emotion:</strong> Doubtful</p>
+                  <p><strong>Friction:</strong> Cannot verify claims</p>
+                </div>
+                <div class="journey-step">
+                  <h4>5. Decide</h4>
+                  <p><strong>Action:</strong> Chooses on price &amp; assurance</p>
+                  <p><strong>Emotion:</strong> Uncertain</p>
+                  <p><strong>Friction:</strong> Buys with low confidence</p>
+                </div>
+              </div>
+
+              <div class="grid-2" style="margin-top: 1rem;">
+                <div class="session-box">
+                  <div class="session-time">Empathy Map · Says &amp; Thinks <span class="cite">P-S8, P-S9</span></div>
+                  <p style="margin:0.25rem 0;"><strong>Says:</strong> Asks how the fruit was ripened, whether it is good quality, and whether the vendor can be trusted.</p>
+                  <p style="margin:0.25rem 0;"><strong>Thinks:</strong> Wonders whether colour indicates natural ripening, whether there are safety concerns, and how to verify before buying.</p>
+                </div>
+                <div class="session-box">
+                  <div class="session-time">Empathy Map · Does &amp; Feels <span class="cite">P-S8, P-S9</span></div>
+                  <p style="margin:0.25rem 0;"><strong>Does:</strong> Checks colour, firmness, and smell; asks vendor; compares prices.</p>
+                  <p style="margin:0.25rem 0;"><strong>Feels:</strong> Confused about ripening history, concerned about food safety, uncertain at purchase.</p>
+                </div>
+              </div>
+              <p style="margin-top: 0.85rem;"><strong>Key Design Insight:</strong> <em>“She needs confidence, not technical expertise.”</em> Confidence drops during inspection and verification—communicate the measured attribute and its uncertainty in plain language shoppers can act on <span class="cite">P-S8, P-S9</span>.</p>
             </div>
           </section>
 
-          <section id="testing" class="doc-section">
-            <span class="part-tag tag-red">7 · Day 7 (JD, PK, SV, Makerspace)</span>
-            <h2>User Testing, Feedback &amp; Iteration</h2>
-            <p>Record what happened when real users or mentors tested the prototype, what failed or caused friction, and how you refined it.</p>
-            <div class="table-wrap" style="margin-top: 0.85rem;">
+          <!-- 3. Systems Analysis -->
+          <section id="systems" class="doc-section">
+            <span class="part-tag tag-amber">3 · Systems Analysis (Day 5 Workbook)</span>
+            <h2>Stakeholders, Feedback Loops, Iceberg Model &amp; Humanity-Centered Lens <span class="cite">P-S3</span></h2>
+            <p>
+              Completed in the Day 5 Faculty Studio Workbook (attributed to Mahesh; topic: <em>Market-level Mango Artificial Ripening Screening</em>) <span class="cite">P-S3</span>. Root issue: <strong>information asymmetry and limited traceability</strong> reduce the shopper’s ability to judge quality and interpret supply-chain claims.
+            </p>
+
+            <h3>Stakeholder Map <span class="cite">P-S3</span></h3>
+            <div class="table-wrap" style="margin-top: 0.5rem;">
               <table>
                 <thead>
                   <tr>
-                    <th>Iteration</th>
-                    <th>Observation / Issue Found</th>
-                    <th>Change Implemented</th>
+                    <th>Stakeholder</th>
+                    <th>Influence</th>
+                    <th>How Impacted by System</th>
                   </tr>
                 </thead>
                 <tbody>
-                  <tr>
-                    <td>v0.1 (Low-Fi)</td>
-                    <td>Describe initial test finding</td>
-                    <td>Describe design adjustment</td>
-                  </tr>
-                  <tr>
-                    <td>v1.0 (High-Fi)</td>
-                    <td>Describe Day 6–7 feedback</td>
-                    <td>Describe final refinement before presentation</td>
-                  </tr>
+                  <tr><td>Consumers / buyers</td><td>High</td><td>High — rely on visible cues; limited access to testing</td></tr>
+                  <tr><td>Farmers / growers</td><td>Medium</td><td>High — harvest maturity, handling &amp; market expectations affect them</td></tr>
+                  <tr><td>Wholesalers / traders</td><td>High</td><td>High — manage supply speed, appearance, losses &amp; demand</td></tr>
+                  <tr><td>Ripening facility operators</td><td>High</td><td>High — treatment choices &amp; practices sit at the centre of the system</td></tr>
+                  <tr><td>Retail vendors</td><td>Medium</td><td>High — face customer expectations &amp; reputational consequences</td></tr>
+                  <tr><td>Food safety authorities / regulators</td><td>High</td><td>High — set and enforce permitted practices &amp; standards</td></tr>
+                  <tr><td>Testing labs / researchers</td><td>Medium</td><td>Medium — provide reference methods and validation</td></tr>
                 </tbody>
               </table>
             </div>
+
+            <div class="grid-2" style="margin-top: 1rem;">
+              <div class="card">
+                <h3>Causal Loop Dynamics <span class="cite">P-S3</span></h3>
+                <ul>
+                  <li><strong>Reinforcing Loop (R1):</strong> Demand for uniformly ripe fruit → supplier pressure for fast supply → accelerated ripening → greater availability of uniform fruit → stronger buyer expectation of uniform appearance.</li>
+                  <li><strong>Proposed Balancing Loop (B1):</strong> Accessible screening + credible verification → higher detection/accountability → lower incentive for improper treatment practices.</li>
+                  <li><strong>Delays:</strong> Time lag between harvest/treatment, transport, sale, and testing can cause treatment markers to fade—risking false negatives if misinterpreted as proof of no treatment.</li>
+                </ul>
+              </div>
+              <div class="card">
+                <h3>Leverage Points &amp; Humanity-Centered Lens <span class="cite">P-S3</span></h3>
+                <ul>
+                  <li><strong>Current Prototype Level:</strong> <em>Level 4 (Parameters)</em> — changes access to a screening measurement.</li>
+                  <li><strong>Higher Leverage (Levels 3–1):</strong> Link validated market screening to confirmatory lab testing and batch traceability; avoid conflating natural/approved ethylene ripening with unsafe practices.</li>
+                  <li><strong>Unintended Consequences Mitigation:</strong> Include an explicit <em>inconclusive</em> result; never label a sample “safe” or “unsafe” from an unvalidated reading to avoid misleading buyers or unfairly harming small vendors.</li>
+                </ul>
+              </div>
+            </div>
+
+            <h3 style="margin-top: 1.25rem;">Iceberg Model <span class="cite">P-S3</span></h3>
+            <div class="iceberg-stack">
+              <div class="iceberg-layer">
+                <h4>1. Events (Visible)</h4>
+                <ul>
+                  <li>Fruit reaches markets with attractive colour, yet buyers cannot tell how ripening occurred; no quick point-of-sale check exists.</li>
+                </ul>
+              </div>
+              <div class="iceberg-layer">
+                <h4>2. Patterns (Trends)</h4>
+                <ul>
+                  <li>Seasonal demand and short selling windows drive recurring pressure for fast turnaround and uniform appearance.</li>
+                </ul>
+              </div>
+              <div class="iceberg-layer">
+                <h4>3. Structures (Rules &amp; Incentives)</h4>
+                <ul>
+                  <li>Long, fragmented supply chains separate buyers from harvest/treatment data; traders face incentives tied to speed and shelf life while point-of-sale traceability is limited.</li>
+                </ul>
+              </div>
+              <div class="iceberg-layer">
+                <h4>4. Mental Models (Root Beliefs)</h4>
+                <ul>
+                  <li>Assumptions such as “yellow colour means ripe,” “appearance indicates quality,” and “testing is only needed if fruit looks suspicious” (noted as hypotheses to test via interviews).</li>
+                </ul>
+              </div>
+            </div>
           </section>
 
-          <section id="poster-bom" class="doc-section">
-            <span class="part-tag tag-blue">8 · Day 6–7 (TS &amp; Showcase)</span>
-            <h2>Poster, Bill of Materials (BOM) &amp; Design Files</h2>
-            <p>Include your showcase poster (from Day 6 Poster Making with TS), component list, estimated prototype cost, and CAD/firmware files.</p>
-            <div class="table-wrap" style="margin-top: 0.85rem;">
+          <!-- 4. Concept Evolution -->
+          <section id="evolution" class="doc-section">
+            <span class="part-tag tag-teal">4 · Concept Evolution &amp; Literature Benchmarks</span>
+            <h2>From Spiral 1 to Spiral 2 &amp; Multi-Food Platform</h2>
+            <p>
+              Across Days 4–6, the team evaluated multiple sensing and non-sensing pathways <span class="cite">P-S1, P-S2, P-C2</span>:
+            </p>
+            <ul>
+              <li><strong>Spiral 1 (Colour + Odour IoT):</strong> Acrylic enclosure with MQ-135 gas sensor, TCS3200 colour sensor, ESP32-CAM, 5 kg load cell + HX711, and 16×2 LCD <span class="cite">P-S1</span>.</li>
+              <li><strong>Alternatives Explored:</strong> AS7265x spectral sensor, BME688 VOC sensor, simple colour/odour sensing, and non-hardware traceability/consumer-information interventions <span class="cite">P-C2, P-S2</span>. <em>Terminology note:</em> chat wording in <span class="cite">P-C2</span> wrote “calcium carbonate,” whereas the earlier brief named <em>calcium carbide</em> as the ripening-agent concern; both terms are kept distinct pending verification.</li>
+              <li><strong>Spiral 2 (Handheld Visible/NIR Multispectral):</strong> Compact 3D-printed enclosure with AS7343 spectral breakout, 850 nm illumination LED, ESP32, 0.96″ OLED, and push buttons <span class="cite">P-S1, P-S2, P-S4</span>.</li>
+            </ul>
+
+            <h3 style="margin-top: 1.15rem;">Published Mango NIR Research Benchmarks <span class="cite">P-S2</span></h3>
+            <p>
+              <span class="status-badge status-warn">Literature Benchmarks Only — Not Measured Prototype Performance</span> These published results from prior studies on specific mango datasets served as feasibility references in the ideation proposal <span class="cite">P-S2</span>:
+            </p>
+            <div class="table-wrap" style="margin-top: 0.65rem;">
               <table>
                 <thead>
                   <tr>
-                    <th>Component / Material</th>
-                    <th>Quantity</th>
-                    <th>Purpose</th>
+                    <th>Parameter</th>
+                    <th>Published Performance</th>
+                    <th>Reference Cited in <span class="cite">P-S2</span></th>
                   </tr>
                 </thead>
                 <tbody>
-                  <tr>
-                    <td>Controller / Sensor / Material</td>
-                    <td>1</td>
-                    <td>Describe role in prototype</td>
-                  </tr>
-                  <tr>
-                    <td>Enclosure (3D Printed / Laser Cut)</td>
-                    <td>1</td>
-                    <td>Mechanical housing &amp; mounting</td>
-                  </tr>
+                  <tr><td>Soluble Solids (TSS)</td><td>R² = 0.92; RMSEP = 0.55 °Brix</td><td>Marques et al. (2016) — Tommy Atkins</td></tr>
+                  <tr><td>Dry Matter Content</td><td>R² = 0.67; RMSEP = 0.51%</td><td>Marques et al. (2016)</td></tr>
+                  <tr><td>Titratable Acidity</td><td>R² = 0.50; RMSEP = 0.17% citric acid</td><td>Marques et al. (2016)</td></tr>
+                  <tr><td>Pulp Firmness</td><td>R² = 0.72; RMSEP = 12.2 N</td><td>Marques et al. (2016)</td></tr>
+                  <tr><td>Soluble Solids (TSS)</td><td>R² = 0.90; SEP = 1.2</td><td>Rungpichayapichet et al. (2016)</td></tr>
+                  <tr><td>Firmness</td><td>R² = 0.82; SEP = 4.22 N</td><td>Rungpichayapichet et al. (2016)</td></tr>
+                  <tr><td>Titratable Acidity</td><td>R² = 0.74; SEP = 0.38%</td><td>Rungpichayapichet et al. (2016)</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p style="font-size: 0.86rem; color: var(--text-muted); margin-top: 0.5rem;">
+              Additional cited references in <span class="cite">P-S2</span>: Munawar et al. (2016), Lakade et al. (2019 — NIR for calcium carbide detection in mangoes), and Chaudhary et al. (2025 — systematic review).
+            </p>
+          </section>
+
+          <!-- 5. Prototype & BOMs -->
+          <section id="prototype" class="doc-section">
+            <span class="part-tag tag-amber">5 · Prototype Design &amp; Component Lists</span>
+            <h2>Spiral 1 &amp; Spiral 2 Hardware Plans <span class="status-badge status-plan">Planned / Unverified Assembly</span></h2>
+            <p>
+              Assembly status, optical calibration, and measured sensor performance remain to be documented with build photos and test logs <span class="cite">P-S1, P-S4</span>.
+            </p>
+
+            <div class="grid-2" style="margin-top: 0.85rem;">
+              <div>
+                <h3>Spiral 1 BOM (Colour &amp; Odour IoT) <span class="cite">P-S1</span></h3>
+                <div class="table-wrap">
+                  <table>
+                    <thead><tr><th>Component</th><th>Qty</th></tr></thead>
+                    <tbody>
+                      <tr><td>Transparent acrylic sheet (75 × 40 cm, 3 mm)</td><td>1</td></tr>
+                      <tr><td>MQ-135 gas sensor</td><td>1</td></tr>
+                      <tr><td>TCS3200 colour sensor</td><td>1</td></tr>
+                      <tr><td>ESP32 + cable</td><td>1</td></tr>
+                      <tr><td>16 × 2 LCD display</td><td>1</td></tr>
+                      <tr><td>Push buttons</td><td>2</td></tr>
+                      <tr><td>ESP32 camera</td><td>1</td></tr>
+                      <tr><td>5 kg load cell + HX711 amplifier</td><td>1 each</td></tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+
+              <div>
+                <h3>Spiral 2 BOM (Handheld Multispectral) <span class="cite">P-S1, P-S2</span></h3>
+                <div class="table-wrap">
+                  <table>
+                    <thead><tr><th>Component</th><th>Qty</th><th>Indicative Cost* <span class="cite">P-S2</span></th></tr></thead>
+                    <tbody>
+                      <tr><td>AS7343 spectral sensor breakout</td><td>1</td><td>₹1,603</td></tr>
+                      <tr><td>ESP32 dev board &amp; cable</td><td>1</td><td>₹375</td></tr>
+                      <tr><td>0.96″ I²C OLED (128 × 64)</td><td>1</td><td>₹144</td></tr>
+                      <tr><td>850 nm LED (illumination)</td><td>1</td><td>—</td></tr>
+                      <tr><td>Push buttons (scan / select / reset)</td><td>2–3</td><td>₹45</td></tr>
+                      <tr><td>PCB / protoboard &amp; jumpers</td><td>1 set</td><td>₹200–250</td></tr>
+                      <tr><td>3D-printed light-shielding enclosure</td><td>TBD</td><td>In-house</td></tr>
+                    </tbody>
+                  </table>
+                </div>
+                <p style="font-size: 0.82rem; color: var(--text-muted); margin-top: 0.4rem;">*Indicative unit costs from ideation proposal <span class="cite">P-S2</span>; actual spend unverified.</p>
+              </div>
+            </div>
+
+            <div class="grid-2" style="margin-top: 1.25rem;">
+              <div class="card">
+                <h3>Optical &amp; Hardware Notes <span class="cite">P-S4</span></h3>
+                <ul>
+                  <li>Verify the selected AS7343 module’s spectral response and illumination coverage before making wavelength claims.</li>
+                  <li>Enforce consistent sample positioning, controlled illumination (850 nm LED), ambient-light shielding, and reference checks.</li>
+                </ul>
+              </div>
+              <div class="card">
+                <h3>Candidate Software Flow <span class="cite">P-S2, P-S4</span></h3>
+                <ol style="margin:0; padding-left:1.2rem; color:var(--text-muted);">
+                  <li>Select supported food profile</li>
+                  <li>Place / align sample</li>
+                  <li>Trigger scan</li>
+                  <li>Check acquisition quality (or prompt rescan)</li>
+                  <li>Report scan status or validated estimate</li>
+                  <li>Log scan metadata &amp; results (if IoT logging enabled)</li>
+                </ol>
+              </div>
+            </div>
+          </section>
+
+          <!-- 6. Validation & Usability -->
+          <section id="validation" class="doc-section">
+            <span class="part-tag tag-red">6 · Validation &amp; Usability Plan</span>
+            <h2>Proposed Validation Sequence &amp; Current Test Status</h2>
+            <p>
+              Following Day 6 coaching with Dr. Jay Dhariwal <span class="cite">P-S4 / L-S2</span>, validation proceeds incrementally rather than claiming multi-food accuracy upfront:
+            </p>
+            <ol>
+              <li>Establish stable optical acquisition and measure repeatability at the same point and after removing/reseating the sample.</li>
+              <li>Run shopper usability tests: observe whether users can position the probe, trigger a scan, and interpret messages like <em>“Scan complete”</em> or <em>“Reposition and rescan.”</em></li>
+              <li>Select <strong>one food type and one measurable target</strong> for the initial calibration (e.g., mango TSS in °Brix paired with a reference refractometer).</li>
+              <li>Log sample ID, food/variety, batch, scan position, acquisition settings, ambient conditions, and reference reading.</li>
+              <li>Keep repeated scans of the same sample together when splitting data; reserve independent batches for held-out testing.</li>
+              <li>Explore spectral variation with PCA, compare PLS regression (or classifier) against a simple baseline, and report bias and prediction error on held-out samples.</li>
+              <li>Expand to additional foods/targets only with dedicated calibration datasets; run a separate study with verified treatment records for any ripening-history claim.</li>
+            </ol>
+
+            <div class="gap-box">
+              <strong>Verified Test Results:</strong> None recorded yet (<code>verified_test_results: []</code> as of 10 Dec 2026). Any quality estimate shown in a workshop demo before calibration is strictly illustrative.
+            </div>
+          </section>
+
+          <!-- 7. Poster & Demo -->
+          <section id="poster" class="doc-section">
+            <span class="part-tag tag-blue">7 · Poster &amp; Demonstration</span>
+            <h2>Multi-Food Feature Poster &amp; Earlier Visual Assets</h2>
+            <p>
+              The latest requested visual asset (<span class="cite">P-S7</span>, <em>Multi-Food Analyzer Features Infographic</em>) presents 10 <strong>proposed capabilities</strong> across Fruits, Vegetables, Grains, and Dairy, explicitly captioned: <em>“Proposed capabilities. Food-specific calibration and validation are pending.”</em>
+            </p>
+            <div class="grid-2" style="margin-top: 0.85rem;">
+              <div class="card">
+                <h3>Proposed Features Listed in <span class="cite">P-S7</span></h3>
+                <ul style="columns: 2; gap: 1.5rem; margin: 0; padding-left: 1.15rem; color: var(--text-muted); font-size: 0.9rem;">
+                  <li>Multi-food analysis</li>
+                  <li>Rapid point-of-use results</li>
+                  <li>Non-destructive scanning</li>
+                  <li>One-touch operation</li>
+                  <li>Visible + NIR multispectral sensing</li>
+                  <li>Portable, lightweight form</li>
+                  <li>Food-specific quality estimates</li>
+                  <li>Data-driven analysis</li>
+                  <li>Optional IoT logging</li>
+                  <li>Reusable &amp; scalable hardware</li>
+                </ul>
+              </div>
+              <div class="card">
+                <h3>Visual Asset History</h3>
+                <ul>
+                  <li><span class="cite">P-S7</span> (Current): Multi-Food Analyzer Features Infographic</li>
+                  <li><span class="cite">P-S5</span> (Earlier): <em>FRUITFULL Intelligent Mango Quality Scanner</em> poster</li>
+                  <li><span class="cite">P-S6</span> (Earlier): <em>Smart Mango Testing Features Infographic</em></li>
+                  <li><span class="cite">P-S9</span> (Research): <em>Poster_Team Magenta.pdf</em> (Priya Sharma framing &amp; team roster)</li>
+                </ul>
+              </div>
+            </div>
+          </section>
+
+          <!-- 8. Open Decisions & Sources -->
+          <section id="evidence" class="doc-section">
+            <span class="part-tag tag-amber">8 · Open Decisions, Missing Evidence &amp; Source Register</span>
+            <h2>Missing Evidence Checklist (Pending Day 6–7 Completion)</h2>
+            <ul>
+              <li>Prototype build photographs and actual circuit wiring diagram</li>
+              <li>Microcontroller firmware and 3D-printed / laser-cut enclosure CAD files</li>
+              <li>Paired spectral calibration dataset and laboratory reference measurements</li>
+              <li>Shopper usability test observations and Day 7 iteration logs</li>
+              <li>Costed final BOM and actual expenditure record</li>
+              <li>Final Day 7 presentation slides, panel Q&amp;A feedback, and outcomes</li>
+            </ul>
+
+            <h3 style="margin-top: 1.25rem;">Source Register</h3>
+            <div class="table-wrap" style="margin-top: 0.5rem;">
+              <table>
+                <thead>
+                  <tr><th>Source ID</th><th>Document / Record</th><th>Role in Documentation</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td><span class="cite">P-C1, P-C2</span></td><td>Project chats (fruit ripening &amp; DIY detector)</td><td>Original brief, scope expansion to multi-food, sensor exploration</td></tr>
+                  <tr><td><span class="cite">P-S1</span></td><td><code>Pasted markdown.md</code></td><td>Spiral 1 &amp; Spiral 2 BOM extract, mentor &amp; Fruitfull name</td></tr>
+                  <tr><td><span class="cite">P-S2</span></td><td><code>Team Magenta Ideation.pdf</code> (dup: <code>P-S10</code>)</td><td>Mango NIR proposal, chemometric workflow, literature benchmarks, indicative costs</td></tr>
+                  <tr><td><span class="cite">P-S3</span></td><td><code>Systems_Thinking_Mango_Project.docx</code> (dup: <code>P-S11</code>)</td><td>Stakeholders, CLD, Iceberg Model, Leverage Points, Humanity-Centered Lens</td></tr>
+                  <tr><td><span class="cite">P-S4</span></td><td><code>Day_6_IIT_Delhi_Prototyping_Notes.md</code></td><td>Day 6 prototype test questions, repeatability &amp; validation sequence (see <span class="cite">L-S2</span>)</td></tr>
+                  <tr><td><span class="cite">P-S5, P-S6, P-S7</span></td><td>Poster &amp; feature infographics</td><td>Evolution from mango-only scanner to proposed multi-food capabilities</td></tr>
+                  <tr><td><span class="cite">P-S8, P-S9</span></td><td><code>Magenta slides.pptx.pdf</code> &amp; <code>Poster_Team Magenta.pdf</code></td><td>Priya Sharma persona, journey map, empathy map, team member roster</td></tr>
                 </tbody>
               </table>
             </div>
@@ -210,7 +492,7 @@
 
   <footer class="site-footer">
     <div class="container footer-inner">
-      <span>Part II: Group Project · FDP 2.0 IIT Delhi Makerspace</span>
+      <span>Part II: Team Magenta Case Study · FDP 2.0 IIT Delhi Makerspace</span>
       <span><a href="workshop.html">← Part I: Workshop Learnings</a> · <a href="index.html">Overview</a></span>
     </div>
   </footer>
