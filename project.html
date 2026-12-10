@@ -75,7 +75,7 @@
               </div>
               <div class="meta-item">
                 <div class="meta-label">Build Status (10 Dec 2026)</div>
-                <div class="meta-value"><span class="status-badge status-doc">Bench Prototype Built · Calibration Pending</span></div>
+                <div class="meta-value"><span class="status-badge status-doc">Guava Optical Model Calibrated · Live UI Verified</span></div>
               </div>
             </div>
 
@@ -110,9 +110,9 @@
                   </tr>
                   <tr>
                     <td><strong>Current Multi-Food Build</strong></td>
-                    <td>Portable analyser platform with Waveshare ESP32-S3 2.8″ Touch LCD, AS7341 11-channel spectral sensor &amp; laser-cut MDF chamber (tested on guavas, apples, bananas)</td>
-                    <td><span class="status-badge status-doc">Bench hardware running; calibration pending</span></td>
-                    <td>Feature infographic, Makerspace workbench photos &amp; Day 6 build</td>
+                    <td>Waveshare ESP32-S3 2.8″ Touch LCD + 3D-printed cyan tri-LED AS7341 pod (White + 890 nm NIR + 395 nm UV) + MDF enclosure; calibrated on guava (<code>0–100</code> scale) and bench-staged on apples &amp; bananas</td>
+                    <td><span class="status-badge status-doc">Guava calibrated &amp; live tested; multi-food chemistry pending</span></td>
+                    <td>Spectral ripeness plot, two ESP32 firmware files, photos 1–11 &amp; workbench logs</td>
                   </tr>
                 </tbody>
               </table>
@@ -399,6 +399,124 @@
               </figure>
             </div>
 
+            <h3 style="margin-top: 1.5rem;">3D-Printed Tri-LED Optical Pod &amp; 4-Stage Scan Execution (Photos 1–4)</h3>
+            <p>
+              To unify ambient isolation and triple-source illumination, the team integrated the AS7341 breakout alongside external <strong>890 nm NIR</strong> (<code>GPIO 43</code>) and <strong>395 nm UV</strong> (<code>GPIO 44</code>) emitters inside a custom cyan 3D-printed optical pod, wired directly to the <strong>Waveshare ESP32-S3-Touch-LCD-2.8</strong>. Every button-triggered test executes four sequential measurement phases plus automatic empty-sensor safety checks.
+            </p>
+            <div class="photo-grid">
+              <figure class="photo-card portrait">
+                <img src="images/1.jpeg" alt="Step 2 of live scan on ESP32-S3 Touch LCD showing Ambient check complete and White LED active">
+                <figcaption><strong>Photo 1 — Stage 2 (White LED):</strong> Ambient dark baseline complete; onboard White LED active inside the cyan 3D-printed tri-LED sensor pod.</figcaption>
+              </figure>
+              <figure class="photo-card portrait">
+                <img src="images/2.jpeg" alt="Step 3 of live scan showing NIR 890 nm LED active on TFT progress screen">
+                <figcaption><strong>Photo 2 — Stage 3 (NIR 890 nm LED):</strong> White scan complete; external 890 nm infrared emitter active at <code>32×</code> gain.</figcaption>
+              </figure>
+              <figure class="photo-card portrait">
+                <img src="images/3.jpeg" alt="Step 4 showing glowing purple 395 nm UV LED inside the cyan optical sensor pod">
+                <figcaption><strong>Photo 3 — Stage 4 (UV 395 nm LED):</strong> Purple 395 nm UV illumination clearly visible inside the sensor cavity during <code>256×</code> fluorescence read.</figcaption>
+              </figure>
+              <figure class="photo-card portrait">
+                <img src="images/4.jpeg" alt="Scan #2 error check inside MDF box displaying NO FRUIT DETECTED with 555 nm signal 18 counts">
+                <figcaption><strong>Photo 4 — Quality Gate Check (Scan #2):</strong> Empty-sensor safeguard inside the dark MDF enclosure flags <code>NO FRUIT DETECTED</code> (<code>555 nm signal: 18 counts &lt; 300</code> threshold).</figcaption>
+              </figure>
+            </div>
+
+            <h3 style="margin-top: 1.5rem;">Project Architecture &amp; Dual-Firmware Flowchart</h3>
+            <p>
+              The embedded firmware operates across two complementary C++ sketches saved in the code archive:
+              <a href="files/code/final%20code.docx" target="_blank" rel="noopener"><code>final code.docx</code></a> (multi-source raw spectral acquisition &amp; Serial table logger used to gather reference datasets) and
+              <a href="files/code/training%20data%20code.txt" target="_blank" rel="noopener"><code>training data code.txt</code></a> (real-time calibrated guava ripeness estimator &amp; multi-page TFT interface).
+            </p>
+
+            <div class="flowchart-wrap" aria-label="End-to-end Team Magenta hardware and firmware flowchart">
+              <div class="flow-phase">
+                <div class="flow-phase-label">Phase 0 · Hardware Layer &amp; Pin Mapping (Waveshare ESP32-S3-Touch-LCD-2.8 V2)</div>
+                <div class="flow-row">
+                  <div class="flow-box">
+                    <strong>Display &amp; Trigger</strong>
+                    <ul>
+                      <li>ST7789 240×320 SPI TFT: <code>SCK 40, MOSI 45, MISO 46, CS 42, DC 41, RST 39, BL 5</code></li>
+                      <li>Scan / Page Button: <code>GPIO 6</code> (<code>INPUT_PULLUP</code>)</li>
+                    </ul>
+                  </div>
+                  <div class="flow-box">
+                    <strong>Optical Sensing (I²C)</strong>
+                    <ul>
+                      <li>AS7341 10-ch: <code>SDA 11, SCL 10</code></li>
+                      <li><code>ATIME 100, ASTEP 999</code> (~281 ms integration), 5 reads/source</li>
+                    </ul>
+                  </div>
+                  <div class="flow-box">
+                    <strong>Tri-Source LEDs</strong>
+                    <ul>
+                      <li>Onboard White: Current <code>10</code>, Gain <code>8×</code></li>
+                      <li>External NIR 890 nm: <code>GPIO 43</code>, PWM <code>200</code>, Gain <code>32×</code></li>
+                      <li>External UV 395 nm: <code>GPIO 44</code>, PWM <code>220</code>, Gain <code>256×</code></li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+
+              <div class="flow-arrow">↓</div>
+
+              <div class="flow-phase">
+                <div class="flow-phase-label">Phase 1 · Spectral Dataset Capture &amp; Feature Discovery (<code>final code.docx</code>)</div>
+                <div class="flow-row">
+                  <div class="flow-box">
+                    <strong>1. Sequential Capture</strong>
+                    <p>Press <code>GPIO 6</code> → sweep White (<code>8×</code>) → NIR 890 nm (<code>32×</code>) → UV 395 nm (<code>256×</code>), averaging 5 scans per source (~15 s).</p>
+                  </div>
+                  <div class="flow-box">
+                    <strong>2. Live Bar Plots &amp; Serial Table</strong>
+                    <p>Render per-source 10-channel histograms on LCD and export tab-separated <code>WHITE / IR / UV</code> matrices (<code>415–680, CLR, NIR</code>) over USB Serial (<code>115200</code> baud).</p>
+                  </div>
+                  <div class="flow-box">
+                    <strong>3. Orientation-Invariant Feature Selection</strong>
+                    <p>Offline plotting identifies White-LED ratios <code>630/555</code> and <code>590/555</code> as orientation-stable ripeness markers; UV fluorescence shows no consistent monotonic trend.</p>
+                  </div>
+                </div>
+              </div>
+
+              <div class="flow-arrow">↓</div>
+
+              <div class="flow-phase">
+                <div class="flow-phase-label">Phase 2 · Calibrated Inference, Quality Gates &amp; Display UI (<code>training data code.txt</code>)</div>
+                <div class="flow-row">
+                  <div class="flow-box">
+                    <strong>1. 4-Step Timed Scan (~15 s)</strong>
+                    <p>Ambient dark check (LEDs off, <code>8×</code>) → White (<code>8×</code>) → NIR 890 nm (<code>32×</code>) → UV 395 nm (<code>256×</code>), updating TFT progress checklist.</p>
+                  </div>
+                  <div class="flow-box">
+                    <strong>2. Signal &amp; Ambient Safety Gates</strong>
+                    <ul>
+                      <li><code>555/590/630 ≥ 65000</code> → <strong>SENSOR SATURATED</strong></li>
+                      <li><code>555 &lt; 300</code> → <strong>NO FRUIT DETECTED</strong></li>
+                      <li><code>dark[555]/white[555] &gt; 5%</code> → High Room-Light warning</li>
+                    </ul>
+                  </div>
+                  <div class="flow-box">
+                    <strong>3. Ratio Scoring &amp; Confidence</strong>
+                    <p>Compute <code>r630 = w[630]/w[555]</code> (ref <code>0.499→0.789</code>) and <code>r590 = w[590]/w[555]</code> (ref <code>0.785→1.017</code>); map each to 0–100; <code>score = 0.5×(s630+s590)</code>. Flag <em>LOW confidence</em> if <code>|s630−s590| &gt; 25</code> or high room light.</p>
+                  </div>
+                </div>
+
+                <div class="stage-pills">
+                  <div class="stage-chip stage-green"><code>score &lt; 25</code> → <strong>GREEN</strong></div>
+                  <div class="stage-chip stage-medium"><code>25 – 75</code> → <strong>MEDIUM</strong></div>
+                  <div class="stage-chip stage-ripe"><code>75 – 110</code> → <strong>RIPE</strong></div>
+                  <div class="stage-chip stage-over"><code>&gt; 110</code> → <strong>OVER-RIPE?</strong> (outside cal)</div>
+                </div>
+
+                <div class="flow-row" style="margin-top: 0.65rem;">
+                  <div class="flow-box">
+                    <strong>4. Interactive LCD Result &amp; CSV Output</strong>
+                    <p>Displays <code>0–100</code> score, stage badge, gradient pointer bar, <code>630/555</code>, <code>590/555</code>, room-light %, and logs <code>RESULT,scan,score,stage,r630,r590,s630,s590,ambient%</code> over Serial. Hold button (<code>≥ 700 ms</code>) cycles Result ↔ White ↔ NIR ↔ UV spectrum pages.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
             <div class="grid-2" style="margin-top: 1.25rem;">
               <div>
                 <h3>Planned Spiral 1 &amp; 2 Component Plans</h3>
@@ -438,25 +556,75 @@
                 </ul>
               </div>
               <div class="card">
-                <h3>Candidate Software Flow</h3>
-                <ol style="margin:0; padding-left:1.2rem; color:var(--text-muted);">
-                  <li>Select supported food profile on touchscreen</li>
-                  <li>Place / align sample over sensor port</li>
-                  <li>Trigger multispectral acquisition</li>
-                  <li>Validate signal stability (or prompt rescan)</li>
-                  <li>Display spectral signature / calibrated indicator</li>
-                  <li>Log scan metadata &amp; reference ID for dataset building</li>
-                </ol>
+                <h3>Hardware &amp; Firmware Pinout Quick Reference</h3>
+                <ul>
+                  <li><strong>SPI Display:</strong> ST7789 240×320 TFT (<code>CS 42</code>, <code>DC 41</code>, <code>RST 39</code>, <code>SCK 40</code>, <code>MOSI 45</code>, <code>BL 5</code>)</li>
+                  <li><strong>AS7341 &amp; Emitters:</strong> <code>SDA 11</code>, <code>SCL 10</code>, <code>IR GPIO 43</code> (890 nm), <code>UV GPIO 44</code> (395 nm), <code>Button GPIO 6</code></li>
+                  <li><strong>Firmware Files:</strong> <a href="files/code/final%20code.docx" target="_blank" rel="noopener"><code>final code.docx</code></a> (data collection) · <a href="files/code/training%20data%20code.txt" target="_blank" rel="noopener"><code>training data code.txt</code></a> (calibrated scorer)</li>
+                </ul>
               </div>
             </div>
           </section>
 
           <!-- 6. Validation & Produce Bench -->
           <section id="validation" class="doc-section">
-            <span class="part-tag tag-red">6 · Multi-Fruit Bench Specimens &amp; Validation Plan</span>
-            <h2>Observed Test Produce &amp; Proposed Calibration Sequence</h2>
+            <span class="part-tag tag-red">6 · Calibration Results, Spectral Plot &amp; Live Testing</span>
+            <h2>Guava Spectral Ripeness Analysis, Live LCD Results &amp; Multi-Fruit Bench</h2>
             <p>
-              To explore multi-food spectral separation across ripeness stages before formal calibration, Team Magenta collected raw spectral signatures on the AS7341 + ESP32-S3 workbench using <strong>guavas</strong> (three ripeness levels), <strong>apples</strong> (green vs. ripe red-yellow), and <strong>bananas</strong> (fresh yellow vs. overripe spotted).
+              Using the multi-source acquisition firmware on reference guavas measured across two sample orientations (3 reads per orientation), Team Magenta identified wavelength ratios that separate ripeness cleanly while remaining invariant to distance, angle, and LED brightness.
+            </p>
+
+            <figure class="figure-card">
+              <a href="images/guava_spectral_ripeness.png" target="_blank" rel="noopener">
+                <img src="images/guava_spectral_ripeness.png" alt="Six-panel spectral ripeness plot (a–f) showing White LED normalization (590/555 and 630/555 rising with ripeness), NIR/visible decline, and orientation 1 vs 2 repeatability">
+              </a>
+              <figcaption>
+                <strong>Guava Spectral Ripeness Dataset Plot (<code>images/guava_spectral_ripeness.png</code>):</strong>
+                <strong>(a)</strong> Under White LED (normalized to 555 nm), orange (590 nm) and red (630 nm) reflectance rises sharply from Green to Medium to Ripe.
+                <strong>(b &amp; f)</strong> UV 395 nm excitation produces no monotonic trend across ripeness stages.
+                <strong>(c &amp; d)</strong> Same-gain White-LED channel ratios <code>630/555</code> (means <code>0.499 → ~0.64 → 0.789</code>) and <code>590/555</code> (<code>0.785 → ~0.915 → 1.017</code>) cleanly separate Green, Medium, and Ripe guavas across both Orientation 1 (circles) and Orientation 2 (squares).
+                <strong>(e)</strong> <code>NIR / visible</code> ratio drops monotonically from Green (~2.65) to Medium (~1.18) to Ripe (~0.82).
+              </figcaption>
+            </figure>
+
+            <h3 style="margin-top: 1.5rem;">Live Hardware Classification Demo on Fresh Guavas (Photos 5–11)</h3>
+            <p>
+              Deploying the linear two-ratio calibration model onto the standalone ESP32-S3 device produced live on-screen ripeness predictions matched accurately to fruit state across <code>GREEN</code>, <code>MEDIUM</code>, and <code>RIPE</code> guavas with <code>0%</code> room-light interference.
+            </p>
+            <div class="photo-grid">
+              <figure class="photo-card portrait">
+                <img src="images/5.jpeg" alt="Scan #6 green guava reading Ripeness Score 0 / 100 and stage GREEN with r630=0.458, r590=0.753">
+                <figcaption><strong>Photo 5 — Green Guava (Scan #6):</strong> Displays <strong><code>0 / 100 · GREEN</code></strong> (<code>630/555 = 0.458</code>, <code>590/555 = 0.753</code>, Room light <code>OK 0%</code>).</figcaption>
+              </figure>
+              <figure class="photo-card portrait">
+                <img src="images/6.jpeg" alt="Medium-ripe guava staged against sensor during White LED scan">
+                <figcaption><strong>Photo 6 — Medium Guava Acquisition:</strong> White LED measurement step active with Ambient check complete.</figcaption>
+              </figure>
+              <figure class="photo-card portrait">
+                <img src="images/7.jpeg" alt="Medium-ripe guava during UV 395 nm LED scan step">
+                <figcaption><strong>Photo 7 — Medium Guava Acquisition:</strong> UV 395 nm final scan step before computing ripeness score.</figcaption>
+              </figure>
+              <figure class="photo-card portrait">
+                <img src="images/8.jpeg" alt="Scan #7 medium guava reading Ripeness Score 62 / 100 MEDIUM with Confidence GOOD, r630=0.663, r590=0.941">
+                <figcaption><strong>Photo 8 — Medium Guava Result (Scan #7):</strong> Displays <strong><code>62 / 100 · MEDIUM</code></strong> (<code>Confidence: GOOD</code>, <code>630/555 = 0.663</code>, <code>590/555 = 0.941</code>).</figcaption>
+              </figure>
+              <figure class="photo-card portrait">
+                <img src="images/9.jpeg" alt="Yellow ripe guava staged at start of White LED scan">
+                <figcaption><strong>Photo 9 — Ripe Yellow Guava Acquisition:</strong> White LED measurement phase running on yellow fruit specimen.</figcaption>
+              </figure>
+              <figure class="photo-card portrait">
+                <img src="images/10.jpeg" alt="Yellow ripe guava during NIR 890 nm LED scan">
+                <figcaption><strong>Photo 10 — Ripe Yellow Guava Acquisition:</strong> NIR 890 nm step running mid-sequence.</figcaption>
+              </figure>
+              <figure class="photo-card portrait">
+                <img src="images/11.jpeg" alt="Scan #9 ripe guava reading Ripeness Score 100 / 100 RIPE with Confidence GOOD, r630=0.814, r590=1.025">
+                <figcaption><strong>Photo 11 — Ripe Guava Result (Scan #9):</strong> Displays <strong><code>100 / 100 · RIPE</code></strong> (<code>Confidence: GOOD</code>, <code>630/555 = 0.814</code>, <code>590/555 = 1.025</code>).</figcaption>
+              </figure>
+            </div>
+
+            <h3 style="margin-top: 1.5rem;">Multi-Fruit Exploratory Bench Specimens</h3>
+            <p>
+              Alongside guava calibration, Team Magenta staged <strong>guavas</strong>, <strong>apples</strong> (green vs. blushed ripe), and <strong>bananas</strong> (uniform yellow vs. overripe spotted) on the optical workbench to explore multi-food spectral differences.
             </p>
 
             <div class="photo-grid">
@@ -488,7 +656,7 @@
             </ol>
 
             <div class="gap-box">
-              <strong>Current Verification Status:</strong> Live optical channel readouts (<code>415–680 nm</code> spectrum display) are working on the hardware bench, while quantitative predictive calibration datasets paired with destructive laboratory reference measurements remain pending beyond Day 6.
+              <strong>Current Verification Status:</strong> On guava, multi-source spectral plots (White, NIR, UV across two orientations) and live standalone TFT ripeness inference (<code>Scan #6 GREEN 0</code>, <code>Scan #7 MEDIUM 62</code>, <code>Scan #9 RIPE 100</code>, plus empty-sensor safeguard) are verified on hardware. Calibration curves for additional fruits/vegetables/grains/dairy and destructive lab reference validation (°Brix, titratable acidity, firmness) remain next steps beyond the workshop sprint.
             </div>
           </section>
 
@@ -531,8 +699,8 @@
             <span class="part-tag tag-amber">8 · Open Decisions &amp; Project Artefacts</span>
             <h2>Updated Evidence Status Checklist</h2>
             <ul>
-              <li><strong>Captured (Day 6):</strong> Hardware bench photographs, ESP32-S3 Touch LCD + AS7341 live spectrum display photos, I²C wiring close-ups, laser-cut MDF chamber assembly photos/videos, and produce bench test samples (guava, apple, banana).</li>
-              <li><strong>Remaining / Pending Day 7:</strong> Exported ESP32 microcontroller sketch and laser-cut DXF / 3D CAD enclosure files in repository; paired spectral-vs-refractometer dataset; formal shopper usability logs; reconciled final BOM spend; Day 7 Exhibition presentation &amp; Q&amp;A notes.</li>
+              <li><strong>Captured (Day 6):</strong> Dual ESP32-S3 firmware (<a href="files/code/training%20data%20code.txt" target="_blank" rel="noopener">calibrated inference sketch</a> &amp; <a href="files/code/final%20code.docx" target="_blank" rel="noopener">raw acquisition logger</a>), guava spectral dataset plot (White/NIR/UV across orientations), 11 live test &amp; UI classification photos (<code>GREEN 0</code>, <code>MEDIUM 62</code>, <code>RIPE 100</code>), 3D-printed cyan tri-LED sensor pod, laser-cut MDF chamber photos/videos, and apple/banana workbench specimens.</li>
+              <li><strong>Remaining / Pending Day 7+:</strong> Laser-cut DXF / 3D CAD housing files in repository; destructive chemistry reference correlations (°Brix, acidity, firmness); dedicated calibration models for apples, bananas, mangoes, vegetables, grains, and dairy; formal shopper usability logs; Day 7 Exhibition presentation &amp; Q&amp;A notes.</li>
             </ul>
 
             <h3 style="margin-top: 1.25rem;">Project Artefacts &amp; Working Records</h3>
@@ -542,6 +710,8 @@
                   <tr><th>Artefact / Record</th><th>Scope Covered</th></tr>
                 </thead>
                 <tbody>
+                  <tr><td><a href="files/code/final%20code.docx" target="_blank" rel="noopener"><code>files/code/final code.docx</code></a> &amp; <a href="files/code/training%20data%20code.txt" target="_blank" rel="noopener"><code>training data code.txt</code></a></td><td>Waveshare ESP32-S3 + AS7341 dual-firmware suite (raw White/NIR/UV serial dataset capture &amp; calibrated 0–100 guava ripeness gauge UI)</td></tr>
+                  <tr><td><code>images/guava_spectral_ripeness.png</code> &amp; Photos <code>1–11.jpeg</code></td><td>Normalized White/UV/NIR spectral plots across two orientations plus step-by-step live classification screens</td></tr>
                   <tr><td>Project design &amp; architecture infographic</td><td>3-stage concept workflow, ESP32 + 2.8″ Touch LCD + AS7341 + triple-LED vision</td></tr>
                   <tr><td><a href="https://makerspace.iitd.ac.in/About.html" target="_blank" rel="noopener">IIT Delhi Makerspace — About &amp; Facilities ↗</a></td><td>Host prototyping lab (Labs 216 &amp; 220, 99B Academic Complex West) housing laser cutters, 3D printers, CNC routers &amp; electronics benches used for Team Magenta’s chamber and PCB build</td></tr>
                   <tr><td>Makerspace bench photos &amp; assembly videos (10 Dec)</td><td>CO₂ laser-cut MDF chamber, Waveshare ESP32-S3-Touch-LCD-2.8, AS7341 wiring, live spectrum display, guava/apple/banana samples</td></tr>

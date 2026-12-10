@@ -1,0 +1,737 @@
+#include <Wire.h>
+#include <SPI.h>
+#include <Adafruit_AS7341.h>
+#include <Adafruit_GFX.h>
+#include <Adafruit_ST7789.h>
+#include <Fonts/FreeSans9pt7b.h>
+#include <Fonts/FreeSansBold9pt7b.h>
+#include <Fonts/FreeSansBold12pt7b.h>
+#include <Fonts/FreeSansBold24pt7b.h>
+
+// =====================================================
+// WAVESHARE ESP32-S3 TOUCH LCD 2.8 V2
+// =====================================================
+
+#define TFT_SCK       40
+#define TFT_MOSI      45
+#define TFT_MISO      46
+#define TFT_CS        42
+#define TFT_DC        41
+#define TFT_RST       39
+#define TFT_BL         5
+
+#define I2C_SDA       11
+#define I2C_SCL       10
+
+#define IR_LED_PIN    43
+#define UV_LED_PIN    44
+
+#define BUTTON_PIN     6
+
+#define IR_PWM        200
+#define UV_PWM        220
+#define WHITE_LED_CURRENT 10
+
+#define NUM_READINGS   5
+
+#define WHITE_GAIN AS7341_GAIN_8X
+#define IR_GAIN    AS7341_GAIN_32X
+#define UV_GAIN    AS7341_GAIN_256X
+
+// =====================================================
+// RIPENESS CALIBRATION
+// Mean white-LED channel ratios of the reference guavas
+// (Dec 2026 dataset, average of 2 orientations x 3 reads).
+// Score 0 = Green reference, 100 = Ripe reference.
+// Re-measure these when you have more fruit.
+// =====================================================
+
+#define CAL_R630_GREEN    0.499f   // 630/555, Green guava
+#define CAL_R630_RIPE     0.789f   // 630/555, Ripe guava
+#define CAL_R590_GREEN    0.785f   // 590/555, Green guava
+#define CAL_R590_RIPE     1.017f   // 590/555, Ripe guava
+// The Medium guava scored about 52 on this scale.
+
+#define STAGE_MEDIUM_START  25.0f
+#define STAGE_RIPE_START    75.0f
+#define CAL_MARGIN          10.0f  // overshoot allowed before "beyond calibration"
+
+#define STAGE1_NAME  "GREEN"
+#define STAGE2_NAME  "MEDIUM"
+#define STAGE3_NAME  "RIPE"
+#define STAGE4_NAME  "OVER-RIPE?"   // above the ripe reference, not calibrated
+
+// Quality checks
+#define MIN_SIGNAL_555     300     // white 555 nm below this: no fruit / too far
+#define SATURATION_LEVEL   65000   // ATIME 100, ASTEP 999 saturates at 65535
+#define AMBIENT_WARN_FRAC  0.05f   // dark/white at 555 nm above 5%: too much room light
+#define AGREEMENT_LIMIT    25.0f   // the two indices disagree by more than this: low confidence
+
+#define LONG_PRESS_MS      700
+
+// =====================================================
+// COLOURS (RGB565)
+// =====================================================
+
+constexpr uint16_t rgb(uint8_t r, uint8_t g, uint8_t b)
+{
+  return ((r & 0xF8) << 8) | ((g & 0xFC) << 3) | (b >> 3);
+}
+
+const uint16_t COL_BG      = rgb(12, 16, 22);
+const uint16_t COL_PANEL   = rgb(30, 37, 48);
+const uint16_t COL_HEADER  = rgb(24, 70, 48);
+const uint16_t COL_TEXT    = rgb(255, 255, 255);
+const uint16_t COL_MUTED   = rgb(140, 150, 162);
+const uint16_t COL_GREEN   = rgb(76, 175, 80);
+const uint16_t COL_MEDIUM  = rgb(205, 205, 50);
+const uint16_t COL_RIPE    = rgb(250, 185, 30);
+const uint16_t COL_OVER    = rgb(235, 120, 40);
+const uint16_t COL_OK      = rgb(80, 205, 120);
+const uint16_t COL_WARN    = rgb(245, 150, 40);
+const uint16_t COL_ERR     = rgb(225, 65, 65);
+
+// =====================================================
+// OBJECTS
+// =====================================================
+
+Adafruit_AS7341 sensor;
+Adafruit_ST7789 tft = Adafruit_ST7789(&SPI, TFT_CS, TFT_DC, TFT_RST);
+
+// =====================================================
+// CHANNELS AND STORAGE
+// =====================================================
+
+#define NUM_CHANNELS 10
+enum { CH_415, CH_445, CH_480, CH_515, CH_555, CH_590, CH_630, CH_680, CH_CLR, CH_NIR };
+
+const char* channelNames[NUM_CHANNELS] = {
+  "415", "445", "480", "515", "555", "590", "630", "680", "CLR", "NIR"
+};
+
+const uint16_t channelColors[NUM_CHANNELS] = {
+  rgb(140, 70, 220), rgb(60, 90, 240), rgb(40, 170, 230), rgb(40, 200, 90),
+  rgb(170, 220, 40), rgb(250, 200, 30), rgb(250, 120, 30), rgb(215, 45, 45),
+  rgb(200, 200, 200), rgb(130, 60, 60)
+};
+
+uint16_t averageValues[NUM_CHANNELS];
+uint16_t darkValues[NUM_CHANNELS];
+uint16_t sourceValues[3][NUM_CHANNELS];
+
+const char* sourceLabels[3] = { "WHITE", "IR", "UV" };
+const char* sourceTitles[3] = { "WHITE LED SPECTRUM", "NIR 890 nm SPECTRUM", "UV 395 nm SPECTRUM" };
+const char* sourceGains[3]  = { "8x", "32x", "256x" };
+
+// =====================================================
+// RESULT STATE
+// =====================================================
+
+struct RipenessResult {
+  bool valid;
+  const char* error;
+  const char* hint;
+  float r630, r590;
+  float s630, s590, score;
+  const char* stage;
+  uint16_t stageColor;
+  bool beyondCal;
+  bool lowConfidence;
+  bool ambientHigh;
+  float ambientFrac;
+};
+
+RipenessResult result;
+bool haveResult = false;
+int currentPage = 0;          // 0 = result, 1..3 = spectra
+uint32_t scanCount = 0;
+
+// Progress tracking
+#define NUM_STEPS 4
+const char* stepNames[NUM_STEPS] = {
+  "Ambient check (LEDs off)", "White LED", "NIR 890 nm LED", "UV 395 nm LED"
+};
+int progressDone = 0;
+const int progressTotal = NUM_STEPS * NUM_READINGS;
+
+// =====================================================
+// LED CONTROL
+// =====================================================
+
+void setupPWM()
+{
+  ledcAttach(IR_LED_PIN, 5000, 8);
+  ledcAttach(UV_LED_PIN, 5000, 8);
+  ledcWrite(IR_LED_PIN, 0);
+  ledcWrite(UV_LED_PIN, 0);
+}
+
+void setExternalLEDBrightness(int pin, int pwmValue)
+{
+  pwmValue = constrain(pwmValue, 0, 255);
+  ledcWrite(pin, pwmValue);
+}
+
+void allLightsOff()
+{
+  sensor.enableLED(false);
+  ledcWrite(IR_LED_PIN, 0);
+  ledcWrite(UV_LED_PIN, 0);
+  delay(200);
+}
+
+void whiteLEDOn()
+{
+  allLightsOff();
+  sensor.setLEDCurrent(WHITE_LED_CURRENT);
+  sensor.enableLED(true);
+  delay(300);
+}
+
+void whiteLEDOff() { sensor.enableLED(false); delay(200); }
+
+void irLEDOn()
+{
+  allLightsOff();
+  setExternalLEDBrightness(IR_LED_PIN, IR_PWM);
+  delay(300);
+}
+
+void irLEDOff() { ledcWrite(IR_LED_PIN, 0); delay(200); }
+
+void uvLEDOn()
+{
+  allLightsOff();
+  setExternalLEDBrightness(UV_LED_PIN, UV_PWM);
+  delay(300);
+}
+
+void uvLEDOff() { ledcWrite(UV_LED_PIN, 0); delay(200); }
+
+// =====================================================
+// UI HELPERS
+// =====================================================
+
+// align: -1 left, 0 centre, 1 right.
+// With a FreeFont, y is the text baseline. With font = nullptr
+// (built-in 5x7 font), y is the top of the text.
+void printAligned(const char* s, int x, int y, const GFXfont* font,
+                  uint16_t color, int8_t align)
+{
+  tft.setFont(font);
+  tft.setTextSize(1);
+  tft.setTextColor(color);
+
+  int16_t x1, y1;
+  uint16_t w, h;
+  tft.getTextBounds(s, 0, y, &x1, &y1, &w, &h);
+
+  int cx = x - x1;
+  if (align == 0) cx = x - (int)w / 2 - x1;
+  else if (align > 0) cx = x - (int)w - x1;
+
+  tft.setCursor(cx, y);
+  tft.print(s);
+}
+
+void drawHeader(const char* title, const char* right, uint16_t bg)
+{
+  tft.fillRect(0, 0, 320, 30, bg);
+  printAligned(title, 10, 21, &FreeSansBold9pt7b, COL_TEXT, -1);
+  if (right) printAligned(right, 310, 21, &FreeSans9pt7b, COL_TEXT, 1);
+}
+
+void drawFooter(const char* text)
+{
+  printAligned(text, 160, 229, nullptr, COL_MUTED, 0);
+}
+
+// Colour along the ripeness scale: green -> yellow-green -> yellow
+uint16_t scaleColor(float t)
+{
+  t = constrain(t, 0.0f, 1.0f);
+  float r, g, b;
+  if (t < 0.5f) {
+    float u = t / 0.5f;
+    r = 46 + u * (190 - 46);
+    g = 140 + u * (200 - 140);
+    b = 60 + u * (50 - 60);
+  } else {
+    float u = (t - 0.5f) / 0.5f;
+    r = 190 + u * (250 - 190);
+    g = 200 + u * (185 - 200);
+    b = 50 + u * (30 - 50);
+  }
+  return rgb((uint8_t)r, (uint8_t)g, (uint8_t)b);
+}
+
+// =====================================================
+// SCREENS
+// =====================================================
+
+void drawReadyScreen()
+{
+  tft.fillScreen(COL_BG);
+  drawHeader("GUAVA RIPENESS", "AS7341", COL_HEADER);
+
+  // Guava icon
+  tft.fillCircle(160, 100, 38, rgb(110, 175, 60));
+  tft.fillCircle(148, 88, 12, rgb(150, 205, 90));
+  tft.fillRect(158, 56, 4, 10, rgb(110, 75, 40));
+  tft.fillTriangle(162, 62, 186, 52, 174, 70, rgb(40, 130, 60));
+
+  printAligned("Place the guava on the sensor", 160, 170, &FreeSans9pt7b, COL_TEXT, 0);
+  printAligned("Press button to scan", 160, 198, &FreeSansBold9pt7b, COL_RIPE, 0);
+  drawFooter("Scan takes about 15 s");
+}
+
+int stepRowY(int i) { return 42 + i * 36; }
+
+// state: 0 pending, 1 active, 2 done
+void drawStep(int i, int state)
+{
+  int y = stepRowY(i);
+  tft.fillRect(10, y, 300, 28, COL_BG);
+
+  int cx = 30, cy = y + 14;
+  if (state == 0) {
+    tft.drawCircle(cx, cy, 9, COL_MUTED);
+  } else if (state == 1) {
+    tft.fillCircle(cx, cy, 9, COL_RIPE);
+    tft.fillCircle(cx, cy, 4, COL_BG);
+  } else {
+    tft.fillCircle(cx, cy, 9, COL_OK);
+    tft.drawLine(cx - 4, cy, cx - 1, cy + 3, COL_BG);
+    tft.drawLine(cx - 1, cy + 3, cx + 5, cy - 4, COL_BG);
+    tft.drawLine(cx - 4, cy + 1, cx - 1, cy + 4, COL_BG);
+    tft.drawLine(cx - 1, cy + 4, cx + 5, cy - 3, COL_BG);
+  }
+
+  uint16_t c = (state == 0) ? COL_MUTED : COL_TEXT;
+  printAligned(stepNames[i], 50, y + 19, &FreeSans9pt7b, c, -1);
+}
+
+void updateProgressBar()
+{
+  const int bx = 20, by = 192, bw = 280, bh = 14;
+  int fillW = (long)(bw - 4) * progressDone / progressTotal;
+  if (fillW > 0) tft.fillRoundRect(bx + 2, by + 2, fillW, bh - 4, 3, COL_OK);
+}
+
+void drawProgressScreen()
+{
+  tft.fillScreen(COL_BG);
+  drawHeader("SCANNING...", nullptr, COL_HEADER);
+  for (int i = 0; i < NUM_STEPS; i++) drawStep(i, 0);
+  tft.drawRoundRect(20, 192, 280, 14, 4, COL_MUTED);
+  drawFooter("Keep the fruit still");
+}
+
+void drawErrorBody()
+{
+  tft.fillCircle(160, 82, 28, COL_ERR);
+  tft.fillRoundRect(157, 64, 6, 24, 2, COL_TEXT);
+  tft.fillCircle(160, 97, 4, COL_TEXT);
+
+  printAligned(result.error, 160, 145, &FreeSansBold12pt7b, COL_ERR, 0);
+  printAligned(result.hint, 160, 172, &FreeSans9pt7b, COL_TEXT, 0);
+
+  char buf[40];
+  snprintf(buf, sizeof buf, "555 nm signal: %u counts", sourceValues[0][CH_555]);
+  printAligned(buf, 160, 195, nullptr, COL_MUTED, 0);
+}
+
+void drawInfoCard(int x, const char* title, const char* value, uint16_t valueColor)
+{
+  tft.fillRoundRect(x, 184, 96, 38, 6, COL_PANEL);
+  printAligned(title, x + 8, 189, nullptr, COL_MUTED, -1);
+  printAligned(value, x + 8, 216, &FreeSansBold9pt7b, valueColor, -1);
+}
+
+void drawResultPage()
+{
+  tft.fillScreen(COL_BG);
+
+  char right[20];
+  snprintf(right, sizeof right, "Scan #%lu", (unsigned long)scanCount);
+  drawHeader("GUAVA RIPENESS", right, COL_HEADER);
+
+  if (!result.valid) {
+    drawErrorBody();
+    drawFooter("Press: new scan   Hold: spectra");
+    return;
+  }
+
+  // ---- Big score ----
+  char buf[24];
+  int shown = (int)lroundf(constrain(result.score, 0.0f, 100.0f));
+  snprintf(buf, sizeof buf, "%d", shown);
+  printAligned(buf, 85, 92, &FreeSansBold24pt7b, result.stageColor, 0);
+  printAligned("RIPENESS / 100", 85, 102, nullptr, COL_MUTED, 0);
+
+  // ---- Stage pill ----
+  tft.fillRoundRect(170, 44, 136, 42, 10, result.stageColor);
+  const GFXfont* pillFont = (strlen(result.stage) > 7) ? &FreeSansBold9pt7b : &FreeSansBold12pt7b;
+  printAligned(result.stage, 238, 73, pillFont, COL_BG, 0);
+
+  if (result.beyondCal) {
+    printAligned("Outside calibration", 238, 94, nullptr, COL_WARN, 0);
+  } else if (result.lowConfidence) {
+    printAligned("Confidence: LOW", 238, 94, nullptr, COL_WARN, 0);
+  } else {
+    printAligned("Confidence: GOOD", 238, 94, nullptr, COL_OK, 0);
+  }
+
+  // ---- Ripeness scale ----
+  const int SX = 20, SY = 135, SW = 280, SH = 16;
+  for (int x = 0; x < SW; x++) {
+    tft.drawFastVLine(SX + x, SY, SH, scaleColor((float)x / (SW - 1)));
+  }
+  tft.drawRect(SX - 1, SY - 1, SW + 2, SH + 2, COL_MUTED);
+  tft.drawFastVLine(SX + (int)(SW * STAGE_MEDIUM_START / 100), SY, SH, COL_BG);
+  tft.drawFastVLine(SX + (int)(SW * STAGE_RIPE_START / 100), SY, SH, COL_BG);
+
+  const int ticks[5] = { 0, 25, 50, 75, 100 };
+  for (int i = 0; i < 5; i++) {
+    snprintf(buf, sizeof buf, "%d", ticks[i]);
+    printAligned(buf, SX + SW * ticks[i] / 100, SY + SH + 4, nullptr, COL_MUTED, 0);
+  }
+
+  int c1 = SX + (int)(SW * STAGE_MEDIUM_START / 200);
+  int c2 = SX + (int)(SW * (STAGE_MEDIUM_START + STAGE_RIPE_START) / 200);
+  int c3 = SX + (int)(SW * (STAGE_RIPE_START + 100) / 200);
+  printAligned(STAGE1_NAME, c1, SY + SH + 16, nullptr, COL_GREEN, 0);
+  printAligned(STAGE2_NAME, c2, SY + SH + 16, nullptr, COL_MEDIUM, 0);
+  printAligned(STAGE3_NAME, c3, SY + SH + 16, nullptr, COL_RIPE, 0);
+
+  // Marker
+  float t = constrain(result.score / 100.0f, 0.0f, 1.0f);
+  int mx = SX + (int)(t * (SW - 1));
+  tft.fillTriangle(mx - 7, SY - 13, mx + 7, SY - 13, mx, SY - 3, COL_TEXT);
+  tft.fillRect(mx - 1, SY - 3, 3, SH + 6, COL_TEXT);
+
+  // ---- Info cards ----
+  snprintf(buf, sizeof buf, "%.3f", result.r630);
+  drawInfoCard(10, "Red 630/555", buf, COL_TEXT);
+
+  snprintf(buf, sizeof buf, "%.3f", result.r590);
+  drawInfoCard(112, "Orange 590/555", buf, COL_TEXT);
+
+  snprintf(buf, sizeof buf, "%s %.0f%%", result.ambientHigh ? "HIGH" : "OK",
+           result.ambientFrac * 100.0f);
+  drawInfoCard(214, "Room light", buf, result.ambientHigh ? COL_WARN : COL_OK);
+
+  drawFooter("Press: new scan   Hold: spectra");
+}
+
+void drawSpectrumPage(int src)
+{
+  tft.fillScreen(COL_BG);
+
+  char right[8];
+  snprintf(right, sizeof right, "%d/3", src + 1);
+  drawHeader(sourceTitles[src], right, COL_HEADER);
+
+  uint16_t* v = sourceValues[src];
+  uint16_t maxV = 1;
+  int maxI = 0;
+  for (int i = 0; i < NUM_CHANNELS; i++) {
+    if (v[i] > maxV) { maxV = v[i]; maxI = i; }
+  }
+
+  char buf[48];
+  snprintf(buf, sizeof buf, "Peak %s = %u counts   Gain %s",
+           channelNames[maxI], maxV, sourceGains[src]);
+  printAligned(buf, 10, 38, nullptr, COL_MUTED, -1);
+
+  const int baseY = 196, maxH = 140, barW = 22, gap = 7, x0 = 17;
+  tft.drawFastHLine(10, baseY, 300, COL_MUTED);
+
+  for (int i = 0; i < NUM_CHANNELS; i++) {
+    int x = x0 + i * (barW + gap);
+    int h = (int)((uint32_t)v[i] * maxH / maxV);
+    if (h < 1 && v[i] > 0) h = 1;
+    tft.fillRect(x, baseY - h, barW, h, channelColors[i]);
+    printAligned(channelNames[i], x + barW / 2, baseY + 4, nullptr, COL_TEXT, 0);
+  }
+
+  drawFooter("Press: new scan   Hold: next page");
+}
+
+void drawPage()
+{
+  if (currentPage == 0) drawResultPage();
+  else drawSpectrumPage(currentPage - 1);
+}
+
+// =====================================================
+// SENSOR READING
+// =====================================================
+
+bool readSensorChannels(uint16_t values[])
+{
+  if (!sensor.readAllChannels()) return false;
+
+  values[CH_415] = sensor.getChannel(AS7341_CHANNEL_415nm_F1);
+  values[CH_445] = sensor.getChannel(AS7341_CHANNEL_445nm_F2);
+  values[CH_480] = sensor.getChannel(AS7341_CHANNEL_480nm_F3);
+  values[CH_515] = sensor.getChannel(AS7341_CHANNEL_515nm_F4);
+  values[CH_555] = sensor.getChannel(AS7341_CHANNEL_555nm_F5);
+  values[CH_590] = sensor.getChannel(AS7341_CHANNEL_590nm_F6);
+  values[CH_630] = sensor.getChannel(AS7341_CHANNEL_630nm_F7);
+  values[CH_680] = sensor.getChannel(AS7341_CHANNEL_680nm_F8);
+  values[CH_CLR] = sensor.getChannel(AS7341_CHANNEL_CLEAR);
+  values[CH_NIR] = sensor.getChannel(AS7341_CHANNEL_NIR);
+  return true;
+}
+
+void collectAverage()
+{
+  uint32_t sum[NUM_CHANNELS] = { 0 };
+  uint16_t reading[NUM_CHANNELS];
+  int good = 0;
+
+  for (int r = 0; r < NUM_READINGS; r++) {
+    if (readSensorChannels(reading)) {
+      for (int c = 0; c < NUM_CHANNELS; c++) sum[c] += reading[c];
+      good++;
+    } else {
+      Serial.println("AS7341 read failed");
+    }
+    progressDone++;
+    updateProgressBar();
+    delay(150);
+  }
+
+  for (int c = 0; c < NUM_CHANNELS; c++) {
+    averageValues[c] = good ? sum[c] / good : 0;
+  }
+}
+
+void scanDark(int step)
+{
+  drawStep(step, 1);
+  sensor.setGain(WHITE_GAIN);   // same gain as the white scan
+  allLightsOff();
+  collectAverage();
+  memcpy(darkValues, averageValues, sizeof darkValues);
+  drawStep(step, 2);
+}
+
+void scanLightSource(void (*lightOn)(), void (*lightOff)(),
+                     int sourceIndex, as7341_gain_t gain, int step)
+{
+  drawStep(step, 1);
+  sensor.setGain(gain);
+  lightOn();
+  collectAverage();
+  lightOff();
+  memcpy(sourceValues[sourceIndex], averageValues, sizeof averageValues);
+  drawStep(step, 2);
+}
+
+// =====================================================
+// RIPENESS CALCULATION
+// Uses only the white LED: 630/555 and 590/555 were the
+// two ratios that separated the reference fruits and did
+// not change with orientation. A ratio of two channels
+// read with the same gain and integration time cancels
+// distance, angle and LED brightness.
+// =====================================================
+
+void computeRipeness()
+{
+  result = RipenessResult{};
+  uint16_t* w = sourceValues[0];
+
+  result.ambientFrac = w[CH_555] > 0 ? (float)darkValues[CH_555] / w[CH_555] : 0.0f;
+  result.ambientHigh = result.ambientFrac > AMBIENT_WARN_FRAC;
+
+  if (w[CH_555] >= SATURATION_LEVEL || w[CH_590] >= SATURATION_LEVEL ||
+      w[CH_630] >= SATURATION_LEVEL) {
+    result.valid = false;
+    result.error = "SENSOR SATURATED";
+    result.hint = "Lower WHITE_GAIN or LED current";
+    return;
+  }
+
+  if (w[CH_555] < MIN_SIGNAL_555) {
+    result.valid = false;
+    result.error = "NO FRUIT DETECTED";
+    result.hint = "Place the guava on the sensor";
+    return;
+  }
+
+  result.r630 = (float)w[CH_630] / w[CH_555];
+  result.r590 = (float)w[CH_590] / w[CH_555];
+
+  result.s630 = (result.r630 - CAL_R630_GREEN) / (CAL_R630_RIPE - CAL_R630_GREEN) * 100.0f;
+  result.s590 = (result.r590 - CAL_R590_GREEN) / (CAL_R590_RIPE - CAL_R590_GREEN) * 100.0f;
+  result.score = 0.5f * (result.s630 + result.s590);
+
+  result.lowConfidence = fabsf(result.s630 - result.s590) > AGREEMENT_LIMIT || result.ambientHigh;
+  result.beyondCal = result.score < -CAL_MARGIN || result.score > 100.0f + CAL_MARGIN;
+
+  if (result.score < STAGE_MEDIUM_START) {
+    result.stage = STAGE1_NAME; result.stageColor = COL_GREEN;
+  } else if (result.score < STAGE_RIPE_START) {
+    result.stage = STAGE2_NAME; result.stageColor = COL_MEDIUM;
+  } else if (result.score <= 100.0f + CAL_MARGIN) {
+    result.stage = STAGE3_NAME; result.stageColor = COL_RIPE;
+  } else {
+    result.stage = STAGE4_NAME; result.stageColor = COL_OVER;
+  }
+
+  result.valid = true;
+}
+
+// =====================================================
+// SERIAL OUTPUT
+// =====================================================
+
+void printRow(const char* label, const uint16_t* v)
+{
+  Serial.print(label);
+  Serial.print("\t");
+  for (int c = 0; c < NUM_CHANNELS; c++) {
+    Serial.print(v[c]);
+    Serial.print("\t");
+  }
+  Serial.println();
+}
+
+void printResults()
+{
+  Serial.println();
+  Serial.println("GUAVA SPECTRAL RESULTS (average of 5 readings)");
+  Serial.print("SOURCE\t");
+  for (int c = 0; c < NUM_CHANNELS; c++) {
+    Serial.print(channelNames[c]);
+    Serial.print("\t");
+  }
+  Serial.println();
+
+  printRow("DARK", darkValues);
+  for (int r = 0; r < 3; r++) printRow(sourceLabels[r], sourceValues[r]);
+
+  Serial.println();
+  if (result.valid) {
+    // CSV line for logging: RESULT,scan,score,stage,r630,r590,s630,s590,ambient%
+    Serial.print("RESULT,");
+    Serial.print(scanCount);           Serial.print(",");
+    Serial.print(result.score, 1);     Serial.print(",");
+    Serial.print(result.stage);        Serial.print(",");
+    Serial.print(result.r630, 4);      Serial.print(",");
+    Serial.print(result.r590, 4);      Serial.print(",");
+    Serial.print(result.s630, 1);      Serial.print(",");
+    Serial.print(result.s590, 1);      Serial.print(",");
+    Serial.println(result.ambientFrac * 100.0f, 1);
+  } else {
+    Serial.print("RESULT,");
+    Serial.print(scanCount);
+    Serial.print(",ERROR,");
+    Serial.println(result.error);
+  }
+}
+
+// =====================================================
+// FULL TEST: DARK -> WHITE -> IR -> UV
+// =====================================================
+
+void runCompleteTest()
+{
+  scanCount++;
+  progressDone = 0;
+  drawProgressScreen();
+
+  scanDark(0);
+  scanLightSource(whiteLEDOn, whiteLEDOff, 0, WHITE_GAIN, 1);
+  scanLightSource(irLEDOn,    irLEDOff,    1, IR_GAIN,    2);
+  scanLightSource(uvLEDOn,    uvLEDOff,    2, UV_GAIN,    3);
+  allLightsOff();
+
+  computeRipeness();
+  printResults();
+
+  haveResult = true;
+  currentPage = 0;
+  drawPage();
+}
+
+// =====================================================
+// SETUP
+// =====================================================
+
+void setup()
+{
+  Serial.begin(115200);
+  delay(1000);
+  Serial.println();
+  Serial.println("AS7341 GUAVA RIPENESS SYSTEM");
+
+  pinMode(TFT_BL, OUTPUT);
+  digitalWrite(TFT_BL, HIGH);
+  pinMode(BUTTON_PIN, INPUT_PULLUP);
+
+  SPI.begin(TFT_SCK, TFT_MISO, TFT_MOSI, TFT_CS);
+  tft.init(240, 320);
+  tft.setRotation(1);
+  tft.fillScreen(COL_BG);
+  printAligned("Initializing...", 160, 125, &FreeSansBold9pt7b, COL_TEXT, 0);
+
+  Wire.begin(I2C_SDA, I2C_SCL);
+
+  if (!sensor.begin()) {
+    Serial.println("AS7341 NOT FOUND!");
+    tft.fillScreen(COL_BG);
+    drawHeader("SENSOR ERROR", nullptr, COL_ERR);
+    printAligned("AS7341 not found", 160, 110, &FreeSansBold12pt7b, COL_ERR, 0);
+    printAligned("Check SDA 11 / SCL 10 wiring", 160, 140, &FreeSans9pt7b, COL_TEXT, 0);
+    while (1) delay(1000);
+  }
+
+  Serial.println("AS7341 detected.");
+
+  // Integration time = (ATIME+1)(ASTEP+1) x 2.78 us = about 281 ms
+  sensor.setATIME(100);
+  sensor.setASTEP(999);
+  sensor.setGain(WHITE_GAIN);
+
+  setupPWM();
+  allLightsOff();
+
+  drawReadyScreen();
+  Serial.println("Ready. Short press = scan, long press = next page.");
+}
+
+// =====================================================
+// LOOP
+// Short press: new scan. Long press: cycle result / spectra.
+// =====================================================
+
+void loop()
+{
+  static bool lastState = HIGH;
+  static uint32_t pressStart = 0;
+
+  bool state = digitalRead(BUTTON_PIN);
+
+  if (lastState == HIGH && state == LOW) {
+    pressStart = millis();
+  }
+
+  if (lastState == LOW && state == HIGH) {
+    uint32_t held = millis() - pressStart;
+
+    if (held >= LONG_PRESS_MS && haveResult) {
+      currentPage = (currentPage + 1) % 4;
+      drawPage();
+    } else if (held >= 30) {
+      Serial.println("BUTTON PRESSED - starting scan");
+      runCompleteTest();
+    }
+  }
+
+  lastState = digitalRead(BUTTON_PIN);
+  delay(10);
+}

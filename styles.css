@@ -784,6 +784,95 @@ tr:last-child td {
   max-height: 440px;
 }
 
+.photo-card.portrait img {
+  object-fit: cover;
+  aspect-ratio: 3 / 4;
+}
+
+.flowchart-wrap {
+  margin: 1rem 0 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.flow-phase {
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 1rem 1.15rem;
+  background: var(--surface-alt);
+}
+
+.flow-phase-label {
+  font-size: 0.74rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--accent-text);
+  margin-bottom: 0.45rem;
+}
+
+.flow-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+  gap: 0.65rem;
+}
+
+.flow-box {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  padding: 0.7rem 0.85rem;
+  font-size: 0.86rem;
+}
+
+.flow-box strong {
+  display: block;
+  margin-bottom: 0.2rem;
+  color: var(--text);
+}
+
+.flow-box p,
+.flow-box ul {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: 0.82rem;
+}
+
+.flow-box ul {
+  padding-left: 1.05rem;
+}
+
+.flow-arrow {
+  text-align: center;
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--blue);
+  line-height: 1;
+  padding: 0.1rem 0;
+}
+
+.stage-pills {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(135px, 1fr));
+  gap: 0.55rem;
+  margin-top: 0.55rem;
+}
+
+.stage-chip {
+  border-radius: 8px;
+  padding: 0.55rem 0.75rem;
+  font-size: 0.82rem;
+  font-weight: 600;
+  border: 1px solid var(--border);
+  background: var(--surface);
+}
+
+.stage-green { border-left: 4px solid #2e7d32; }
+.stage-medium { border-left: 4px solid #b59f14; }
+.stage-ripe { border-left: 4px solid #d97706; }
+.stage-over { border-left: 4px solid #c2410c; }
+
 .photo-card figcaption {
   padding: 0.65rem 0.85rem;
   font-size: 0.83rem;
