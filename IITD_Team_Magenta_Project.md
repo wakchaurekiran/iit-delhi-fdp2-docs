@@ -1,112 +1,99 @@
-# Team Magenta Case Study — Portable Multi-Food Quality Analyser
+# Part II: Group Project — Team Magenta (IIT Delhi Makerspace FDP 2.0)
 
-**Programme:** *Design as Problem Solving* (FDP 2.0, 5–11 December 2026) · IIT Delhi Makerspace & Maker Bhavan Foundation  
-**Status as of:** 10 December 2026 (`Asia/Kolkata`)  
-**Team:** Team Magenta (working name in early material: *Fruitfull* `[P-S1]`; systems workbook contributor: Mahesh `[P-S3]`)  
-**Mentor:** Prasanna `[P-S1]`  
-**Members (from poster `[P-S9]`):** B Srinu · Kiran Wakchaure · Mahesh Makena · N Sangeetha · V V K Lakshmi  
-
----
-
-## 1. Project Summary and Current Scope
-
-Team Magenta is designing a portable, non-destructive optical quality analyser `[P-S2, P-S7]`. The project evolved across four documented stages:
-
-| Stage | Scope | Evidence Status | Sources |
-|---|---|---|---|
-| Original workshop brief | Fruit ripening at point of purchase | Documented discussion | `P-C1, P-S1, P-S8, P-S9` |
-| Spiral 1 | Colour and odour IoT concept using simple sensing | Documented component plan | `P-S1, P-C2` |
-| Spiral 2 & ideation proposal | Handheld visible/NIR mango-quality research prototype | Documented proposal | `P-S1, P-S2, P-S4` |
-| **Current direction** | **Portable analyser for a variety of foods** (poster lists fruits, vegetables, grains, dairy as examples to explore) | Confirmed direction; category support & metrics unverified | `P-C1, P-S7` |
-
-Mango remains documented as the earlier development proposal and a candidate pilot if confirmed by the team.
+**Project Title:** Portable Multi-Food Quality Analyser (*Fruitfull* platform)  
+**Group:** Team Magenta  
+**Mentor:** Prasanna  
+**Team Members:** B Srinu · Kiran Wakchaure · Mahesh Makena · N Sangeetha · V V K Lakshmi  
+**Programme:** Design as Problem Solving — IIT Delhi Makerspace FDP 2.0 (5–11 December 2026)  
 
 ---
 
-## 2. User and Problem Framing
+## 1. Project Summary & Scope Evolution
 
-- **Working Problem Statement:** *How might we help shoppers assess selected quality attributes of different foods at the point of purchase when appearance and seller information leave them uncertain?*
-- **Working Persona (*synthetic pending user research*):** Quality-conscious retail shopper wanting quick purchase decisions, plain-language quality/ripeness cues, and non-destructive comparison under time, record, lighting, and vendor-cooperation constraints.
-- **Analytical Distinctions (`P-C1`):**
-  1. Organic production/certification is a separate claim.
-  2. Present quality, freshness, and ripeness depend on the food and target measured.
-  3. Ripening history requires verified process records and a dedicated validation study.
-  4. Health/safety claims require separately validated evidence and reference methods.
+Team Magenta is building a portable, non-destructive multispectral optical quality analyser. Early deliverables framed artificial mango ripening; the active direction broadens the hardware into a modular multi-food analyser (exploring fruits, vegetables, grains, and dairy), backed on Day 6 (10 Dec 2026) by an active workbench prototype running an ESP32-S3 Touch LCD + AS7341 spectral sensor inside a laser-cut MDF chamber.
 
-### Historical Mango Design Artefact (`P-S8, P-S9` — *requires field confirmation*)
-- **Persona:** Priya Sharma, 29, IT professional, Urban India, health-conscious and family-oriented.
-- **5-Stage Journey:** Need (Interested) → Discover (Curious) → Inspect (Confused: colour/firmness/smell cues limited) → Ask vendor (Doubtful: cannot verify claims) → Decide (Uncertain: buys with low confidence).
-- **Key User Insight:** *"She needs confidence, not technical expertise."*
+| Stage | Scope | Status |
+| :--- | :--- | :--- |
+| Original workshop brief | Fruit ripening at point of purchase | Documented framing |
+| Spiral 1 | Colour and odour IoT concept (`MQ-135` + `TCS3200`) | Planned BOM |
+| Spiral 2 ideation proposal | Handheld visible/NIR mango-quality prototype (`AS7343` + OLED) | Proposal + NIR literature review |
+| **Day 6 Makerspace Bench Build** | **Waveshare `ESP32-S3-Touch-LCD-2.8` + `AS7341` 11-channel sensor + laser-cut MDF enclosure** (tested on guavas, apples, bananas) | **Bench hardware running; quantitative calibration pending** |
 
 ---
 
-## 3. Systems Analysis (`P-S3`)
+## 2. User & Problem Framing
 
-- **Root Issue:** Information asymmetry and limited traceability reduce a shopper's ability to judge quality and interpret supply-chain claims.
-- **Stakeholders:** Consumers/buyers, farmers/growers, wholesalers/traders, ripening facility operators, retail vendors, food safety authorities/regulators, and testing labs/researchers.
-- **Feedback Loops:**
-  - **R1 (Reinforcing):** Demand for uniformly ripe fruit → pressure for fast supply → accelerated ripening → easier uniform supply → stronger expectation of uniform appearance.
-  - **B1 (Proposed Balancing):** Accessible screening + credible verification → increased accountability → reduced incentive for improper practices.
-- **Delays:** Lag between harvest/treatment, transport, sale, and testing may cause treatment markers to fade, creating false-negative risks.
-- **Iceberg Model:** Events (attractive fruit, uncertain history) → Patterns (seasonal rush, appearance-driven trade) → Structures (fragmented chains, limited point-of-sale testing) → Mental Models (*"yellow colour means ripe"* — to be verified via interviews).
-- **Leverage & Humanity-Centered Lens:** Current prototype acts at **Level 4 (Parameters)**. Higher leverage requires linking screening to confirmatory lab testing and batch traceability, avoiding misleading "safe/unsafe" labels from unvalidated readings, and distinguishing approved ethylene ripening from unsafe practices.
+**Working Problem Statement (Multi-Food):** How might we help shoppers assess selected quality attributes of different foods at the point of purchase when appearance and seller information leave them uncertain?
 
----
+- **Working Primary User:** Quality-conscious retail shopper balancing speed, non-destructive checks, and unclear seller assurances under variable market lighting.
+- **Analytical Distinctions:** Organic certification is a separate supply-chain claim; present quality/ripeness depends on the food matrix; ripening-history or safety claims require separate reference studies.
 
-## 4. Concept Evolution and Selection
-
-- **Spiral 1 (`P-S1`):** Acrylic enclosure with MQ-135 gas sensor, TCS3200 colour sensor, ESP32-CAM, 5 kg load cell + HX711, and 16×2 LCD.
-- **Alternatives Discussed (`P-C2, P-S2`):** AS7265x multispectral sensing, BME688 VOC sensing, simple colour/odour sensing, and traceability/consumer-info interventions. *(Note: `P-C2` wrote "calcium carbonate", whereas earlier project discussions named "calcium carbide" as the ripening-agent concern; preserve the distinction.)*
-- **Published Mango Literature Benchmarks (`P-S2` — *research references only, NOT measured prototype performance*):**
-  - Marques et al. (2016): TSS `R²=0.92, RMSEP=0.55 °Brix`; Dry matter `R²=0.67, RMSEP=0.51%`; Acidity `R²=0.50, RMSEP=0.17%`; Firmness `R²=0.72, RMSEP=12.2 N`.
-  - Rungpichayapichet et al. (2016): TSS `R²=0.90, SEP=1.2`; Firmness `R²=0.82, SEP=4.22 N`; Acidity `R²=0.74, SEP=0.38%`.
-  - Also cited: Munawar et al. (2016), Lakade et al. (2019), Chaudhary et al. (2025).
+### Early Mango Design Artefact *(Requires Field Confirmation)*
+- **Persona:** Priya Sharma (29, IT professional, Urban India; shops after work; doubts vendor claims despite attractive fruit colour).
+- **Journey:** Need → Discover → Inspect (colour/firmness/smell) → Ask vendor → Decide with uncertainty.
+- **Key Insight:** *"She needs confidence, not technical expertise."* Plain-language states (including *inconclusive*) matter more than raw technical figures.
 
 ---
 
-## 5. Prototype Design and Component Lists (*Planned / Unverified Assembly*)
+## 3. Systems Analysis (Day 5 Workbook)
 
-![Design, Ideation and Prototyping — Multi-Food Quality Analyser](assets/design-ideation-prototyping.jpg)
+Root issue identified by the team workbook (compiled by Mahesh Makena): **information asymmetry and limited point-of-sale traceability**.
 
-*Concept visual:* Depicts the 3-step progression (concept sketches → CAD-modelled 3D-printed thermometer-style enclosure → ESP32 + 2.8″ Touch LCD + AS7341 11-channel spectral sensor + White/UV/IR triple-light illumination). Note that the workshop Makerspace BOMs below specify the Spiral 1 and Spiral 2 component lists (`P-S1, P-S2`), and physical build verification remains pending.
-
-- **Spiral 2 Hardware Plan (`P-S1, P-S2, P-S4`):** AS7343 spectral sensor breakout (₹1,603 indicative), ESP32 board + cable (₹375 indicative), 0.96″ I²C OLED (₹144 indicative), 850 nm LED, 2–3 push buttons (₹45 indicative), protoboard/jumpers (₹200–250 indicative), and 3D-printed light-shielding enclosure.
-- **Design Notes (`P-S4`):** Verify AS7343 optical response and illumination before making wavelength claims; ensure consistent sample positioning, shielding, and reference checks.
-- **Candidate Software Flow:** Select food profile → Align sample → Trigger scan → Check acquisition quality → Display status/validated estimate → Log metadata.
-
----
-
-## 6. Validation and Usability
-
-- **Proposed Sequence (`P-S4 / L-S2`):**
-  1. Establish stable acquisition and repeatability (same point + after reseating).
-  2. Test shopper usability (positioning, scanning, understanding *"Scan complete"* / *"Reposition and rescan"*).
-  3. Calibrate **one food + one target** first (e.g., °Brix with a reference refractometer).
-  4. Log sample ID, variety, batch, position, settings, ambient conditions, and reference values.
-  5. Keep sample repeats together across splits; hold out independent batches for testing.
-  6. Use PCA + PLS regression/classification vs. baseline and report held-out bias & error.
-  7. Expand per-food/per-target only with separate calibration and verified treatment-history studies.
-- **Verified Test Results:** None recorded yet (`verified_test_results: []`). Any displayed estimate in a workshop demo is illustrative only.
+- **Reinforcing Loop (R1):** Demand for uniformly ripe fruit drives accelerated ripening practices, raising buyer expectations for uniform appearance.
+- **Proposed Balancing Loop (B1):** Accessible screening + credible lab confirmation increases accountability.
+- **Delays:** Markers fade across transport and storage lag—false negatives must not be treated as proof of natural ripening.
+- **Iceberg Model:** Events (attractive fruit, zero point-of-sale checks) → Patterns (seasonal rapid turnover) → Structures (fragmented chains, speed incentives) → Mental Models ("yellow equals ripe/safe").
+- **Humanity-Centered Guardrail:** Include an explicit *inconclusive* status and never label uncalibrated readings "safe" or "unsafe".
 
 ---
 
-## 7. Poster and Demo
+## 4. Concept Evolution & Mango NIR Literature Benchmarks
 
-- **Current Feature Infographic (`P-S7`):** *Multi-Food Analyzer Features Infographic* — lists 10 proposed features (multi-food analysis, rapid results, non-destructive testing, one-touch operation, Vis+NIR multispectral sensing, portable/lightweight, multi-parameter estimation, AI-powered assessment, IoT data management, sustainable & scalable) with caption *"Proposed capabilities. Food-specific calibration and validation are pending."*
-- **Earlier Assets:** `P-S5` (*Fruitfull* mango poster), `P-S6` (Smart Mango Testing infographic), `P-S9` (Team Magenta user research poster).
+1. **Spiral 1:** Acrylic box + `MQ-135` + `TCS3200` + `ESP32-CAM` + `5 kg` load cell (`HX711`) + `16×2 LCD`.
+2. **Spiral 2 Plan:** 3D-printed handheld housing + `AS7343` + `850 nm` LED + `ESP32` + `0.96"` OLED.
+3. **Day 6 Active Bench Prototype:** `Waveshare ESP32-S3-Touch-LCD-2.8` (`240×320 Pixels Rev1.1`, `72.50 mm` board width) wired via I²C to an `AS7341` 11-channel spectral breakout inside a finger-jointed `3 mm` dark laminated MDF enclosure.
+
+**Published Literature Benchmarks *(Reference Only — Not Measured Prototype Performance)*:**
+- Marques et al. (2016 — Tommy Atkins mango): TSS `R² = 0.92, RMSEP = 0.55 °Brix`; Dry Matter `R² = 0.67`; Titratable Acidity `R² = 0.50`; Firmness `R² = 0.72`.
+- Rungpichayapichet et al. (2016): TSS `R² = 0.90`; Firmness `R² = 0.82`; TA `R² = 0.74`.
+- Related references: Munawar et al. (2016), Lakade et al. (2019 — NIR calcium carbide screening), Chaudhary et al. (2025).
 
 ---
 
-## 8. Open Decisions, Missing Evidence, and Source Register
+## 5. Prototype Visuals, Makerspace Enclosure & Optical Bench
 
-**Missing Evidence:** Prototype build photos & wiring; firmware & enclosure CAD; calibration dataset & reference measurements; user test observations; costed BOM & actual spend; Day 7 presentation, panel feedback, and outcomes.
+![Design, Ideation and Prototyping Infographic](assets/design-ideation-prototyping.jpg)
 
-| Source ID | File / Record | Coverage |
-|---|---|---|
-| `P-C1, P-C2` | Chat records | Initial brief, multi-food pivot, DIY sensor exploration |
-| `P-S1` | `Pasted markdown.md` | Spiral 1 & 2 BOM extract, mentor & early name |
-| `P-S2` (dup `P-S10`) | `Team Magenta Ideation.pdf` | Mango NIR proposal, benchmarks, indicative BOM |
-| `P-S3` (dup `P-S11`) | `Systems_Thinking_Mango_Project.docx` | Stakeholders, CLD, Iceberg, Leverage, Humanity lens |
-| `P-S4` | `Day_6_IIT_Delhi_Prototyping_Notes.md` | Repeatability & calibration test sequence |
-| `P-S5, P-S6, P-S7` | Posters / feature infographics | Mango-only to multi-food capability visuals |
-| `P-S8, P-S9` | `Magenta slides.pptx.pdf` & `Poster_Team Magenta.pdf` | Priya Sharma persona, journey, empathy map, roster |
+### Laser-Cut Optical Enclosure Fabrication
+![CO2 laser cutter honeycomb bed with finger-jointed MDF chamber panels](images/WhatsApp%20Image%202026-12-10%20at%203.17.24%20PM%20%281%29.jpeg)
+![Team members fitting laser-cut MDF chamber panels](images/WhatsApp%20Image%202026-12-10%20at%203.17.25%20PM.jpeg)
+![Assembled dark wood-laminate chamber showing sensing aperture](images/WhatsApp%20Image%202026-12-10%20at%203.17.22%20PM.jpeg)
+![Exterior chamber prototype beside ideation sketches and paper cube](images/WhatsApp%20Image%202026-12-10%20at%203.17.21%20PM.jpeg)
+
+### Electronics & Live AS7341 Spectrum Bench
+![Rear PCB silkscreen Waveshare ESP32-S3-Touch-LCD-2.8 with AS7341 breakout](images/WhatsApp%20Image%202026-12-10%20at%203.17.24%20PM%20%283%29.jpeg)
+![I2C JST wiring close-up between AS7341 breakout and ESP32-S3 LCD](images/WhatsApp%20Image%202026-12-10%20at%203.17.23%20PM%20%281%29.jpeg)
+![Live AS7341 SPECTRUM display 415-680 nm with 72.50 mm digital caliper check](images/WhatsApp%20Image%202026-12-10%20at%203.17.23%20PM%20%282%29.jpeg)
+
+---
+
+## 6. Multi-Fruit Bench Specimens & Validation Plan
+
+On Day 6, raw spectral acquisition (`415–680 nm` visible channels) was staged on the optical bench using produce samples across visible ripeness stages:
+
+![Active AS7341 spectrum acquisition alongside three guavas](images/WhatsApp%20Image%202026-12-10%20at%203.17.22%20PM%20%282%29.jpeg)
+![Green and blushed red-yellow apples staged for optical testing](images/WhatsApp%20Image%202026-12-10%20at%203.17.22%20PM%20%281%29.jpeg)
+![Yellow vs overripe spotted bananas staged on workbench](images/WhatsApp%20Image%202026-12-10%20at%203.17.23%20PM.jpeg)
+
+### Calibration & Usability Roadmap
+1. Quantify optical repeatability (same-spot vs. reseated scans inside shaded MDF chamber).
+2. Run shopper usability trials on the 2.8″ touch UI (*"Scan complete"* vs. *"Reposition and rescan"*).
+3. Calibrate **one food + one target parameter** first (e.g., °Brix via refractometer), logging variety, batch, orientation, and lighting reference.
+4. Keep repeated fruit scans grouped across splits and hold out independent purchase batches before reporting PCA/PLS errors.
+
+---
+
+## 7. Open Items Pending Day 7 Exhibition
+- Exported ESP32-S3 firmware source and laser-cut DXF / 3D CAD enclosure files in repository.
+- Paired spectral dataset with destructive laboratory reference values.
+- Formal shopper usability logs, final reconciled BOM cost, and Day 7 Exhibition feedback.

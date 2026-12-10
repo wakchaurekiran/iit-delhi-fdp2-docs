@@ -25,10 +25,10 @@
   <main>
     <section class="hero">
       <div class="container">
-        <span class="eyebrow">Part II · Team Magenta Case Study · As of 10 December 2026</span>
+        <span class="eyebrow">Part II · Team Magenta Case Study · Updated 10 December 2026</span>
         <h1>Portable Multi-Food Quality Analyser (Team Magenta)</h1>
         <p class="lead">
-          Design and engineering case study for <strong>Team Magenta</strong> at IIT Delhi Makerspace FDP 2.0. Covers the current <strong>multi-food</strong> portable visible/NIR analyser direction <span class="cite">P-C1, P-S7</span> alongside earlier fruit-ripening and mango-specific design artefacts, systems analysis, BOM plans, and open validation tasks.
+          Design and engineering case study for <strong>Team Magenta</strong> at IIT Delhi Makerspace FDP 2.0. Documents the evolution from early fruit-ripening framing and mango design artefacts to the current <strong>multi-food</strong> portable multispectral analyser concept, Makerspace hardware bench build (ESP32-S3 Touch LCD + AS7341 + laser-cut optical enclosure), and open validation plan.
         </p>
         <div class="hero-actions">
           <a class="btn" href="IITD_Team_Magenta_Project.md">Download / View Markdown</a>
@@ -45,10 +45,10 @@
           <a href="#framing">2. User &amp; Problem Framing</a>
           <a href="#systems">3. Systems Analysis</a>
           <a href="#evolution">4. Concept Evolution</a>
-          <a href="#prototype">5. Prototype &amp; BOMs</a>
-          <a href="#validation">6. Validation &amp; Usability</a>
+          <a href="#prototype">5. Prototype, Build &amp; BOMs</a>
+          <a href="#validation">6. Validation &amp; Produce Bench</a>
           <a href="#poster">7. Poster &amp; Demo</a>
-          <a href="#evidence">8. Open Decisions &amp; Sources</a>
+          <a href="#evidence">8. Open Decisions &amp; Artefacts</a>
         </aside>
 
         <div class="doc-content">
@@ -57,25 +57,25 @@
             <span class="part-tag tag-blue">1 · Project Summary &amp; Current Scope</span>
             <h2>Team Magenta — Overview &amp; Scope Evolution</h2>
             <p>
-              Team Magenta is developing a portable, non-destructive optical quality analyser concept <span class="cite">P-S2, P-S7</span>. While earlier workshop deliverables framed the problem around artificial mango ripening (initially under the working name <em>Fruitfull</em> <span class="cite">P-S1</span>), the current user-confirmed direction broadens the hardware platform to a <strong>portable analyser for a variety of foods</strong>—including fruits, vegetables, grains, and dairy as candidate categories to explore <span class="cite">P-C1, P-S7</span>—with mango retained as the earlier development proposal and a candidate pilot if confirmed by the team.
+              Team Magenta is designing and prototyping a portable, non-destructive optical quality analyser. While earlier workshop deliverables framed the problem around artificial mango ripening under the working name <em>Fruitfull</em>, the active direction broadens the sensing platform into a <strong>portable analyser for multiple food categories</strong>—exploring fruits, vegetables, grains, and dairy—supported by live multispectral bench tests across guavas, apples, and bananas while calibration remains pending.
             </p>
 
             <div class="meta-grid">
               <div class="meta-item">
                 <div class="meta-label">Team &amp; Mentor</div>
-                <div class="meta-value">Team Magenta · Mentor: Prasanna <span class="cite">P-S1</span></div>
+                <div class="meta-value">Team Magenta · Mentor: Prasanna</div>
               </div>
               <div class="meta-item">
-                <div class="meta-label">Poster Roster <span class="cite">P-S9</span></div>
+                <div class="meta-label">Team Members (Poster Roster)</div>
                 <div class="meta-value">B Srinu · Kiran Wakchaure · Mahesh Makena · N Sangeetha · V V K Lakshmi</div>
               </div>
               <div class="meta-item">
-                <div class="meta-label">Early Working Name</div>
-                <div class="meta-value">Fruitfull <span class="cite">P-S1</span> (Systems workbook: Mahesh <span class="cite">P-S3</span>)</div>
+                <div class="meta-label">Working Platform Name</div>
+                <div class="meta-value">Fruitfull (Multi-Food Optical Analyser)</div>
               </div>
               <div class="meta-item">
-                <div class="meta-label">Current Evidence Status</div>
-                <div class="meta-value"><span class="status-badge status-plan">Concept &amp; BOM Planned · Build/Tests Pending</span></div>
+                <div class="meta-label">Build Status (10 Dec 2026)</div>
+                <div class="meta-value"><span class="status-badge status-doc">Bench Prototype Built · Calibration Pending</span></div>
               </div>
             </div>
 
@@ -86,7 +86,7 @@
                     <th>Stage</th>
                     <th>Scope</th>
                     <th>Evidence Status</th>
-                    <th>Sources</th>
+                    <th>Key Basis</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -94,25 +94,25 @@
                     <td>Original workshop brief</td>
                     <td>Fruit ripening at point of purchase</td>
                     <td><span class="status-badge status-doc">Documented discussion</span></td>
-                    <td><span class="cite">P-C1, P-S1, P-S8, P-S9</span></td>
+                    <td>User research poster, team slides &amp; project chats</td>
                   </tr>
                   <tr>
                     <td>Spiral 1</td>
                     <td>Colour and odour IoT concept using simple sensing</td>
-                    <td><span class="status-badge status-plan">Documented component plan</span></td>
-                    <td><span class="cite">P-S1, P-C2</span></td>
+                    <td><span class="status-badge status-plan">Component plan</span></td>
+                    <td>Spiral 1 BOM &amp; DIY sensor exploration notes</td>
                   </tr>
                   <tr>
-                    <td>Spiral 2 &amp; ideation proposal</td>
+                    <td>Spiral 2 proposal</td>
                     <td>Handheld, non-destructive visible/NIR mango-quality research prototype</td>
                     <td><span class="status-badge status-plan">Documented proposal</span></td>
-                    <td><span class="cite">P-S1, P-S2, P-S4</span></td>
+                    <td>Team Magenta Ideation deck &amp; NIR benchmarks</td>
                   </tr>
                   <tr>
-                    <td><strong>Current user direction</strong></td>
-                    <td>Portable analyser for a variety of foods (poster names fruits, vegetables, grains, dairy as examples to explore)</td>
-                    <td><span class="status-badge status-warn">Confirmed direction; category metrics unverified</span></td>
-                    <td><span class="cite">P-C1, P-S7</span></td>
+                    <td><strong>Current Multi-Food Build</strong></td>
+                    <td>Portable analyser platform with Waveshare ESP32-S3 2.8″ Touch LCD, AS7341 11-channel spectral sensor &amp; laser-cut MDF chamber (tested on guavas, apples, bananas)</td>
+                    <td><span class="status-badge status-doc">Bench hardware running; calibration pending</span></td>
+                    <td>Feature infographic, Makerspace workbench photos &amp; Day 6 build</td>
                   </tr>
                 </tbody>
               </table>
@@ -122,7 +122,7 @@
           <!-- 2. User & Problem Framing -->
           <section id="framing" class="doc-section">
             <span class="part-tag tag-blue">2 · User &amp; Problem Framing</span>
-            <h2>Working Problem Statement &amp; Historical Design Artefacts</h2>
+            <h2>Working Problem Statement &amp; Early Design Artefacts</h2>
 
             <div class="callout">
               <strong>Working Problem Statement (Multi-Food Scope):</strong> How might we help shoppers assess selected quality attributes of different foods at the point of purchase when appearance and seller information leave them uncertain?
@@ -130,7 +130,7 @@
 
             <div class="grid-2" style="margin-top: 1rem;">
               <div class="card">
-                <span class="status-badge status-warn">Synthetic Persona · Pending User Research</span>
+                <span class="status-badge status-warn">Working Persona · Pending Field Interviews</span>
                 <h3 style="margin-top: 0.5rem;">Working Primary User</h3>
                 <p><strong>Quality-conscious retail shopper</strong> in a market or food store.</p>
                 <ul>
@@ -140,23 +140,23 @@
               </div>
               <div class="card">
                 <span class="status-badge status-doc">Analytical Distinctions</span>
-                <h3 style="margin-top: 0.5rem;">Separating Distinct Questions <span class="cite">P-C1</span></h3>
+                <h3 style="margin-top: 0.5rem;">Separating Distinct Claims</h3>
                 <ul>
-                  <li>Organic production or certification is a separate regulatory/supply-chain claim.</li>
-                  <li>Present quality, freshness, and ripeness depend on the specific food and target measured.</li>
+                  <li>Organic production or certification is a separate regulatory and supply-chain claim.</li>
+                  <li>Present quality, freshness, and ripeness depend on the specific food matrix and target parameter.</li>
                   <li>Ripening history requires verified process records and a dedicated validation study.</li>
-                  <li>Health or safety claims require separately validated evidence and reference methods.</li>
+                  <li>Health or safety claims require separately validated evidence and laboratory reference methods.</li>
                 </ul>
               </div>
             </div>
 
-            <h3 style="margin-top: 1.5rem;">Historical Mango Design Artefact — Persona, Journey &amp; Empathy Map <span class="cite">P-S8, P-S9</span></h3>
+            <h3 style="margin-top: 1.5rem;">Mango Design Artefact — Persona, Journey &amp; Empathy Map</h3>
             <p>
-              <em>Note:</em> Team slides (<span class="cite">P-S8</span>) and poster (<span class="cite">P-S9</span>) document the original mango-shopping framing. These are <strong>team design artefacts</strong>; the persona, scenario, and attributed quotes require field confirmation before being cited as interview evidence.
+              The team presentation slides and research poster capture the original mango-shopping framing. These represent initial <strong>design artefacts</strong> whose persona scenarios require field confirmation with shoppers and vendors before being reported as empirical interview data.
             </p>
             <div class="card" style="margin-top: 0.75rem;">
-              <p><strong>Original Framing:</strong> Urban fruit shoppers lack accessible, reliable information for judging ripening history and fruit quality at purchase <span class="cite">P-S8, P-S9</span>.</p>
-              <p><strong>Design Persona — Priya Sharma</strong> (29, IT professional, Urban India, lives with spouse; health-conscious and family-oriented). <em>Scenario:</em> After work, Priya visits a neighbourhood market to buy mangoes; the fruit looks attractive, but the vendor’s assurance does not resolve her doubts <span class="cite">P-S8, P-S9</span>.</p>
+              <p><strong>Original Framing:</strong> Urban fruit shoppers lack accessible, reliable information for judging ripening history and fruit quality at purchase.</p>
+              <p><strong>Design Persona — Priya Sharma</strong> (29, IT professional, Urban India, lives with spouse; health-conscious and family-oriented). <em>Scenario:</em> After work, Priya visits a neighbourhood market to buy mangoes; the fruit looks attractive, but the vendor’s assurance does not resolve her doubts.</p>
 
               <div class="journey-grid">
                 <div class="journey-step">
@@ -193,29 +193,29 @@
 
               <div class="grid-2" style="margin-top: 1rem;">
                 <div class="session-box">
-                  <div class="session-time">Empathy Map · Says &amp; Thinks <span class="cite">P-S8, P-S9</span></div>
+                  <div class="session-time">Empathy Map · Says &amp; Thinks</div>
                   <p style="margin:0.25rem 0;"><strong>Says:</strong> Asks how the fruit was ripened, whether it is good quality, and whether the vendor can be trusted.</p>
                   <p style="margin:0.25rem 0;"><strong>Thinks:</strong> Wonders whether colour indicates natural ripening, whether there are safety concerns, and how to verify before buying.</p>
                 </div>
                 <div class="session-box">
-                  <div class="session-time">Empathy Map · Does &amp; Feels <span class="cite">P-S8, P-S9</span></div>
+                  <div class="session-time">Empathy Map · Does &amp; Feels</div>
                   <p style="margin:0.25rem 0;"><strong>Does:</strong> Checks colour, firmness, and smell; asks vendor; compares prices.</p>
                   <p style="margin:0.25rem 0;"><strong>Feels:</strong> Confused about ripening history, concerned about food safety, uncertain at purchase.</p>
                 </div>
               </div>
-              <p style="margin-top: 0.85rem;"><strong>Key Design Insight:</strong> <em>“She needs confidence, not technical expertise.”</em> Confidence drops during inspection and verification—communicate the measured attribute and its uncertainty in plain language shoppers can act on <span class="cite">P-S8, P-S9</span>.</p>
+              <p style="margin-top: 0.85rem;"><strong>Key Design Insight:</strong> <em>“She needs confidence, not technical expertise.”</em> Confidence drops during inspection and verification—outputs must express the measured signal and its uncertainty in plain language shoppers can act on.</p>
             </div>
           </section>
 
           <!-- 3. Systems Analysis -->
           <section id="systems" class="doc-section">
             <span class="part-tag tag-amber">3 · Systems Analysis (Day 5 Workbook)</span>
-            <h2>Stakeholders, Feedback Loops, Iceberg Model &amp; Humanity-Centered Lens <span class="cite">P-S3</span></h2>
+            <h2>Stakeholders, Feedback Loops, Iceberg Model &amp; Humanity-Centered Lens</h2>
             <p>
-              Completed in the Day 5 Faculty Studio Workbook (attributed to Mahesh; topic: <em>Market-level Mango Artificial Ripening Screening</em>) <span class="cite">P-S3</span>. Root issue: <strong>information asymmetry and limited traceability</strong> reduce the shopper’s ability to judge quality and interpret supply-chain claims.
+              Synthesized from Team Magenta’s Day 5 Systems Thinking Workbook (compiled by Mahesh Makena on <em>Market-level Mango Artificial Ripening Screening</em>). Root issue identified: <strong>information asymmetry and limited traceability</strong> erode buyer trust and distort vendor incentives.
             </p>
 
-            <h3>Stakeholder Map <span class="cite">P-S3</span></h3>
+            <h3>Stakeholder Map</h3>
             <div class="table-wrap" style="margin-top: 0.5rem;">
               <table>
                 <thead>
@@ -239,24 +239,24 @@
 
             <div class="grid-2" style="margin-top: 1rem;">
               <div class="card">
-                <h3>Causal Loop Dynamics <span class="cite">P-S3</span></h3>
+                <h3>Causal Loop Dynamics</h3>
                 <ul>
                   <li><strong>Reinforcing Loop (R1):</strong> Demand for uniformly ripe fruit → supplier pressure for fast supply → accelerated ripening → greater availability of uniform fruit → stronger buyer expectation of uniform appearance.</li>
                   <li><strong>Proposed Balancing Loop (B1):</strong> Accessible screening + credible verification → higher detection/accountability → lower incentive for improper treatment practices.</li>
-                  <li><strong>Delays:</strong> Time lag between harvest/treatment, transport, sale, and testing can cause treatment markers to fade—risking false negatives if misinterpreted as proof of no treatment.</li>
+                  <li><strong>Delays:</strong> Time lag between harvest/treatment, transport, sale, and testing can cause chemical markers to fade—risking false negatives if misinterpreted as proof of no treatment.</li>
                 </ul>
               </div>
               <div class="card">
-                <h3>Leverage Points &amp; Humanity-Centered Lens <span class="cite">P-S3</span></h3>
+                <h3>Leverage Points &amp; Humanity-Centered Lens</h3>
                 <ul>
-                  <li><strong>Current Prototype Level:</strong> <em>Level 4 (Parameters)</em> — changes access to a screening measurement.</li>
-                  <li><strong>Higher Leverage (Levels 3–1):</strong> Link validated market screening to confirmatory lab testing and batch traceability; avoid conflating natural/approved ethylene ripening with unsafe practices.</li>
-                  <li><strong>Unintended Consequences Mitigation:</strong> Include an explicit <em>inconclusive</em> result; never label a sample “safe” or “unsafe” from an unvalidated reading to avoid misleading buyers or unfairly harming small vendors.</li>
+                  <li><strong>Current Prototype Level:</strong> <em>Level 4 (Parameters / Feedback)</em> — places a point-of-use optical indicator in hands that previously had none.</li>
+                  <li><strong>Higher Leverage (Levels 3–1):</strong> Connect screening devices to batch traceability and confirmatory lab assays; avoid conflating permitted ethylene ripening with hazardous agents.</li>
+                  <li><strong>Unintended Consequences Mitigation:</strong> Build an explicit <em>inconclusive</em> status; avoid branding uncalibrated readings as “safe” or “unsafe” to protect both consumers and honest small vendors.</li>
                 </ul>
               </div>
             </div>
 
-            <h3 style="margin-top: 1.25rem;">Iceberg Model <span class="cite">P-S3</span></h3>
+            <h3 style="margin-top: 1.25rem;">Iceberg Model</h3>
             <div class="iceberg-stack">
               <div class="iceberg-layer">
                 <h4>1. Events (Visible)</h4>
@@ -279,7 +279,7 @@
               <div class="iceberg-layer">
                 <h4>4. Mental Models (Root Beliefs)</h4>
                 <ul>
-                  <li>Assumptions such as “yellow colour means ripe,” “appearance indicates quality,” and “testing is only needed if fruit looks suspicious” (noted as hypotheses to test via interviews).</li>
+                  <li>Assumptions such as “yellow colour means ripe,” “appearance indicates quality,” and “testing is only needed if fruit looks suspicious” (hypotheses to examine in field interviews).</li>
                 </ul>
               </div>
             </div>
@@ -288,19 +288,20 @@
           <!-- 4. Concept Evolution -->
           <section id="evolution" class="doc-section">
             <span class="part-tag tag-teal">4 · Concept Evolution &amp; Literature Benchmarks</span>
-            <h2>From Spiral 1 to Spiral 2 &amp; Multi-Food Platform</h2>
+            <h2>From Spiral 1 to Spiral 2 &amp; The Active Bench Hardware</h2>
             <p>
-              Across Days 4–6, the team evaluated multiple sensing and non-sensing pathways <span class="cite">P-S1, P-S2, P-C2</span>:
+              Across Days 4–6, Team Magenta iterated through three concrete architecture stages before building the live spectral workbench unit in the Makerspace:
             </p>
             <ul>
-              <li><strong>Spiral 1 (Colour + Odour IoT):</strong> Acrylic enclosure with MQ-135 gas sensor, TCS3200 colour sensor, ESP32-CAM, 5 kg load cell + HX711, and 16×2 LCD <span class="cite">P-S1</span>.</li>
-              <li><strong>Alternatives Explored:</strong> AS7265x spectral sensor, BME688 VOC sensor, simple colour/odour sensing, and non-hardware traceability/consumer-information interventions <span class="cite">P-C2, P-S2</span>. <em>Terminology note:</em> chat wording in <span class="cite">P-C2</span> wrote “calcium carbonate,” whereas the earlier brief named <em>calcium carbide</em> as the ripening-agent concern; both terms are kept distinct pending verification.</li>
-              <li><strong>Spiral 2 (Handheld Visible/NIR Multispectral):</strong> Compact 3D-printed enclosure with AS7343 spectral breakout, 850 nm illumination LED, ESP32, 0.96″ OLED, and push buttons <span class="cite">P-S1, P-S2, P-S4</span>.</li>
+              <li><strong>Spiral 1 (Colour + Odour IoT):</strong> Acrylic chamber pairing an MQ-135 gas sensor, TCS3200 colour sensor, ESP32-CAM, 5 kg load cell + HX711, and 16×2 LCD.</li>
+              <li><strong>Alternatives Evaluated:</strong> AS7265x multi-chip spectral sensor, BME688 VOC sensor, simple RGB/odour sensing, and non-hardware traceability interventions. <em>Terminology note:</em> project chat notes occasionally wrote “calcium carbonate” alongside “calcium carbide”; only <em>calcium carbide</em> is the illicit artificial-ripening concern.</li>
+              <li><strong>Spiral 2 Ideation Plan (Mango Vis/NIR):</strong> Compact 3D-printed light-shielding probe combining an AS7343 spectral breakout, 850 nm illumination LED, ESP32, 0.96″ I²C OLED, and pushbutton triggers.</li>
+              <li><strong>Day 6 Makerspace Bench Build (Active Hardware):</strong> Built around a <strong>Waveshare ESP32-S3-Touch-LCD-2.8</strong> (<code>240×320 Pixels Rev1.1</code>, measured 72.50 mm wide) wired via JST I²C to an <strong>AS7341 11-channel visible/NIR spectral sensor</strong> with onboard illumination LEDs, housed inside a finger-jointed <strong>laser-cut laminated MDF light-control box</strong> for repeatability testing.</li>
             </ul>
 
-            <h3 style="margin-top: 1.15rem;">Published Mango NIR Research Benchmarks <span class="cite">P-S2</span></h3>
+            <h3 style="margin-top: 1.15rem;">Published Mango NIR Literature Benchmarks</h3>
             <p>
-              <span class="status-badge status-warn">Literature Benchmarks Only — Not Measured Prototype Performance</span> These published results from prior studies on specific mango datasets served as feasibility references in the ideation proposal <span class="cite">P-S2</span>:
+              <span class="status-badge status-warn">Literature Reference Only — Not Measured Prototype Performance</span> Prior academic NIR spectroscopy studies on specific mango cultivars informed initial feasibility targets:
             </p>
             <div class="table-wrap" style="margin-top: 0.65rem;">
               <table>
@@ -308,7 +309,7 @@
                   <tr>
                     <th>Parameter</th>
                     <th>Published Performance</th>
-                    <th>Reference Cited in <span class="cite">P-S2</span></th>
+                    <th>Reference Study</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -323,16 +324,16 @@
               </table>
             </div>
             <p style="font-size: 0.86rem; color: var(--text-muted); margin-top: 0.5rem;">
-              Additional cited references in <span class="cite">P-S2</span>: Munawar et al. (2016), Lakade et al. (2019 — NIR for calcium carbide detection in mangoes), and Chaudhary et al. (2025 — systematic review).
+              Related literature cited in the team’s ideation proposal includes Munawar et al. (2016), Lakade et al. (2019 — NIR spectroscopy for calcium carbide detection in mangoes), and Chaudhary et al. (2025 — systematic review).
             </p>
           </section>
 
-          <!-- 5. Prototype & BOMs -->
+          <!-- 5. Prototype, Build & BOMs -->
           <section id="prototype" class="doc-section">
-            <span class="part-tag tag-amber">5 · Prototype Design &amp; Component Lists</span>
-            <h2>Design, Ideation &amp; Prototyping Visual &amp; Hardware Plans <span class="status-badge status-plan">Concept &amp; Planned BOM</span></h2>
+            <span class="part-tag tag-amber">5 · Prototype Design, Makerspace Build &amp; BOMs</span>
+            <h2>Concept Architecture, Laser-Cut Enclosure &amp; Optical Sensing Bench</h2>
             <p>
-              The team’s design-to-prototyping architecture below illustrates the ergonomic handheld concept—moving from concept sketches to an exploded 3D-printed enclosure and integrated optical/display electronics—alongside the Spiral 1 and Spiral 2 Makerspace BOMs <span class="cite">P-S1, P-S2</span>. Assembly status, optical calibration, and measured sensor performance remain to be documented with physical build photos and test logs <span class="cite">P-S4</span>.
+              Below is the progression from Team Magenta’s 3-step product concept visual to the physical Makerspace fabrication and live electronics bench assembly captured on 10 December 2026.
             </p>
 
             <figure class="figure-card">
@@ -340,104 +341,167 @@
                 <img src="assets/design-ideation-prototyping.jpg" alt="FRUITFULL Multi-Food Quality Analyser — Design, Ideation and Prototyping workflow showing concept sketches, exploded 3D-printed enclosure, and ESP32 + 2.8-inch Touch LCD + AS7341 11-channel spectral sensor with White, UV, and IR LEDs">
               </a>
               <figcaption>
-                <strong>Design, Ideation &amp; Prototyping Concept Visual (Team Asset):</strong> Shows the 3-step progression (1. Concept sketches, 2. CAD-modelled &amp; 3D-printed thermometer-style enclosure, 3. Electronics integration) featuring an ESP32 + 2.8″ Touch LCD, AS7341 11-channel spectral sensor, and triple-light (White, UV, IR) illumination. <em>Note:</em> This visual represents the proposed product concept; the workshop Makerspace BOMs below specify the Spiral 1 and Spiral 2 components (<span class="cite">P-S1, P-S2</span>), and physical assembly/performance testing is pending.
+                <strong>Design, Ideation &amp; Prototyping Visual:</strong> Target ergonomic form factor moving from concept sketches → CAD-modelled thermometer-style enclosure → ESP32 + 2.8″ Touch LCD + AS7341 11-channel sensor + White/UV/IR illumination.
               </figcaption>
             </figure>
 
-            <div class="grid-2" style="margin-top: 0.85rem;">
+            <h3 style="margin-top: 1.5rem;">Makerspace Enclosure Fabrication (Laser-Cut Laminated MDF Chamber)</h3>
+            <p>
+              To achieve stable sample alignment and block stray ambient light during bench testing, Team Magenta laser-cut a finger-jointed dark wood-laminate MDF chamber featuring side alignment slots and a circular sensing aperture.
+            </p>
+            <div class="photo-grid">
+              <figure class="photo-card">
+                <img src="images/WhatsApp%20Image%202026-12-10%20at%203.17.24%20PM%20%281%29.jpeg" alt="Finger-jointed laminated MDF panels arranged on the CO2 laser cutter honeycomb bed">
+                <figcaption>CO₂ laser-cutter bed immediately after cutting the interlocked laminated MDF walls, slots, and circular sensor port.</figcaption>
+              </figure>
+              <figure class="photo-card">
+                <img src="images/WhatsApp%20Image%202026-12-10%20at%203.17.25%20PM.jpeg" alt="Team Magenta members fitting finger-jointed MDF panels together on Makerspace workbench">
+                <figcaption>Team members test-fitting the finger-jointed enclosure panels on the Makerspace fabrication bench.</figcaption>
+              </figure>
+              <figure class="photo-card">
+                <img src="images/WhatsApp%20Image%202026-12-10%20at%203.17.22%20PM.jpeg" alt="Assembled MDF test chamber viewed from open front showing internal sensor aperture">
+                <figcaption>Assembled dark wood-laminate sample chamber showing the circular internal optical sensing aperture and joint alignment.</figcaption>
+              </figure>
+              <figure class="photo-card">
+                <img src="images/WhatsApp%20Image%202026-12-10%20at%203.17.21%20PM.jpeg" alt="Exterior top view of assembled MDF prototype chamber alongside sketches, paper net cube, and breadboard electronics">
+                <figcaption>Dry-fitted enclosure on the team desk next to ideation sketches, Day 4 folded cardstock cubes, and breadboard wiring.</figcaption>
+              </figure>
+              <figure class="photo-card">
+                <video controls muted playsinline preload="metadata">
+                  <source src="images/WhatsApp%20Video%202026-12-10%20at%203.17.25%20PM.mp4" type="video/mp4">
+                </video>
+                <figcaption>Workshop video clip: inspecting the finger-jointed optical box fitment in the IIT Delhi Makerspace lab.</figcaption>
+              </figure>
+              <figure class="photo-card">
+                <video controls muted playsinline preload="metadata">
+                  <source src="images/WhatsApp%20Video%202026-12-10%20at%203.17.27%20PM.mp4" type="video/mp4">
+                </video>
+                <figcaption>Workshop video clip: checking panel seating and corner tolerances during enclosure assembly.</figcaption>
+              </figure>
+            </div>
+
+            <h3 style="margin-top: 1.5rem;">Electronics &amp; Live AS7341 Spectral Workbench</h3>
+            <p>
+              Hardware debugging and dimensional measurement on the electronics bench confirmed the live interface between the <strong>Waveshare ESP32-S3-Touch-LCD-2.8</strong> (<code>240×320 Pixels Rev1.1</code>) and the <strong>AS7341 spectral sensor</strong> over I²C, rendering real-time bar spectra across wavelengths from <code>415 nm</code> to <code>680 nm</code>.
+            </p>
+            <div class="photo-grid">
+              <figure class="photo-card">
+                <img src="images/WhatsApp%20Image%202026-12-10%20at%203.17.24%20PM%20%283%29.jpeg" alt="Rear silkscreen of Waveshare ESP32-S3-Touch-LCD-2.8 board alongside AS7341 breakout and vernier caliper">
+                <figcaption>Rear PCB view identifying the <code>ESP32-S3-Touch-LCD-2.8</code> (<code>240×320 Pixels Rev1.1</code>, Waveshare) alongside the AS7341 sensor board.</figcaption>
+              </figure>
+              <figure class="photo-card">
+                <img src="images/WhatsApp%20Image%202026-12-10%20at%203.17.23%20PM%20%281%29.jpeg" alt="Close-up I2C JST wiring connecting AS7341 breakout pins (VCC, GND, SDA, SCL, INT, GPIO) to the ESP32 display">
+                <figcaption>Close-up of the I²C JST harness connecting the AS7341 breakout (<code>VCC, GND, SDA, SCL, INT, GPIO</code>) to the ESP32-S3 display’s I²C port.</figcaption>
+              </figure>
+              <figure class="photo-card">
+                <img src="images/WhatsApp%20Image%202026-12-10%20at%203.17.23%20PM%20%282%29.jpeg" alt="Powered display showing live AS7341 SPECTRUM wavelength intensity bars and digital vernier caliper reading 72.50 mm">
+                <figcaption>Live <code>AS7341 SPECTRUM</code> bar graph across 415–680 nm with raw intensity counts while checking the <code>72.50 mm</code> module width for housing CAD.</figcaption>
+              </figure>
+            </div>
+
+            <div class="grid-2" style="margin-top: 1.25rem;">
               <div>
-                <h3>Spiral 1 BOM (Colour &amp; Odour IoT) <span class="cite">P-S1</span></h3>
+                <h3>Planned Spiral 1 &amp; 2 Component Plans</h3>
                 <div class="table-wrap">
                   <table>
-                    <thead><tr><th>Component</th><th>Qty</th></tr></thead>
+                    <thead><tr><th>Iteration</th><th>Planned Components</th></tr></thead>
                     <tbody>
-                      <tr><td>Transparent acrylic sheet (75 × 40 cm, 3 mm)</td><td>1</td></tr>
-                      <tr><td>MQ-135 gas sensor</td><td>1</td></tr>
-                      <tr><td>TCS3200 colour sensor</td><td>1</td></tr>
-                      <tr><td>ESP32 + cable</td><td>1</td></tr>
-                      <tr><td>16 × 2 LCD display</td><td>1</td></tr>
-                      <tr><td>Push buttons</td><td>2</td></tr>
-                      <tr><td>ESP32 camera</td><td>1</td></tr>
-                      <tr><td>5 kg load cell + HX711 amplifier</td><td>1 each</td></tr>
+                      <tr><td><strong>Spiral 1 (Colour &amp; Odour)</strong></td><td>Acrylic sheet (75×40 cm, 3 mm), MQ-135 gas sensor, TCS3200 colour sensor, ESP32-CAM, 5 kg load cell + HX711, 16×2 LCD, 2 push buttons</td></tr>
+                      <tr><td><strong>Spiral 2 Plan (Mango NIR)</strong></td><td>AS7343 spectral breakout (₹1,603* est.), ESP32 dev board (₹375* est.), 0.96″ I²C OLED (₹144* est.), 850 nm LED, buttons (₹45* est.), jumpers/protoboard (₹200–250* est.), 3D-printed shell</td></tr>
                     </tbody>
                   </table>
                 </div>
+                <p style="font-size: 0.82rem; color: var(--text-muted); margin-top: 0.4rem;">*Indicative reference estimates from ideation deck; final spend to be reconciled.</p>
               </div>
 
               <div>
-                <h3>Spiral 2 BOM (Handheld Multispectral) <span class="cite">P-S1, P-S2</span></h3>
+                <h3>Active Bench Prototype Hardware (Observed 10 Dec)</h3>
                 <div class="table-wrap">
                   <table>
-                    <thead><tr><th>Component</th><th>Qty</th><th>Indicative Cost* <span class="cite">P-S2</span></th></tr></thead>
+                    <thead><tr><th>Subsystem</th><th>Verified Bench Hardware</th></tr></thead>
                     <tbody>
-                      <tr><td>AS7343 spectral sensor breakout</td><td>1</td><td>₹1,603</td></tr>
-                      <tr><td>ESP32 dev board &amp; cable</td><td>1</td><td>₹375</td></tr>
-                      <tr><td>0.96″ I²C OLED (128 × 64)</td><td>1</td><td>₹144</td></tr>
-                      <tr><td>850 nm LED (illumination)</td><td>1</td><td>—</td></tr>
-                      <tr><td>Push buttons (scan / select / reset)</td><td>2–3</td><td>₹45</td></tr>
-                      <tr><td>PCB / protoboard &amp; jumpers</td><td>1 set</td><td>₹200–250</td></tr>
-                      <tr><td>3D-printed light-shielding enclosure</td><td>TBD</td><td>In-house</td></tr>
+                      <tr><td><strong>Compute &amp; HMI</strong></td><td>Waveshare <code>ESP32-S3-Touch-LCD-2.8</code> (240×320 TFT Touch, 72.50 mm module width, USB-C + BAT/RTC/I²C/UART headers)</td></tr>
+                      <tr><td><strong>Optical Sensor</strong></td><td>AS7341 11-channel spectral breakout with onboard white LED illumination over I²C</td></tr>
+                      <tr><td><strong>Light Chamber</strong></td><td>Laser-cut 3 mm dark laminated MDF finger-jointed enclosure with base aperture &amp; Day 4 folded cardstock alignment models</td></tr>
                     </tbody>
                   </table>
                 </div>
-                <p style="font-size: 0.82rem; color: var(--text-muted); margin-top: 0.4rem;">*Indicative unit costs from ideation proposal <span class="cite">P-S2</span>; actual spend unverified.</p>
               </div>
             </div>
 
             <div class="grid-2" style="margin-top: 1.25rem;">
               <div class="card">
-                <h3>Optical &amp; Hardware Notes <span class="cite">P-S4</span></h3>
+                <h3>Optical &amp; Enclosure Integration Priorities</h3>
                 <ul>
-                  <li>Verify the selected AS7343 module’s spectral response and illumination coverage before making wavelength claims.</li>
-                  <li>Enforce consistent sample positioning, controlled illumination (850 nm LED), ambient-light shielding, and reference checks.</li>
+                  <li>Keep fixed optical stand-off distance and shield stray ambient light inside the MDF / 3D-printed chamber.</li>
+                  <li>Add calibrated white/dark reference normalization scans prior to produce sample logging.</li>
                 </ul>
               </div>
               <div class="card">
-                <h3>Candidate Software Flow <span class="cite">P-S2, P-S4</span></h3>
+                <h3>Candidate Software Flow</h3>
                 <ol style="margin:0; padding-left:1.2rem; color:var(--text-muted);">
-                  <li>Select supported food profile</li>
-                  <li>Place / align sample</li>
-                  <li>Trigger scan</li>
-                  <li>Check acquisition quality (or prompt rescan)</li>
-                  <li>Report scan status or validated estimate</li>
-                  <li>Log scan metadata &amp; results (if IoT logging enabled)</li>
+                  <li>Select supported food profile on touchscreen</li>
+                  <li>Place / align sample over sensor port</li>
+                  <li>Trigger multispectral acquisition</li>
+                  <li>Validate signal stability (or prompt rescan)</li>
+                  <li>Display spectral signature / calibrated indicator</li>
+                  <li>Log scan metadata &amp; reference ID for dataset building</li>
                 </ol>
               </div>
             </div>
           </section>
 
-          <!-- 6. Validation & Usability -->
+          <!-- 6. Validation & Produce Bench -->
           <section id="validation" class="doc-section">
-            <span class="part-tag tag-red">6 · Validation &amp; Usability Plan</span>
-            <h2>Proposed Validation Sequence &amp; Current Test Status</h2>
+            <span class="part-tag tag-red">6 · Multi-Fruit Bench Specimens &amp; Validation Plan</span>
+            <h2>Observed Test Produce &amp; Proposed Calibration Sequence</h2>
             <p>
-              Following Day 6 coaching with Dr. Jay Dhariwal <span class="cite">P-S4 / L-S2</span>, validation proceeds incrementally rather than claiming multi-food accuracy upfront:
+              To explore multi-food spectral separation across ripeness stages before formal calibration, Team Magenta collected raw spectral signatures on the AS7341 + ESP32-S3 workbench using <strong>guavas</strong> (three ripeness levels), <strong>apples</strong> (green vs. ripe red-yellow), and <strong>bananas</strong> (fresh yellow vs. overripe spotted).
+            </p>
+
+            <div class="photo-grid">
+              <figure class="photo-card">
+                <img src="images/WhatsApp%20Image%202026-12-10%20at%203.17.22%20PM%20%282%29.jpeg" alt="Three guavas next to lit AS7341 spectral sensor and live ESP32-S3 AS7341 SPECTRUM display">
+                <figcaption>Active bench acquisition: powered AS7341 sensor LEDs and live ESP32-S3 spectrum bar chart alongside three guavas across ripeness stages.</figcaption>
+              </figure>
+              <figure class="photo-card">
+                <img src="images/WhatsApp%20Image%202026-12-10%20at%203.17.22%20PM%20%281%29.jpeg" alt="Two apples (green unripe vs yellow-red ripe) staged on Makerspace table">
+                <figcaption>Apple contrast specimen pair (green vs. blushed ripe skin) staged for non-destructive optical comparison.</figcaption>
+              </figure>
+              <figure class="photo-card">
+                <img src="images/WhatsApp%20Image%202026-12-10%20at%203.17.23%20PM.jpeg" alt="Two bananas comparing uniform yellow ripeness against brown overripe skin">
+                <figcaption>Banana contrast specimen pair (uniform yellow vs. senescence-spotted peel) prepared for multi-food spectrum comparison.</figcaption>
+              </figure>
+            </div>
+
+            <h3 style="margin-top: 1.25rem;">Stepwise Scientific Validation Protocol (Coach Guidance)</h3>
+            <p>
+              Following Day 6 review with Dr. Jay Dhariwal, calibration proceeds incrementally rather than claiming multi-food quantitative accuracy upfront:
             </p>
             <ol>
-              <li>Establish stable optical acquisition and measure repeatability at the same point and after removing/reseating the sample.</li>
-              <li>Run shopper usability tests: observe whether users can position the probe, trigger a scan, and interpret messages like <em>“Scan complete”</em> or <em>“Reposition and rescan.”</em></li>
-              <li>Select <strong>one food type and one measurable target</strong> for the initial calibration (e.g., mango TSS in °Brix paired with a reference refractometer).</li>
-              <li>Log sample ID, food/variety, batch, scan position, acquisition settings, ambient conditions, and reference reading.</li>
-              <li>Keep repeated scans of the same sample together when splitting data; reserve independent batches for held-out testing.</li>
-              <li>Explore spectral variation with PCA, compare PLS regression (or classifier) against a simple baseline, and report bias and prediction error on held-out samples.</li>
-              <li>Expand to additional foods/targets only with dedicated calibration datasets; run a separate study with verified treatment records for any ripening-history claim.</li>
+              <li>Establish stable optical acquisition inside the shaded chamber and quantify repeatability (same spot vs. lift-and-reseat).</li>
+              <li>Run shopper usability checks: confirm users can align samples, trigger scans on the 2.8″ touch UI, and act on <em>“Scan complete”</em> vs. <em>“Reposition and rescan.”</em></li>
+              <li>Pick <strong>one food and one measurable target</strong> for baseline calibration (e.g., soluble solids °Brix via handheld refractometer alongside raw 415–680 nm / NIR channel ratios).</li>
+              <li>Record sample ID, variety, batch, orientation, integration gain, ambient check, and ground-truth reading.</li>
+              <li>Keep repeated scans of the same fruit grouped during train/test splits; reserve separate purchase batches for held-out validation.</li>
+              <li>Apply PCA and simple PLS/classification baselines, reporting RMSEP and bias on held-out batches before expanding categories.</li>
             </ol>
 
             <div class="gap-box">
-              <strong>Verified Test Results:</strong> None recorded yet (<code>verified_test_results: []</code> as of 10 Dec 2026). Any quality estimate shown in a workshop demo before calibration is strictly illustrative.
+              <strong>Current Verification Status:</strong> Live optical channel readouts (<code>415–680 nm</code> spectrum display) are working on the hardware bench, while quantitative predictive calibration datasets paired with destructive laboratory reference measurements remain pending beyond Day 6.
             </div>
           </section>
 
           <!-- 7. Poster & Demo -->
           <section id="poster" class="doc-section">
-            <span class="part-tag tag-blue">7 · Poster &amp; Demonstration</span>
-            <h2>Multi-Food Feature Poster &amp; Earlier Visual Assets</h2>
+            <span class="part-tag tag-blue">7 · Poster &amp; Exhibition</span>
+            <h2>Multi-Food Feature Infographic &amp; Design Evolution</h2>
             <p>
-              The latest requested visual asset (<span class="cite">P-S7</span>, <em>Multi-Food Analyzer Features Infographic</em>) presents 10 <strong>proposed capabilities</strong> across Fruits, Vegetables, Grains, and Dairy, explicitly captioned: <em>“Proposed capabilities. Food-specific calibration and validation are pending.”</em>
+              The team’s current feature poster positions 10 modular capabilities spanning Fruits, Vegetables, Grains, and Dairy, paired with an explicit disclaimer: <em>“Proposed capabilities. Food-specific calibration and validation are pending.”</em>
             </p>
             <div class="grid-2" style="margin-top: 0.85rem;">
               <div class="card">
-                <h3>Proposed Features Listed in <span class="cite">P-S7</span></h3>
+                <h3>Highlighted Capabilities</h3>
                 <ul style="columns: 2; gap: 1.5rem; margin: 0; padding-left: 1.15rem; color: var(--text-muted); font-size: 0.9rem;">
                   <li>Multi-food analysis</li>
                   <li>Rapid point-of-use results</li>
@@ -452,44 +516,38 @@
                 </ul>
               </div>
               <div class="card">
-                <h3>Visual Asset History</h3>
+                <h3>Team Poster Progression</h3>
                 <ul>
-                  <li><span class="cite">P-S7</span> (Current): Multi-Food Analyzer Features Infographic</li>
-                  <li><span class="cite">P-S5</span> (Earlier): <em>FRUITFULL Intelligent Mango Quality Scanner</em> poster</li>
-                  <li><span class="cite">P-S6</span> (Earlier): <em>Smart Mango Testing Features Infographic</em></li>
-                  <li><span class="cite">P-S9</span> (Research): <em>Poster_Team Magenta.pdf</em> (Priya Sharma framing &amp; team roster)</li>
+                  <li><strong>Current:</strong> Multi-Food Analyzer Features &amp; Design/Ideation/Prototyping Visual</li>
+                  <li><strong>Earlier Product Posters:</strong> <em>FRUITFULL Intelligent Mango Quality Scanner</em> &amp; <em>Smart Mango Testing Features</em></li>
+                  <li><strong>User Research Poster:</strong> <em>Poster_Team Magenta.pdf</em> (Priya Sharma persona, journey, empathy map &amp; team roster)</li>
                 </ul>
               </div>
             </div>
           </section>
 
-          <!-- 8. Open Decisions & Sources -->
+          <!-- 8. Open Decisions & Artefacts -->
           <section id="evidence" class="doc-section">
-            <span class="part-tag tag-amber">8 · Open Decisions, Missing Evidence &amp; Source Register</span>
-            <h2>Missing Evidence Checklist (Pending Day 6–7 Completion)</h2>
+            <span class="part-tag tag-amber">8 · Open Decisions &amp; Project Artefacts</span>
+            <h2>Updated Evidence Status Checklist</h2>
             <ul>
-              <li>Prototype build photographs and actual circuit wiring diagram</li>
-              <li>Microcontroller firmware and 3D-printed / laser-cut enclosure CAD files</li>
-              <li>Paired spectral calibration dataset and laboratory reference measurements</li>
-              <li>Shopper usability test observations and Day 7 iteration logs</li>
-              <li>Costed final BOM and actual expenditure record</li>
-              <li>Final Day 7 presentation slides, panel Q&amp;A feedback, and outcomes</li>
+              <li><strong>Captured (Day 6):</strong> Hardware bench photographs, ESP32-S3 Touch LCD + AS7341 live spectrum display photos, I²C wiring close-ups, laser-cut MDF chamber assembly photos/videos, and produce bench test samples (guava, apple, banana).</li>
+              <li><strong>Remaining / Pending Day 7:</strong> Exported ESP32 microcontroller sketch and laser-cut DXF / 3D CAD enclosure files in repository; paired spectral-vs-refractometer dataset; formal shopper usability logs; reconciled final BOM spend; Day 7 Exhibition presentation &amp; Q&amp;A notes.</li>
             </ul>
 
-            <h3 style="margin-top: 1.25rem;">Source Register</h3>
+            <h3 style="margin-top: 1.25rem;">Project Artefacts &amp; Working Records</h3>
             <div class="table-wrap" style="margin-top: 0.5rem;">
               <table>
                 <thead>
-                  <tr><th>Source ID</th><th>Document / Record</th><th>Role in Documentation</th></tr>
+                  <tr><th>Artefact / Record</th><th>Scope Covered</th></tr>
                 </thead>
                 <tbody>
-                  <tr><td><span class="cite">P-C1, P-C2</span></td><td>Project chats (fruit ripening &amp; DIY detector)</td><td>Original brief, scope expansion to multi-food, sensor exploration</td></tr>
-                  <tr><td><span class="cite">P-S1</span></td><td><code>Pasted markdown.md</code></td><td>Spiral 1 &amp; Spiral 2 BOM extract, mentor &amp; Fruitfull name</td></tr>
-                  <tr><td><span class="cite">P-S2</span></td><td><code>Team Magenta Ideation.pdf</code> (dup: <code>P-S10</code>)</td><td>Mango NIR proposal, chemometric workflow, literature benchmarks, indicative costs</td></tr>
-                  <tr><td><span class="cite">P-S3</span></td><td><code>Systems_Thinking_Mango_Project.docx</code> (dup: <code>P-S11</code>)</td><td>Stakeholders, CLD, Iceberg Model, Leverage Points, Humanity-Centered Lens</td></tr>
-                  <tr><td><span class="cite">P-S4</span></td><td><code>Day_6_IIT_Delhi_Prototyping_Notes.md</code></td><td>Day 6 prototype test questions, repeatability &amp; validation sequence (see <span class="cite">L-S2</span>)</td></tr>
-                  <tr><td><span class="cite">P-S5, P-S6, P-S7</span></td><td>Poster &amp; feature infographics</td><td>Evolution from mango-only scanner to proposed multi-food capabilities</td></tr>
-                  <tr><td><span class="cite">P-S8, P-S9</span></td><td><code>Magenta slides.pptx.pdf</code> &amp; <code>Poster_Team Magenta.pdf</code></td><td>Priya Sharma persona, journey map, empathy map, team member roster</td></tr>
+                  <tr><td>Project design &amp; architecture infographic</td><td>3-stage concept workflow, ESP32 + 2.8″ Touch LCD + AS7341 + triple-LED vision</td></tr>
+                  <tr><td>Makerspace bench photos &amp; assembly videos (10 Dec)</td><td>CO₂ laser-cut MDF chamber, Waveshare ESP32-S3-Touch-LCD-2.8, AS7341 wiring, live spectrum display, guava/apple/banana samples</td></tr>
+                  <tr><td><code>Poster_Team Magenta.pdf</code> &amp; team slide deck</td><td>Priya Sharma persona, shopper journey, empathy map, and team member roster</td></tr>
+                  <tr><td>Day 5 Systems Thinking Workbook</td><td>Stakeholder matrix, causal loops, Iceberg Model, Meadows Leverage Points, and Humanity-Centered guardrails</td></tr>
+                  <tr><td>Team Magenta Ideation Proposal &amp; BOM Notes</td><td>Spiral 1/Spiral 2 component lists, published mango NIR literature benchmarks, indicative costing</td></tr>
+                  <tr><td>Day 6 Prototyping Review Notes</td><td>Stepwise repeatability, usability testing, single-food baseline calibration, and held-out validation protocol</td></tr>
                 </tbody>
               </table>
             </div>
@@ -501,7 +559,7 @@
 
   <footer class="site-footer">
     <div class="container footer-inner">
-      <span>Part II: Team Magenta Case Study · FDP 2.0 IIT Delhi Makerspace</span>
+      <span>Part II: Team Magenta Project · IIT Delhi Makerspace FDP 2.0</span>
       <span><a href="workshop.html">← Part I: Workshop Learnings</a> · <a href="index.html">Overview</a></span>
     </div>
   </footer>
