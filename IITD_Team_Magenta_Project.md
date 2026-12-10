@@ -66,6 +66,10 @@ Mango remains documented as the earlier development proposal and a candidate pil
 
 ## 5. Prototype Design and Component Lists (*Planned / Unverified Assembly*)
 
+![Design, Ideation and Prototyping — Multi-Food Quality Analyser](assets/design-ideation-prototyping.jpg)
+
+*Concept visual:* Depicts the 3-step progression (concept sketches → CAD-modelled 3D-printed thermometer-style enclosure → ESP32 + 2.8″ Touch LCD + AS7341 11-channel spectral sensor + White/UV/IR triple-light illumination). Note that the workshop Makerspace BOMs below specify the Spiral 1 and Spiral 2 component lists (`P-S1, P-S2`), and physical build verification remains pending.
+
 - **Spiral 2 Hardware Plan (`P-S1, P-S2, P-S4`):** AS7343 spectral sensor breakout (₹1,603 indicative), ESP32 board + cable (₹375 indicative), 0.96″ I²C OLED (₹144 indicative), 850 nm LED, 2–3 push buttons (₹45 indicative), protoboard/jumpers (₹200–250 indicative), and 3D-printed light-shielding enclosure.
 - **Design Notes (`P-S4`):** Verify AS7343 optical response and illumination before making wavelength claims; ensure consistent sample positioning, shielding, and reference checks.
 - **Candidate Software Flow:** Select food profile → Align sample → Trigger scan → Check acquisition quality → Display status/validated estimate → Log metadata.
