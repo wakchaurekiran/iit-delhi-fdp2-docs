@@ -1,9 +1,10 @@
 # Part II: Group Project — Team Magenta (IIT Delhi Makerspace FDP 2.0)
 
-**Project Title:** Portable Multi-Food Quality Analyser (*Fruitfull* platform)  
+**Project Title:** FRUITFULL — Portable Multi-Food Quality Analyser (*Scan Smart. Choose with Confidence.*)  
 **Group:** Team Magenta  
 **Mentor:** Prasanna  
 **Team Members:** B Srinu · Kiran Wakchaure · Mahesh Makena · N Sangeetha · V V K Lakshmi  
+**Algorithm Status:** Multispectral sensing, embedded signal processing, and experimentally derived rule-based conditional logic (**no AI or machine learning is implemented**). Guava is the documented preliminary calibration example within the broader multi-food platform roadmap.  
 **Programme:** Design as Problem Solving — [IIT Delhi Makerspace](https://makerspace.iitd.ac.in/About.html) FDP 2.0 (5–11 December 2026)  
 
 ---
@@ -60,27 +61,40 @@ Root issue identified by the team workbook (compiled by Mahesh Makena): **inform
 
 ---
 
-## 5. Project Flowchart, Firmware Suite & Makerspace Build
+## 5. Project Flowchart, Pinout, Firmware Suite & Makerspace Build
 
-### End-to-End Hardware & Dual-Firmware Flowchart
+### Verified Hardware Pin Mapping & Optical Settings
 
-The codebase includes [`files/code/final code.docx`](files/code/final%20code.docx) (raw multi-source spectral acquisition & Serial table logger) and [`files/code/training data code.txt`](files/code/training%20data%20code.txt) (real-time calibrated guava ripeness estimator & 4-page LCD interface).
+| Peripheral / Pin | GPIO | Firmware Optical Settings (`AS7341` + `ESP32-S3-Touch-LCD-2.8 V2`) | Value |
+| :--- | :---: | :--- | :--- |
+| LCD SCK / MOSI / MISO | `40 / 45 / 46` | Channels recorded | `415, 445, 480, 515, 555, 590, 630, 680 nm, CLR, NIR` (flicker unused) |
+| LCD CS / DC / RST / BL | `42 / 41 / 39 / 5` | Integration time | `ATIME = 100`, `ASTEP = 999` (~281 ms/integration) |
+| AS7341 I²C (`SDA / SCL`) | `11 / 10` | White / IR / UV Gain | `8×` (current `10`) / `32×` (PWM `200`) / `256×` (PWM `220`) |
+| IR LED / UV LED / Button | `43 / 44 / 6` | Averaging & Serial | `5` readings/mode · `115200` baud USB Serial |
+
+> **Engineering Notes:** Touch input and Wi-Fi/Bluetooth are hardware capabilities of the Waveshare board, **not** implemented in active software (scanning uses physical `GPIO 6`). Because `GPIO 43/44` double as default `UART0` pins, USB CDC serial must be active when external LEDs run PWM, and proper LED current-limiting drivers plus UV eye shielding/interlocks are required for enclosure hardening.
+
+### End-to-End System Flowchart (Implemented vs. Proposed Scope)
+
+The codebase includes [`files/code/final code.docx`](files/code/final%20code.docx) (spectral visualisation & raw Serial table logger) and [`files/code/training data code.txt`](files/code/training%20data%20code.txt) (guava white-light ratio classification & 4-page LCD interface; **no AI/ML active**).
 
 ```mermaid
 flowchart TD
-    HW["Waveshare ESP32-S3 Touch LCD 2.8 V2\nSPI ST7789 (CS 42, DC 41, RST 39, BL 5)\nAS7341 I2C (SDA 11, SCL 10, 281 ms)\nWhite LED (8x) + IR 890nm GPIO 43 (32x) + UV 395nm GPIO 44 (256x)"] --> P1
-    P1["Phase 1: Dataset Capture (final code.docx)\nButton GPIO 6 -> Sequential White / IR / UV (5 reads each)\nPlot 10-ch Bars + Export Tab-Separated Serial Table"] --> FEAT
-    FEAT["Offline Spectral Analysis (guava_spectral_ripeness.png)\nIdentify Orientation-Invariant White-LED Ratios:\nr630 = 630/555 (0.499 -> 0.789) & r590 = 590/555 (0.785 -> 1.017)"] --> P2
-    P2["Phase 2: Live Inference (training data code.txt)\nShort Press -> 4-Step ~15s Scan:\n1. Ambient Dark (8x) -> 2. White -> 3. NIR 890nm -> 4. UV 395nm"] --> GATE
-    GATE{"Safety & Signal Gates\n555 < 300? >= 65000?\ndark/white > 5%?"}
-    GATE -->|"555 >= 65000"| ERR1["SENSOR SATURATED"]
-    GATE -->|"555 < 300"| ERR2["NO FRUIT DETECTED"]
-    GATE -->|"Signal Valid"| SCORE["Compute r630, r590 -> s630, s590\nscore = 0.5*(s630 + s590)\nCheck |s630 - s590| <= 25"]
-    SCORE -->|"score < 25"| G1["GREEN (0-24)"]
-    SCORE -->|"25 <= score < 75"| G2["MEDIUM (25-74)"]
-    SCORE -->|"75 <= score <= 110"| G3["RIPE (75-110)"]
-    SCORE -->|"score > 110"| G4["OVER-RIPE? (Outside cal)"]
-    G1 & G2 & G3 & G4 --> OUT["Draw LCD Ripeness Gauge + CSV Log RESULT,...\nLong Press >= 700ms Cycles White / NIR / UV Spectra Pages"]
+    START([Start: Boot ESP32-S3]) --> INIT["Initialize SPI ST7789 LCD, I2C AS7341\nATIME 100 / ASTEP 999 (~281ms), PWM IR/UV, Button GPIO 6"]
+    INIT --> POS["Position Food Sample & Press Button GPIO 6 (>= 30 ms)"]
+    POS --> ILLUM["Sequential Illumination Cycle (~15 s)\n1. Ambient Dark (8x) -> 2. White LED (8x)\n3. NIR 890nm GPIO 43 (32x) -> 4. UV 395nm GPIO 44 (256x)"]
+    ILLUM --> ACQ["Multispectral Acquisition & Averaging\n10 Channels (415-680, CLR, NIR) x 5 reads per mode"]
+    ACQ --> GATE{"Signal & Ambient Checks\nWhite 555 < 300?\n555/590/630 >= 65000?"}
+    GATE -->|"Invalid / Saturated"| ERR["Display Error: NO FRUIT DETECTED or SENSOR SATURATED\n(555 nm signal count prompt)"]
+    ERR -.->|"Reposition & Rescan Loop"| POS
+    GATE -->|"Valid Signal (Check dark/white > 5% Room Light Warn)"| FEAT["White-Light Raw Ratio Extraction (not dark-subtracted)\nR630 = I630 / I555 · R590 = I590 / I555"]
+    FEAT --> THRESH["Compare with Guava Reference Thresholds\nR630 [0.499 -> 0.789] · R590 [0.785 -> 1.017]\nRaw Score = (S630 + S590)/2 · Warn if |S630 - S590| > 25"]
+    THRESH --> RULES["Deterministic IF / ELSE Classification (No AI/ML)\n< 25: GREEN | 25-74: MEDIUM | 75-110: RIPE | > 110: OVER-RIPE?\nOutside cal if < -10 or > 110; Display Score clamped 0-100"]
+    RULES --> LCD["LCD Food Condition Screen & Spectral Plots\n(Long press GPIO 6 >= 700ms cycles White / NIR / UV pages)"]
+    RULES --> SER["Parallel USB Serial Export (115200 baud)\nTab-separated tables & RESULT CSV line (raw score retained)"]
+    LCD --> DEC["Informed Consumer Decision\n(Non-destructive quality check — not food safety certification)"]
+    PROP["PROPOSED FUTURE SCOPE (Not Active):\nGain-matched dark correction · Multi-food libraries (Apple/Banana/Mango/Grains/Dairy)\nTouch UI · Wi-Fi/BLE logging · Optical chamber interlocks"]
+    style PROP stroke-dasharray: 5 5
 ```
 
 ![Design, Ideation and Prototyping Infographic](assets/design-ideation-prototyping.jpg)
@@ -125,7 +139,9 @@ flowchart TD
 
 ---
 
-## 7. Open Items & Next Steps
-- Add laser-cut DXF and 3D-printed pod CAD geometry files to the repository.
-- Correlate optical scores against destructive laboratory reference chemistry (°Brix, titratable acidity, firmness).
-- Extend dedicated calibration datasets to apples, bananas, mangoes, vegetables, grains, and dairy, plus formal shopper usability testing at the Exhibition.
+## 7. Scientific Limitations & Roadmap
+- **Limitations:** Current rule thresholds apply solely to the preliminary guava reference set (using white-light raw ratios, not dark-subtracted); agreement checking (`|S630 - S590| <= 25`) is heuristic rather than statistical confidence; ratio invariance to probe angle/distance requires mechanical geometry control; the `AS7341` is a 10-channel point sensor rather than a full laboratory NIR spectrometer; and optical sensing does not certify food safety or prove prior chemical treatment history without validated chemical lab studies.
+- **Next Steps:**
+  - Archive laser-cut DXF, 3D-printed pod CAD files, and printable `.ino` sketches alongside preserved firmware archives.
+  - Perform destructive chemistry reference correlations (°Brix refractometry, acidity, firmness) and extend calibration datasets across apples, bananas, mangoes, vegetables, grains, and dairy.
+  - Harden LED current drivers, UV shielding interlocks, fixed sample standoff geometry, gain-matched dark subtraction, and capacitive Touch UI / wireless logging if justified by testing.

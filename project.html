@@ -25,10 +25,10 @@
   <main>
     <section class="hero">
       <div class="container">
-        <span class="eyebrow">Part II · Team Magenta Case Study · Updated 10 December 2026</span>
-        <h1>Portable Multi-Food Quality Analyser (Team Magenta)</h1>
+        <span class="eyebrow">Part II · FRUITFULL · Team Magenta Case Study · 5–11 December 2026</span>
+        <h1>FRUITFULL — Portable Multi-Food Quality Analyser</h1>
         <p class="lead">
-          Design and engineering case study for <strong>Team Magenta</strong> at IIT Delhi Makerspace FDP 2.0. Documents the evolution from early fruit-ripening framing and mango design artefacts to the current <strong>multi-food</strong> portable multispectral analyser concept, Makerspace hardware bench build (ESP32-S3 Touch LCD + AS7341 + laser-cut optical enclosure), and open validation plan.
+          <em>Scan Smart. Choose with Confidence.</em> Evidence-based engineering portfolio for <strong>Team Magenta</strong> at IIT Delhi Makerspace FDP 2.0. Traces the human problem, systems thinking, fabrication, embedded electronics, deterministic rule-based classification (<strong>no AI or ML is implemented</strong>), and preliminary calibration on fresh guavas alongside the multi-food roadmap.
         </p>
         <div class="hero-actions">
           <a class="btn" href="IITD_Team_Magenta_Project.md">Download / View Markdown</a>
@@ -57,7 +57,7 @@
             <span class="part-tag tag-blue">1 · Project Summary &amp; Current Scope</span>
             <h2>Team Magenta — Overview &amp; Scope Evolution</h2>
             <p>
-              Team Magenta is designing and prototyping a portable, non-destructive optical quality analyser. While earlier workshop deliverables framed the problem around artificial mango ripening under the working name <em>Fruitfull</em>, the active direction broadens the sensing platform into a <strong>portable analyser for multiple food categories</strong>—exploring fruits, vegetables, grains, and dairy—supported by live multispectral bench tests across guavas, apples, and bananas while calibration remains pending.
+              <strong>FRUITFULL</strong> is Team Magenta’s portable, non-destructive multispectral optical quality analyser concept built around <strong>multispectral sensing, embedded signal processing, and experimentally derived rule-based conditional logic (no AI or machine learning is implemented)</strong>. While earlier deliverables framed artificial mango ripening and multi-food capabilities span fruits, vegetables, grains, and dairy, <strong>guava is the documented preliminary calibration example</strong> tested end-to-end on the Waveshare <code>ESP32-S3-Touch-LCD-2.8 V2</code> + <code>AS7341</code> bench unit.
             </p>
 
             <div class="meta-grid">
@@ -341,7 +341,7 @@
                 <img src="assets/design-ideation-prototyping.jpg" alt="FRUITFULL Multi-Food Quality Analyser — Design, Ideation and Prototyping workflow showing concept sketches, exploded 3D-printed enclosure, and ESP32 + 2.8-inch Touch LCD + AS7341 11-channel spectral sensor with White, UV, and IR LEDs">
               </a>
               <figcaption>
-                <strong>Design, Ideation &amp; Prototyping Visual:</strong> Target ergonomic form factor moving from concept sketches → CAD-modelled thermometer-style enclosure → ESP32 + 2.8″ Touch LCD + AS7341 11-channel sensor + White/UV/IR illumination.
+                <strong>Proposed Future Product Concept (Conceptual Render):</strong> Thermometer-style handheld housing render showing the target ergonomic product vision using the same core <code>ESP32-S3</code> + <code>2.8″ LCD</code> + <code>AS7341</code> + White/UV/IR architecture. <em>This render illustrates a proposed future form factor—not the fabricated Makerspace enclosure shown below.</em>
               </figcaption>
             </figure>
 
@@ -422,16 +422,135 @@
               </figure>
             </div>
 
-            <h3 style="margin-top: 1.5rem;">Project Architecture &amp; Dual-Firmware Flowchart</h3>
+            <h3 style="margin-top: 1.5rem;">Project System Flowchart &amp; Dual-Firmware Architecture</h3>
             <p>
-              The embedded firmware operates across two complementary C++ sketches saved in the code archive:
-              <a href="files/code/final%20code.docx" target="_blank" rel="noopener"><code>final code.docx</code></a> (multi-source raw spectral acquisition &amp; Serial table logger used to gather reference datasets) and
-              <a href="files/code/training%20data%20code.txt" target="_blank" rel="noopener"><code>training data code.txt</code></a> (real-time calibrated guava ripeness estimator &amp; multi-page TFT interface).
+              The active firmware uses deterministic signal checks and experimentally derived conditional rules (<strong>no AI or ML</strong>) split across two preserved sketches:
+              <a href="files/code/final%20code.docx" target="_blank" rel="noopener"><code>final code.docx</code></a> (multi-source spectral visualisation &amp; raw table capture) and
+              <a href="files/code/training%20data%20code.txt" target="_blank" rel="noopener"><code>training data code.txt</code></a> (guava rule-based classification &amp; 4-page LCD interface).
             </p>
 
-            <div class="flowchart-wrap" aria-label="End-to-end Team Magenta hardware and firmware flowchart">
+            <div class="svg-flowchart-card" aria-label="FRUITFULL end-to-end hardware and rule-based firmware flowchart">
+              <svg viewBox="0 0 880 570" xmlns="http://www.w3.org/2000/svg" font-family="Inter, system-ui, sans-serif">
+                <defs>
+                  <marker id="arr" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+                    <polygon points="0 0, 8 3, 0 6" fill="#2563eb" />
+                  </marker>
+                  <marker id="arr-warn" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+                    <polygon points="0 0, 8 3, 0 6" fill="#d97706" />
+                  </marker>
+                </defs>
+
+                <!-- Legend -->
+                <rect x="20" y="10" width="840" height="32" rx="6" fill="#f8fafc" stroke="#cbd5e1" />
+                <rect x="35" y="19" width="14" height="14" rx="3" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8" />
+                <text x="56" y="30" font-size="11.5" font-weight="600" fill="#1e293b">Implemented Live Firmware (Guava White Ratios + Deterministic Rule Engine)</text>
+                <rect x="485" y="19" width="14" height="14" rx="3" fill="#fffbeb" stroke="#d97706" stroke-width="1.8" stroke-dasharray="4 2" />
+                <text x="506" y="30" font-size="11.5" font-weight="600" fill="#1e293b">Proposed Multi-Food / Future Expansion (Not Yet Implemented)</text>
+
+                <!-- Row 1 -->
+                <rect x="20" y="60" width="120" height="58" rx="8" fill="#f1f5f9" stroke="#475569" stroke-width="1.5" />
+                <text x="80" y="84" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">START</text>
+                <text x="80" y="101" text-anchor="middle" font-size="10.5" fill="#475569">Boot ESP32-S3</text>
+
+                <line x1="140" y1="89" x2="170" y2="89" stroke="#2563eb" stroke-width="1.8" marker-end="url(#arr)" />
+
+                <rect x="172" y="55" width="235" height="68" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.6" />
+                <text x="289" y="75" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1e3a8a">Initialize Peripherals</text>
+                <text x="289" y="92" text-anchor="middle" font-size="10.5" fill="#334155">SPI ST7789 LCD · I²C AS7341 (ATIME 100,</text>
+                <text x="289" y="106" text-anchor="middle" font-size="10.5" fill="#334155">ASTEP 999 ~281ms) · PWM IR/UV · GPIO 6 Btn</text>
+
+                <line x1="407" y1="89" x2="437" y2="89" stroke="#2563eb" stroke-width="1.8" marker-end="url(#arr)" />
+
+                <rect x="439" y="55" width="195" height="68" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.6" />
+                <text x="536" y="76" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1e3a8a">Position Sample &amp; Trigger</text>
+                <text x="536" y="93" text-anchor="middle" font-size="10.5" fill="#334155">Place fruit over sensor port;</text>
+                <text x="536" y="107" text-anchor="middle" font-size="10.5" fill="#334155">Short press GPIO 6 (≥ 30 ms)</text>
+
+                <line x1="634" y1="89" x2="664" y2="89" stroke="#2563eb" stroke-width="1.8" marker-end="url(#arr)" />
+
+                <rect x="666" y="55" width="194" height="68" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.6" />
+                <text x="763" y="75" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1e3a8a">Sequential Illumination</text>
+                <text x="763" y="92" text-anchor="middle" font-size="10.5" fill="#334155">1. Dark (8×) → 2. White (8×)</text>
+                <text x="763" y="106" text-anchor="middle" font-size="10.5" fill="#334155">3. NIR 890nm (32×) → 4. UV (256×)</text>
+
+                <!-- Arrow down Row 1 -> Row 2 -->
+                <path d="M 763 123 L 763 152 L 155 152 L 155 170" fill="none" stroke="#2563eb" stroke-width="1.8" marker-end="url(#arr)" />
+
+                <!-- Row 2 -->
+                <rect x="20" y="172" width="270" height="72" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.6" />
+                <text x="155" y="192" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1e3a8a">10-Channel Acquisition &amp; Averaging</text>
+                <text x="155" y="209" text-anchor="middle" font-size="10.5" fill="#334155">Read 415, 445, 480, 515, 555, 590, 630, 680 nm,</text>
+                <text x="155" y="224" text-anchor="middle" font-size="10.5" fill="#334155">CLR &amp; NIR × 5 readings per illumination mode (~15 s)</text>
+
+                <line x1="290" y1="208" x2="326" y2="208" stroke="#2563eb" stroke-width="1.8" marker-end="url(#arr)" />
+
+                <rect x="328" y="172" width="248" height="72" rx="8" fill="#fef2f2" stroke="#dc2626" stroke-width="1.6" />
+                <text x="452" y="191" text-anchor="middle" font-size="11.5" font-weight="700" fill="#991b1b">Signal &amp; Ambient Quality Gates</text>
+                <text x="452" y="208" text-anchor="middle" font-size="10.5" fill="#334155">White 555 &lt; 300 or Ch ≥ 65000? (Invalid)</text>
+                <text x="452" y="223" text-anchor="middle" font-size="10.5" fill="#334155">Dark/White 555 nm &gt; 5%? (Room Light Warn)</text>
+
+                <!-- Rescan loop from Quality Gates back to Position Sample -->
+                <path d="M 452 172 L 452 138 L 536 138 L 536 125" fill="none" stroke="#d97706" stroke-width="1.6" stroke-dasharray="4 3" marker-end="url(#arr-warn)" />
+                <rect x="360" y="129" width="175" height="16" rx="4" fill="#fef3c7" />
+                <text x="447" y="141" text-anchor="middle" font-size="10" font-weight="700" fill="#b45309">Invalid Signal → Error UI &amp; Rescan</text>
+
+                <line x1="576" y1="208" x2="612" y2="208" stroke="#2563eb" stroke-width="1.8" marker-end="url(#arr)" />
+
+                <rect x="614" y="172" width="246" height="72" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.6" />
+                <text x="737" y="191" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1e3a8a">Feature Ratio Extraction</text>
+                <text x="737" y="208" text-anchor="middle" font-size="10.5" fill="#334155">Raw White ratios (not dark-subtracted):</text>
+                <text x="737" y="223" text-anchor="middle" font-size="10.5" fill="#334155">R630 = I630/I555 · R590 = I590/I555</text>
+
+                <!-- Arrow down Row 2 -> Row 3 -->
+                <path d="M 737 244 L 737 274 L 155 274 L 155 292" fill="none" stroke="#2563eb" stroke-width="1.8" marker-end="url(#arr)" />
+
+                <!-- Row 3 -->
+                <rect x="20" y="294" width="270" height="76" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.6" />
+                <text x="155" y="314" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1e3a8a">Compare Reference Thresholds</text>
+                <text x="155" y="331" text-anchor="middle" font-size="10.5" fill="#334155">Guava ref: R630 [0.499→0.789], R590 [0.785→1.017]</text>
+                <text x="155" y="346" text-anchor="middle" font-size="10.5" fill="#334155">S630, S590 (0–100) · Raw Score = (S630+S590)/2</text>
+                <text x="155" y="360" text-anchor="middle" font-size="10" fill="#64748b">Warning if |S630−S590| &gt; 25 or Score &lt;−10 / &gt;110</text>
+
+                <line x1="290" y1="332" x2="326" y2="332" stroke="#2563eb" stroke-width="1.8" marker-end="url(#arr)" />
+
+                <rect x="328" y="294" width="248" height="76" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.6" />
+                <text x="452" y="314" text-anchor="middle" font-size="11.5" font-weight="700" fill="#065f46">IF / ELSE Rule Classification (No AI/ML)</text>
+                <text x="452" y="331" text-anchor="middle" font-size="10.5" fill="#1e293b">&lt; 25: GREEN · 25–74: MEDIUM</text>
+                <text x="452" y="346" text-anchor="middle" font-size="10.5" fill="#1e293b">75–110: RIPE · &gt; 110: OVER-RIPE? (uncal)</text>
+                <text x="452" y="360" text-anchor="middle" font-size="10" fill="#64748b">Display clamped 0–100; raw retained on Serial</text>
+
+                <line x1="576" y1="332" x2="612" y2="332" stroke="#2563eb" stroke-width="1.8" marker-end="url(#arr)" />
+
+                <rect x="614" y="294" width="246" height="76" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.6" />
+                <text x="737" y="314" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1e3a8a">TFT Display &amp; Spectral Views</text>
+                <text x="737" y="331" text-anchor="middle" font-size="10.5" fill="#334155">Show Score, Stage Pill, Ratio Cards &amp; Warnings</text>
+                <text x="737" y="346" text-anchor="middle" font-size="10.5" fill="#334155">Hold GPIO 6 (≥ 700 ms): Cycle Result ↔</text>
+                <text x="737" y="360" text-anchor="middle" font-size="10.5" fill="#334155">White / NIR 890nm / UV 395nm Spectral Plots</text>
+
+                <!-- Parallel Serial Path + Consumer Decision + Proposed Multi-Food -->
+                <line x1="155" y1="370" x2="155" y2="412" stroke="#2563eb" stroke-width="1.6" marker-end="url(#arr)" />
+                <rect x="20" y="414" width="320" height="62" rx="8" fill="#f8fafc" stroke="#2563eb" stroke-width="1.5" />
+                <text x="180" y="434" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1e3a8a">Parallel USB Serial Export (115200 baud)</text>
+                <text x="180" y="450" text-anchor="middle" font-size="10.5" fill="#334155">10-ch DARK / WHITE / IR / UV tables + CSV:</text>
+                <text x="180" y="464" text-anchor="middle" font-size="10" fill="#475569">RESULT,scan,score,stage,r630,r590,s630,s590,amb%</text>
+
+                <line x1="737" y1="370" x2="737" y2="412" stroke="#2563eb" stroke-width="1.6" marker-end="url(#arr)" />
+                <rect x="595" y="414" width="265" height="62" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.6" />
+                <text x="727" y="436" text-anchor="middle" font-size="11.5" font-weight="700" fill="#065f46">Informed Consumer Decision</text>
+                <text x="727" y="453" text-anchor="middle" font-size="10.5" fill="#334155">Plain-language ripeness indicator + warnings</text>
+                <text x="727" y="467" text-anchor="middle" font-size="10" fill="#64748b">(Quality check only — not food safety certification)</text>
+
+                <!-- Proposed Future Scope Banner -->
+                <rect x="20" y="494" width="840" height="62" rx="8" fill="#fffbeb" stroke="#d97706" stroke-width="1.6" stroke-dasharray="5 3" />
+                <text x="440" y="515" text-anchor="middle" font-size="11.5" font-weight="700" fill="#b45309">Proposed Multi-Food &amp; Hardware Roadmap (Pending Validation — Not Active in Current Firmware)</text>
+                <text x="440" y="532" text-anchor="middle" font-size="10.5" fill="#78350f">Gain-matched dark subtraction · Food-specific calibration libraries (Apple, Banana, Mango, Vegetables, Grains, Dairy)</text>
+                <text x="440" y="546" text-anchor="middle" font-size="10.5" fill="#78350f">Controlled optical enclosure geometry · Capacitive Touch UI · Wireless Wi-Fi/BLE logging · UV safety interlock &amp; LED drivers</text>
+              </svg>
+            </div>
+
+            <div class="flowchart-wrap" aria-label="Firmware stage details">
               <div class="flow-phase">
-                <div class="flow-phase-label">Phase 0 · Hardware Layer &amp; Pin Mapping (Waveshare ESP32-S3-Touch-LCD-2.8 V2)</div>
+                <div class="flow-phase-label">Phase 0 · Verified Hardware Layer &amp; GPIO Map (Waveshare ESP32-S3-Touch-LCD-2.8 V2)</div>
                 <div class="flow-row">
                   <div class="flow-box">
                     <strong>Display &amp; Trigger</strong>
@@ -549,19 +668,34 @@
 
             <div class="grid-2" style="margin-top: 1.25rem;">
               <div class="card">
-                <h3>Optical &amp; Enclosure Integration Priorities</h3>
-                <ul>
-                  <li>Keep fixed optical stand-off distance and shield stray ambient light inside the MDF / 3D-printed chamber.</li>
-                  <li>Add calibrated white/dark reference normalization scans prior to produce sample logging.</li>
-                </ul>
+                <h3>Verified Optical &amp; Firmware Settings</h3>
+                <div class="table-wrap" style="margin-top: 0.5rem;">
+                  <table>
+                    <thead><tr><th>Parameter</th><th>Value in Firmware</th></tr></thead>
+                    <tbody>
+                      <tr><td>Channels recorded</td><td>415, 445, 480, 515, 555, 590, 630, 680 nm, CLEAR, NIR (flicker unused)</td></tr>
+                      <tr><td>Integration time</td><td><code>ATIME = 100</code>, <code>ASTEP = 999</code> (~281 ms/integration)</td></tr>
+                      <tr><td>White / IR / UV Gains</td><td><code>8×</code> (current <code>10</code>) / <code>32×</code> (PWM <code>200</code>) / <code>256×</code> (PWM <code>220</code>)</td></tr>
+                      <tr><td>Averaging &amp; Serial</td><td>5 readings per step · <code>115200</code> baud USB Serial</td></tr>
+                    </tbody>
+                  </table>
+                </div>
               </div>
               <div class="card">
-                <h3>Hardware &amp; Firmware Pinout Quick Reference</h3>
-                <ul>
-                  <li><strong>SPI Display:</strong> ST7789 240×320 TFT (<code>CS 42</code>, <code>DC 41</code>, <code>RST 39</code>, <code>SCK 40</code>, <code>MOSI 45</code>, <code>BL 5</code>)</li>
-                  <li><strong>AS7341 &amp; Emitters:</strong> <code>SDA 11</code>, <code>SCL 10</code>, <code>IR GPIO 43</code> (890 nm), <code>UV GPIO 44</code> (395 nm), <code>Button GPIO 6</code></li>
-                  <li><strong>Firmware Files:</strong> <a href="files/code/final%20code.docx" target="_blank" rel="noopener"><code>final code.docx</code></a> (data collection) · <a href="files/code/training%20data%20code.txt" target="_blank" rel="noopener"><code>training data code.txt</code></a> (calibrated scorer)</li>
-                </ul>
+                <h3>Verified GPIO Map &amp; Hardware Notes</h3>
+                <div class="table-wrap" style="margin-top: 0.5rem;">
+                  <table>
+                    <thead><tr><th>Connection</th><th>GPIO Pin(s)</th></tr></thead>
+                    <tbody>
+                      <tr><td>ST7789 SPI LCD</td><td>SCK <code>40</code> · MOSI <code>45</code> · MISO <code>46</code> · CS <code>42</code> · DC <code>41</code> · RST <code>39</code> · BL <code>5</code></td></tr>
+                      <tr><td>AS7341 I²C</td><td>SDA <code>11</code> · SCL <code>10</code></td></tr>
+                      <tr><td>IR / UV / Button</td><td>IR LED <code>43</code> · UV LED <code>44</code> · Scan Button <code>6</code> (<code>INPUT_PULLUP</code>)</td></tr>
+                    </tbody>
+                  </table>
+                </div>
+                <p style="font-size:0.81rem; color:var(--text-muted); margin-top:0.5rem;">
+                  <strong>Engineering Caveats:</strong> Capacitive touch, Wi-Fi, and Bluetooth are board hardware capabilities not implemented in current firmware. Because <code>GPIO 43/44</code> double as default ESP32-S3 <code>UART0</code> pins, USB CDC serial must be used while driving external IR/UV LEDs, and proper LED current-limiting drivers plus UV enclosure shielding/interlocks are required before user field trials. Firmware libraries: ESP32 Arduino Core 3.x, <code>Adafruit_AS7341</code>, <code>Adafruit_GFX</code>, <code>Adafruit_ST7789</code>.
+                </p>
               </div>
             </div>
           </section>
@@ -581,11 +715,52 @@
               <figcaption>
                 <strong>Guava Spectral Ripeness Dataset Plot (<code>images/guava_spectral_ripeness.png</code>):</strong>
                 <strong>(a)</strong> Under White LED (normalized to 555 nm), orange (590 nm) and red (630 nm) reflectance rises sharply from Green to Medium to Ripe.
-                <strong>(b &amp; f)</strong> UV 395 nm excitation produces no monotonic trend across ripeness stages.
-                <strong>(c &amp; d)</strong> Same-gain White-LED channel ratios <code>630/555</code> (means <code>0.499 → ~0.64 → 0.789</code>) and <code>590/555</code> (<code>0.785 → ~0.915 → 1.017</code>) cleanly separate Green, Medium, and Ripe guavas across both Orientation 1 (circles) and Orientation 2 (squares).
+                <strong>(b &amp; f)</strong> UV 395 nm excitation produces no consistent trend across ripeness stages (note: UV emission vs. fluorescence selectivity is unvalidated without optical emission filters).
+                <strong>(c &amp; d)</strong> Raw White-LED channel ratios <code>630/555</code> (<code>0.499 → ~0.64 → 0.789</code>) and <code>590/555</code> (<code>0.785 → ~0.915 → 1.017</code>) separate Green, Medium, and Ripe guavas across Orientation 1 (circles) and Orientation 2 (squares).
                 <strong>(e)</strong> <code>NIR / visible</code> ratio drops monotonically from Green (~2.65) to Medium (~1.18) to Ripe (~0.82).
               </figcaption>
             </figure>
+
+            <div class="algo-demo" aria-label="Interactive Rule-Based Guava Algorithm Demonstration">
+              <div class="algo-demo-warn">Interactive Algorithm Demonstration — Not a Live Food Measurement</div>
+              <h3 style="margin: 0 0 0.35rem;">Rule-Based White-Light Ratio Engine Explorer (Guava Reference Model)</h3>
+              <p style="font-size:0.86rem; color:var(--text-muted); margin:0;">
+                Explore exact conditional equations implemented in <code>training data code.txt</code> using white-light raw ratios (not dark-subtracted):
+                <code>S630 = (R630 − 0.499) / (0.789 − 0.499) × 100</code>,
+                <code>S590 = (R590 − 0.785) / (1.017 − 0.785) × 100</code>,
+                <code>Score = (S630 + S590) / 2</code>.
+              </p>
+
+              <div class="algo-presets">
+                <button class="filter-pill" type="button" data-preset="0.458,0.753">Lab Scan #6 (Green Guava)</button>
+                <button class="filter-pill" type="button" data-preset="0.499,0.785">Green Ref (0.499 / 0.785)</button>
+                <button class="filter-pill" type="button" data-preset="0.663,0.941">Lab Scan #7 (Medium Guava)</button>
+                <button class="filter-pill" type="button" data-preset="0.789,1.017">Ripe Ref (0.789 / 1.017)</button>
+                <button class="filter-pill" type="button" data-preset="0.814,1.025">Lab Scan #9 (Ripe Guava)</button>
+              </div>
+
+              <div class="algo-sliders">
+                <div class="slider-box">
+                  <label for="demoR630"><span>Red Ratio <code>R630 = I630 / I555</code></span> <span id="demoR630Val">0.663</span></label>
+                  <input id="demoR630" type="range" min="0.400" max="0.900" step="0.001" value="0.663">
+                </div>
+                <div class="slider-box">
+                  <label for="demoR590"><span>Orange Ratio <code>R590 = I590 / I555</code></span> <span id="demoR590Val">0.941</span></label>
+                  <input id="demoR590" type="range" min="0.700" max="1.150" step="0.001" value="0.941">
+                </div>
+              </div>
+
+              <div class="algo-readout">
+                <div class="algo-metric"><div class="m-lbl">S630 Index</div><div class="m-val" id="demoS630">56.6</div></div>
+                <div class="algo-metric"><div class="m-lbl">S590 Index</div><div class="m-val" id="demoS590">67.2</div></div>
+                <div class="algo-metric"><div class="m-lbl">Raw Score</div><div class="m-val" id="demoRawScore">61.9</div></div>
+                <div class="algo-metric"><div class="m-lbl">Display (0–100)</div><div class="m-val" id="demoDispScore">62</div></div>
+                <div class="algo-metric"><div class="m-lbl">Stage Rule</div><div class="m-val"><span id="demoStage" class="demo-stage-pill stage-medium">MEDIUM</span></div></div>
+              </div>
+
+              <div class="demo-scale-bar"><div id="demoPointer" class="demo-pointer" style="left:61.9%;"></div></div>
+              <p id="demoFlags" style="font-size:0.83rem; color:var(--text-muted); margin:0.45rem 0 0;"></p>
+            </div>
 
             <h3 style="margin-top: 1.5rem;">Live Hardware Classification Demo on Fresh Guavas (Photos 5–11)</h3>
             <p>
@@ -656,7 +831,7 @@
             </ol>
 
             <div class="gap-box">
-              <strong>Current Verification Status:</strong> On guava, multi-source spectral plots (White, NIR, UV across two orientations) and live standalone TFT ripeness inference (<code>Scan #6 GREEN 0</code>, <code>Scan #7 MEDIUM 62</code>, <code>Scan #9 RIPE 100</code>, plus empty-sensor safeguard) are verified on hardware. Calibration curves for additional fruits/vegetables/grains/dairy and destructive lab reference validation (°Brix, titratable acidity, firmness) remain next steps beyond the workshop sprint.
+              <strong>Current Verification &amp; Limitation Notice:</strong> On guava, raw spectral plots and live rule-based TFT classification (<code>Scan #6 GREEN 0</code>, <code>Scan #7 MEDIUM 62</code>, <code>Scan #9 RIPE 100</code>, plus empty-sensor safeguard) are demonstrated on bench hardware. However, these thresholds are <strong>preliminary guava-specific rules</strong>—not universal food standards. Index agreement (<code>|S630 − S590| ≤ 25</code>) is a heuristic check rather than statistically validated confidence, ratio invariance across angle/distance is not guaranteed without fixed optical geometry, and the <code>AS7341</code> is a 10-channel point multispectral sensor rather than a full-range NIR spectrometer. The prototype does not certify food safety or identify prior chemical ripening history without dedicated laboratory validation.
             </div>
           </section>
 
@@ -665,7 +840,7 @@
             <span class="part-tag tag-blue">7 · Poster &amp; Exhibition</span>
             <h2>Multi-Food Feature Infographic &amp; Design Evolution</h2>
             <p>
-              The team’s current feature poster positions 10 modular capabilities spanning Fruits, Vegetables, Grains, and Dairy, paired with an explicit disclaimer: <em>“Proposed capabilities. Food-specific calibration and validation are pending.”</em>
+              The team’s feature poster positions 10 proposed multi-food capabilities spanning Fruits, Vegetables, Grains, and Dairy, paired with an explicit disclaimer: <em>“Proposed capabilities. Food-specific calibration and validation are pending.”</em> Notice that while the infographic lists “AI-powered assessment” and IoT data logging as forward-looking goals, the <strong>current working firmware uses deterministic rule-based conditional logic (no AI or ML)</strong> and logs over USB Serial.
             </p>
             <div class="grid-2" style="margin-top: 0.85rem;">
               <div class="card">
