@@ -1,7 +1,7 @@
 # Part I: Workshop Learnings — IIT Delhi Makerspace FDP 2.0
 
 **Programme:** Design as Problem Solving (7-Day Residential Faculty Development Programme)  
-**Host & Venue:** IIT Delhi Makerspace (Labs 216 & 220, 99B Academic Complex West)  
+**Host & Venue:** [IIT Delhi Makerspace](https://makerspace.iitd.ac.in/About.html) (Labs 216 & 220, 99B Academic Complex West)  
 **Organiser:** Maker Bhavan Foundation (MBF)  
 **Participant:** Dr. Kiran N. Wakchaure (Sanjivani University)  
 **Dates:** 5–11 December 2026 (documented through Day 6; Day 7 Exhibition scheduled 11 Dec 2026, 2–4 pm)
@@ -89,6 +89,7 @@
 
 ## 4. Reference Materials
 
+- [About IIT Delhi Makerspace](https://makerspace.iitd.ac.in/About.html) — Official lab overview, equipment inventory, and venue details
 - [Official Schedule](IIT%20Delhi%20_%20FDP2.0%20Schedule.pdf)
 - [Day 2 Empathize & Define Deck (Prof. Jyoti Kumar)](files/DAY_2/FDP%20Empathize%20and%20Define%20Shared.pdf)
 - [Day 3 Smart Lamp Assembly Guide](files/DAY_3/Assembly%20guide.pdf) & [Arduino Firmware (`CodeLampFDPUpdated.ino`)](files/DAY_3/CodeLampFDPUpdated.ino)

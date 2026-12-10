@@ -4,7 +4,7 @@
 **Group:** Team Magenta  
 **Mentor:** Prasanna  
 **Team Members:** B Srinu · Kiran Wakchaure · Mahesh Makena · N Sangeetha · V V K Lakshmi  
-**Programme:** Design as Problem Solving — IIT Delhi Makerspace FDP 2.0 (5–11 December 2026)  
+**Programme:** Design as Problem Solving — [IIT Delhi Makerspace](https://makerspace.iitd.ac.in/About.html) FDP 2.0 (5–11 December 2026)  
 
 ---
 
