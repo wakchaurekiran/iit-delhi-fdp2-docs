@@ -17,7 +17,7 @@ Documentation site for the seven-day residential Faculty Development Programme *
    - Project summary & scope evolution (from fruit ripening / *Fruitfull* to portable multi-food visible/NIR quality analyser)
    - User & problem framing + historical mango design artefacts (Priya Sharma persona, journey, empathy map)
    - Day 5 systems analysis (stakeholders, causal loop diagram, Iceberg Model, leverage points, humanity-centered lens)
-   - Concept evolution, Spiral 1 & Spiral 2 BOM plans, validation plan, poster capabilities, and missing evidence register
+   - Concept evolution, Makerspace laser-cut/3D-printed build, ESP32-S3 + AS7341 dual-firmware flowchart, spectral ripeness plots, and live bench test gallery (`GREEN`, `MEDIUM`, `RIPE`)
 
 ## Files
 
