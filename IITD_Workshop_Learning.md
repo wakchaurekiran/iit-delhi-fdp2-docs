@@ -16,6 +16,19 @@
 
 ---
 
+## Expert Faculty & Resource Persons
+
+| Photo | Name | Designation & Institution | Official Profile |
+| :---: | :--- | :--- | :--- |
+| ![Prof. Jyoti Kumar](assets/images/experts/jyoti-kumar.jpg) | **Prof. Jyoti Kumar** | Professor, Department of Design, IIT Delhi | [Official Profile](https://design.iitd.ac.in/faculty/jyoti-kumar) |
+| ![Prof. Jay Dhariwal](assets/images/experts/jay-dhariwal.png) | **Prof. Jay Dhariwal** | Associate Professor, Department of Design & Faculty In-charge, IIT Delhi Makerspace | [Official Profile](https://design.iitd.ac.in/faculty/jay-dhariwal) |
+| ![Prof. P. V. Madhusudhan Rao](assets/images/experts/p-v-madhusudhan-rao.png) | **Prof. P. V. Madhusudhan Rao** | Professor, Departments of Design and Mechanical Engineering, IIT Delhi | [Official Profile](https://design.iitd.ac.in/faculty/p-v-madhusudhan-rao) |
+| ![Prof. Sunil Jha](assets/images/experts/sunil-jha.jpg) | **Prof. Sunil Jha** | Associate Dean, Research & Development, IIT Delhi | [Official Profile](https://research.iitd.ac.in/admins) |
+| ![Prof. Srinivasan Venkataraman](assets/images/experts/srinivasan-venkataraman.png) | **Prof. Srinivasan Venkataraman** | Associate Professor, Department of Design, IIT Delhi | [Official Profile](https://design.iitd.ac.in/faculty/srinivasan-venkataraman) |
+| ![Prof. Pramod Khadilkar](assets/images/experts/pramod-khadilkar.png) | **Prof. Pramod Khadilkar** | Associate Professor, Department of Design, IIT Delhi | [Official Profile](https://design.iitd.ac.in/faculty/pramod-khadilkar) |
+
+---
+
 ## 2. Day-by-Day Learnings (Days 1–7)
 
 ### Day 1 · 5 Dec 2026 — Makerspace Foundations I *(Plan + Arrival Note)*
