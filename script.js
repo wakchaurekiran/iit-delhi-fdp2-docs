@@ -129,4 +129,46 @@
 
     updateAlgoDemo();
   }
+
+  // Topic filter on research.html
+  const resPills = document.querySelectorAll("[data-research-filter]");
+  const paperCards = document.querySelectorAll("[data-topics]");
+  if (resPills.length && paperCards.length) {
+    resPills.forEach(function (pill) {
+      pill.addEventListener("click", function () {
+        const topic = pill.getAttribute("data-research-filter");
+        resPills.forEach(function (p) {
+          p.classList.remove("active");
+        });
+        pill.classList.add("active");
+
+        paperCards.forEach(function (card) {
+          const list = (card.getAttribute("data-topics") || "").split(",");
+          card.style.display = (topic === "all" || list.includes(topic)) ? "" : "none";
+        });
+      });
+    });
+  }
+
+  // Copy APA citation button handler on research.html
+  document.querySelectorAll(".copy-apa-btn").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      const text = btn.getAttribute("data-apa") || "";
+      const orig = btn.textContent;
+      function markCopied() {
+        btn.textContent = "Copied APA ✓";
+        setTimeout(function () { btn.textContent = orig; }, 1800);
+      }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(markCopied).catch(function () {});
+      } else {
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand("copy"); markCopied(); } catch (e) {}
+        document.body.removeChild(ta);
+      }
+    });
+  });
 })();
