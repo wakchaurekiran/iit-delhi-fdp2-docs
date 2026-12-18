@@ -33,6 +33,19 @@ Comprehensive two-part documentation and **Research & Scientific Foundation** po
 
 ---
 
+## Expert Faculty & Resource Persons (IIT Delhi)
+
+| Name | Designation & Institution | Official Profile |
+| :--- | :--- | :--- |
+| **Prof. Jyoti Kumar** | Professor, Department of Design, IIT Delhi | [Profile](https://design.iitd.ac.in/faculty/jyoti-kumar) |
+| **Prof. Jay Dhariwal** | Associate Professor, Department of Design & Faculty In-charge, IIT Delhi Makerspace | [Profile](https://design.iitd.ac.in/faculty/jay-dhariwal) |
+| **Prof. P. V. Madhusudhan Rao** | Professor, Departments of Design and Mechanical Engineering, IIT Delhi | [Profile](https://design.iitd.ac.in/faculty/p-v-madhusudhan-rao) |
+| **Prof. Sunil Jha** | Associate Dean, Research & Development, IIT Delhi | [Profile](https://research.iitd.ac.in/admins) |
+| **Prof. Srinivasan Venkataraman** | Associate Professor, Department of Design, IIT Delhi | [Profile](https://design.iitd.ac.in/faculty/srinivasan-venkataraman) |
+| **Prof. Pramod Khadilkar** | Associate Professor, Department of Design, IIT Delhi | [Profile](https://design.iitd.ac.in/faculty/pramod-khadilkar) |
+
+---
+
 ## Organisers & Repository Structure
 
 | Organiser | Repository Directories |
