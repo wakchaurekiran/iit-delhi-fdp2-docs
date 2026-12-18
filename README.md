@@ -22,10 +22,10 @@ Comprehensive two-part documentation and **Research & Scientific Foundation** po
 ## Portfolio Architecture
 
 1. **Overview** (`index.html`) — Programme summary, organiser emblems, workshop schedule flow, and directory links.
-2. **Part I — Workshop Learnings** (`workshop.html`, [IITD_Workshop_Learning.md](IITD_Workshop_Learning.md)):
+2. **Part I — Workshop Learnings** (`workshop.html`):
    - Seven-day learning journal across Days 1–7 (faculty decks, Day 3 integrated Smart Lamp build & firmware, Day 4 ideation & flat-nets, Day 5 3D printing & systems thinking, Day 6 pedagogy & Makerspace fabrication photos, Day 7 exhibition invite).
    - Institutional transfer proposals for Sanjivani University Tinkerers’ Lab.
-3. **Part II — FRUITFULL (Team Magenta Project)** (`project.html`, [IITD_Team_Magenta_Project.md](IITD_Team_Magenta_Project.md)):
+3. **Part II — FRUITFULL (Team Magenta Project)** (`project.html`):
    - Human problem framing (*Priya Sharma* & *Geetha Sreenivas* user artefacts), Day 5 Systems Workbook, Spiral 1–2 evolution, laser-cut MDF chamber, and cyan 3D-printed tri-LED sensor pod.
    - Waveshare `ESP32-S3-Touch-LCD-2.8 V2` + `AS7341` pinout, dual-firmware SVG/Mermaid flowchart (`final code.docx` data capture + `training data code.txt` deterministic rule-based guava classifier — **no AI or ML is implemented**), 6-panel guava spectral plot, live test gallery (`Photos 1–11`), [Exhibition Poster](images/poster.jpeg), and [Project Showcase Video](images/team%20magenta_new_with%20logo.mp4).
 4. **Research & Scientific Foundation** (`research.html`, [documentation/](documentation/), [references/](references/)):
