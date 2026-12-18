@@ -132,6 +132,12 @@ flowchart TD
 - **Photos 9–10 (`images/9.jpeg`, `images/10.jpeg`):** Yellow ripe guava under White LED and NIR 890 nm scan steps.
 - **Photo 11 (`images/11.jpeg`, Scan #9):** Ripe yellow guava → **`100 / 100 · RIPE`** (`Confidence: GOOD`, `r630 = 0.814`, `r590 = 1.025`, Room light `OK 0%`).
 
+### Team Photo, Exhibition Poster & Showcase Video
+- ![Team Magenta Group Photo](images/group%20photo.jpeg)
+- ![Team Magenta FDP 2.0 Exhibition Poster](images/poster.jpeg)
+- **Project Showcase Video:** [`images/team magenta_new_with logo.mp4`](images/team%20magenta_new_with%20logo.mp4)
+- **Scientific Literature & References:** See [`documentation/literature-review.md`](documentation/literature-review.md), [`documentation/scientific-foundation.md`](documentation/scientific-foundation.md), [`documentation/references.md`](documentation/references.md), and [`references/references.bib`](references/references.bib).
+
 ### Additional Exploratory Produce Bench Specimens
 ![Active AS7341 spectrum acquisition alongside three guavas](images/WhatsApp%20Image%202026-12-10%20at%203.17.22%20PM%20%282%29.jpeg)
 ![Green and blushed red-yellow apples staged for optical testing](images/WhatsApp%20Image%202026-12-10%20at%203.17.22%20PM%20%281%29.jpeg)

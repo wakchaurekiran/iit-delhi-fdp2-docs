@@ -1,0 +1,663 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Research &amp; Scientific Foundation · FRUITFULL · IIT Delhi Makerspace</title>
+  <meta name="description" content="Literature review, optical sensing physics, AS7341 channel architecture, guava calibration algorithm verification, limitations, and APA 7th edition references for FRUITFULL by Team Magenta.">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-badge">IITD</span>
+        <span>FDP 2.0 · Makerspace Docs</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="index.html">Overview</a>
+        <a href="workshop.html">Part I: Workshop Learnings</a>
+        <a href="project.html">Part II: Team Magenta Project</a>
+        <a class="active" href="research.html">Research &amp; Scientific Foundation</a>
+        <button id="themeToggle" class="theme-btn" type="button">Dark Mode</button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container">
+        <span class="eyebrow">Scientific Basis · Team Magenta · IIT Delhi Makerspace FDP 2.0</span>
+        <h1>Research &amp; Scientific Foundation</h1>
+        <p class="lead">
+          Peer-reviewed optical spectroscopy literature, plant pigment biophysics, sensor datasheet specifications (<code>ams OSRAM AS7341</code>), deterministic rule-based algorithm verification (<strong>no AI or ML</strong>), and scientific limitations establishing the foundation of <strong>FRUITFULL</strong>.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#research-mapping">Research-to-Product Matrix</a>
+          <a class="btn" href="#apa-references">APA 7th References</a>
+          <a class="btn" href="references/references.bib">Download BibTeX (<code>.bib</code>)</a>
+          <a class="btn" href="project.html">← Part II: Team Magenta Project</a>
+        </div>
+        <div class="org-strip" aria-label="Workshop Organisers">
+          <a class="org-pill" href="https://makerbhavanfoundation.org/" target="_blank" rel="noopener">
+            <img src="images/MAKERBHAVAN%20LOGO.png" alt="Maker Bhavan Foundation logo">
+            <span>Maker Bhavan Foundation</span>
+          </a>
+          <a class="org-pill" href="https://makerspace.iitd.ac.in/About.html" target="_blank" rel="noopener">
+            <img src="images/IIT%20MAKERSPACE.png" alt="IIT Delhi Makerspace logo">
+            <span>IIT Delhi Makerspace</span>
+          </a>
+          <a class="org-pill" href="https://home.iitd.ac.in/" target="_blank" rel="noopener">
+            <img src="images/IITDBlackLogo.png" alt="IIT Delhi logo">
+            <span>IIT Delhi</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container doc-layout">
+        <aside class="toc" aria-label="Research sections">
+          <div class="toc-title">Scientific Sections</div>
+          <a href="#background">1. Background &amp; Motivation</a>
+          <a href="#literature-review">2. Literature Review</a>
+          <a href="#multispectral-principles">3. Multispectral Principles</a>
+          <a href="#wavelength-pigments">4. Wavelength &amp; Pigments</a>
+          <a href="#illumination">5. White, IR &amp; UV Light</a>
+          <a href="#spectral-ratios">6. Ratios &amp; Calibration</a>
+          <a href="#guava-calibration">7. Guava Thresholds &amp; Demo</a>
+          <a href="#research-mapping">8. Research Mapping &amp; Papers</a>
+          <a href="#research-gap">9. Research Gap &amp; Contribution</a>
+          <a href="#limitations">10. Scientific Limitations</a>
+          <a href="#apa-references">11. APA 7th References</a>
+        </aside>
+
+        <div class="doc-content">
+          <!-- 1. Background & Motivation -->
+          <section id="background" class="doc-section">
+            <span class="part-tag tag-teal">1 · Background &amp; Motivation</span>
+            <h2>Why Optical Non-Destructive Assessment Matters at Point of Purchase</h2>
+            <p>
+              Everyday consumers purchase fresh fruits and perishables relying almost entirely on subjective visual cues—skin colour, gloss, and basic firmness—alongside unverified seller claims. In fragmented produce markets, surface appearance often decouples from internal physiological maturity: fruit can be harvested early for transport durability or undergo accelerated postharvest ripening without transparent point-of-sale records.
+            </p>
+            <p>
+              While conventional destructive tests (handheld refractometry for total soluble solids, penetrometry for firmness, titration for acidity, and chromatographic residue screening) provide quantitative answers, they destroy the purchased item and require laboratory workflows unsuitable for shoppers. <strong>FRUITFULL</strong> investigates whether compact visible–near-infrared (Vis–NIR) point multispectral hardware combined with transparent, experimentally derived rule-based mathematics can offer rapid, non-destructive quality indicators across diverse food items—starting with preliminary experimental calibration on fresh guava (<em>Psidium guajava</em> L.).
+            </p>
+          </section>
+
+          <!-- 2. Literature Review -->
+          <section id="literature-review" class="doc-section">
+            <span class="part-tag tag-blue">2 · Comprehensive Literature Review</span>
+            <h2>Synthesis of Published Scientific Literature</h2>
+            <p>
+              Recent advances in low-cost multispectral sensing have enabled the development of portable, non-destructive systems for fruit quality assessment. Noguera et al. (2023) demonstrated the potential of affordable handheld multispectral instrumentation using discrete multi-chip sensors for in-field vineyard ripening assessment, while Walsh et al. (2020) established the scientific foundations, optical geometries, calibration stability rules, and validation pitfalls of visible and near-infrared point spectroscopy across three decades of postharvest commercialization.
+            </p>
+            <p>
+              The biochemical relationship between optical reflectance spectra and evolving fruit pigmentation was systematically investigated by Merzlyak et al. (2003), linking specific visible absorption bands to chlorophyll degradation, carotenoid exposure, and anthocyanin accumulation—providing a clear scientific basis for wavelength-specific feature extraction. Building directly on reflectance/absorbance differences around red and NIR wavelengths, Ziosi et al. (2008) demonstrated mathematical spectral indices (such as the Index of Absorbance Difference, <em>I</em><sub>AD</sub>) for tracking ripening progression without damaging fruit tissue.
+            </p>
+            <p>
+              For guava-specific applications, Pertiwi et al. (2023) investigated ultraviolet-excited fluorescence spectroscopy (365 nm UV LED excitation paired with chemometrics) to estimate ‘Crystal’ guava maturity, while Lin et al. (2025) combined colour and fluorescence imaging to non-destructively predict soluble solids content, firmness, water content, and maturity classification in guava fruit. Complementing fluorescence and colour cues, Ahmad et al. (2018) and Hartanto and Pertiwi (2024) explored near-infrared (NIR) spectroscopy with partial least squares regression (PLSR) to estimate guava ripeness stages alongside reference physicochemical measurements including firmness, moisture content, titratable acidity, and sugar–acid ratio.
+            </p>
+            <p>
+              Drawing upon these established scientific principles, FRUITFULL integrates an <code>ams OSRAM AS7341</code> multispectral sensor, an <code>ESP32-S3</code> microcontroller, sequential white, infrared (890 nm), and ultraviolet (395 nm) illumination, experimental spectral ratio measurements, and deterministic rule-based conditional decision logic. The project explores an affordable, portable hardware architecture for consumer-oriented assessment; its current guava calibration remains preliminary, with laboratory reference chemistry and broader food-category datasets required before reliable multi-food deployment.
+            </p>
+          </section>
+
+          <!-- 3. Multispectral Sensing Principles -->
+          <section id="multispectral-principles" class="doc-section">
+            <span class="part-tag tag-blue">3 · Multispectral Sensing &amp; Sensor Architecture</span>
+            <h2>AS7341 Channel Distribution &amp; Vis–NIR Spectrum</h2>
+            <p>
+              According to the official <a href="https://ams-osram.com/products/sensor-solutions/ambient-light-color-spectral-proximity-sensors/ams-as7341-11-channel-spectral-color-sensor" target="_blank" rel="noopener">ams OSRAM AS7341 datasheet (DS000504)</a>, the <code>AS7341</code> is a point multi-spectral digital sensor fabricated with nano-optic interference filters deposited onto CMOS silicon photodiodes inside a compact 3.1 × 2.0 × 1.0 mm LGA package. It samples <strong>8 narrow-band visible channels</strong> (<code>F1 415 nm</code> through <code>F8 680 nm</code>), <strong>1 Clear</strong> (unfiltered broadband) channel, <strong>1 NIR</strong> (~900–910 nm) channel, and <strong>1 Flicker detection channel</strong> (50/60 Hz ambient modulation).
+            </p>
+            <p>
+              Because the device reads through six parallel 16-bit ADCs multiplexed over I²C (with configurable analog gains and programmable integration timing; our firmware uses <code>ATIME = 100</code>, <code>ASTEP = 999</code> ≈ 281 ms/integration and records 10 spectral channels while leaving flicker detection unused), it operates as a <strong>point discrete-band multispectral sensor</strong>—mechanically and spectrally distinct from a continuous benchtop Vis–NIR spectrometer (1–5 nm resolution across 400–2500 nm) or a 2D hyperspectral imaging camera.
+            </p>
+
+            <div class="svg-flowchart-card" aria-label="AS7341 10-channel spectral response bands and wavelength zones">
+              <svg viewBox="0 0 860 285" xmlns="http://www.w3.org/2000/svg" font-family="Inter, system-ui, sans-serif">
+                <rect x="0" y="0" width="860" height="285" fill="#ffffff" rx="8" />
+                <text x="20" y="26" font-size="13" font-weight="700" fill="#0f172a">AS7341 Active Optical Channels Recorded in FRUITFULL Firmware (UV · Visible · NIR Bands)</text>
+                <!-- Spectrum bands background -->
+                <rect x="45" y="46" width="85" height="175" rx="6" fill="#f5f3ff" stroke="#ddd6fe" />
+                <text x="87" y="64" text-anchor="middle" font-size="10.5" font-weight="700" fill="#5b21b6">UV / Violet</text>
+                <text x="87" y="78" text-anchor="middle" font-size="9.5" fill="#6d28d9">395 nm ext LED</text>
+
+                <rect x="138" y="46" width="522" height="175" rx="6" fill="#f8fafc" stroke="#cbd5e1" />
+                <text x="399" y="64" text-anchor="middle" font-size="10.5" font-weight="700" fill="#334155">Visible Spectrum (~415–680 nm · White LED Illumination · Gain 8×)</text>
+
+                <rect x="668" y="46" width="162" height="175" rx="6" fill="#fef2f2" stroke="#fecaca" />
+                <text x="749" y="64" text-anchor="middle" font-size="10.5" font-weight="700" fill="#991b1b">NIR + Broadband</text>
+                <text x="749" y="78" text-anchor="middle" font-size="9.5" fill="#b91c1c">890 nm ext LED (32×)</text>
+
+                <!-- Channel bars -->
+                <g font-size="10" font-weight="700" text-anchor="middle">
+                  <rect x="66" y="128" width="42" height="72" rx="4" fill="#7c3aed" />
+                  <text x="87" y="120" fill="#5b21b6">F1</text>
+                  <text x="87" y="214" fill="#1e293b">415 nm</text>
+
+                  <rect x="154" y="114" width="42" height="86" rx="4" fill="#2563eb" />
+                  <text x="175" y="106" fill="#1d4ed8">F2</text>
+                  <text x="175" y="214" fill="#1e293b">445 nm</text>
+
+                  <rect x="218" y="118" width="42" height="82" rx="4" fill="#0891b2" />
+                  <text x="239" y="110" fill="#0e7490">F3</text>
+                  <text x="239" y="214" fill="#1e293b">480 nm</text>
+
+                  <rect x="282" y="104" width="42" height="96" rx="4" fill="#16a34a" />
+                  <text x="303" y="96" fill="#15803d">F4</text>
+                  <text x="303" y="214" fill="#1e293b">515 nm</text>
+
+                  <!-- F5 555nm REF -->
+                  <rect x="346" y="88" width="46" height="112" rx="4" fill="#65a30d" stroke="#0f172a" stroke-width="2" />
+                  <text x="369" y="81" fill="#0f172a">F5 (Ref)</text>
+                  <text x="369" y="214" fill="#0f172a">555 nm</text>
+
+                  <!-- F6 590nm RATIO -->
+                  <rect x="414" y="92" width="46" height="108" rx="4" fill="#eab308" stroke="#0f172a" stroke-width="2" />
+                  <text x="437" y="84" fill="#854d0e">F6 (Ratio)</text>
+                  <text x="437" y="214" fill="#0f172a">590 nm</text>
+
+                  <!-- F7 630nm RATIO -->
+                  <rect x="482" y="96" width="46" height="104" rx="4" fill="#ea580c" stroke="#0f172a" stroke-width="2" />
+                  <text x="505" y="88" fill="#9a3412">F7 (Ratio)</text>
+                  <text x="505" y="214" fill="#0f172a">630 nm</text>
+
+                  <rect x="550" y="116" width="42" height="84" rx="4" fill="#dc2626" />
+                  <text x="571" y="108" fill="#b91c1c">F8</text>
+                  <text x="571" y="214" fill="#1e293b">680 nm</text>
+
+                  <rect x="684" y="106" width="48" height="94" rx="4" fill="#64748b" />
+                  <text x="708" y="98" fill="#475569">CLR</text>
+                  <text x="708" y="214" fill="#1e293b">Broadband</text>
+
+                  <rect x="756" y="118" width="48" height="82" rx="4" fill="#7f1d1d" />
+                  <text x="780" y="110" fill="#7f1d1d">NIR</text>
+                  <text x="780" y="214" fill="#1e293b">~900+ nm</text>
+                </g>
+
+                <rect x="45" y="232" width="785" height="38" rx="6" fill="#eff6ff" stroke="#bfdbfe" />
+                <text x="437" y="248" text-anchor="middle" font-size="11" font-weight="700" fill="#1e3a8a">Guava Ripeness Feature Extraction: R630 = F7 (630 nm) / F5 (555 nm)  ·  R590 = F6 (590 nm) / F5 (555 nm)</text>
+                <text x="437" y="263" text-anchor="middle" font-size="10" fill="#334155">11th AS7341 Flicker channel is not logged; White LED reflectance ratios are raw (uncorrected for dark counts), checked against ambient dark[555].</text>
+              </svg>
+            </div>
+          </section>
+
+          <!-- 4. Scientific Basis of Wavelength Selection -->
+          <section id="wavelength-pigments" class="doc-section">
+            <span class="part-tag tag-amber">4 · Wavelength Selection &amp; Pigment Biophysics</span>
+            <h2>How Fruit Pigments Interact with Light</h2>
+            <p>
+              As Merzlyak et al. (2003) and Ziosi et al. (2008) established in tree fruits, ripening drives systematic biochemical turnover inside the outer fruit peel (exocarp) and subsurface parenchyma:
+            </p>
+            <ul>
+              <li><strong>Chlorophyll Breakdown (430–460 nm &amp; ~670–680 nm absorption):</strong> Unripe green fruit carries dense chlorophyll-<em>a</em> and -<em>b</em> molecules, which strongly absorb violet–blue and red photons (near 670–680 nm) while reflecting maximally in the green region (~555 nm). As maturation proceeds, chlorophyll degrades rapidly, allowing orange and red reflectance (590–630 nm) to rise sharply relative to 555 nm.</li>
+              <li><strong>Carotenoid Retention &amp; Chromophore Unmasking (~450–510 nm &amp; yellow–orange shifts):</strong> Yellow/orange carotenoids unmasked by chlorophyll loss change the slope between 515 nm, 555 nm, 590 nm, and 630 nm—producing the upward pivot seen empirically in our green → medium → ripe guava dataset.</li>
+              <li><strong>Subsurface Scattering &amp; Cellular Structure (~750–940 nm NIR):</strong> Walsh et al. (2020), Ahmad et al. (2018), and Hartanto &amp; Pertiwi (2024) show that light penetrating a few millimetres into fruit flesh interacts with O–H, C–H, and cellular boundaries, linking Vis–NIR attenuation to soluble solids, firmness, moisture, and internal maturity—though note that <code>AS7341</code> stops near ~900–940 nm and does not reach the deeper 1450 nm / 1940 nm / 2250 nm water and organic-acid overtone bands sampled by laboratory benchtop FT-NIR instruments.</li>
+            </ul>
+
+            <div class="svg-flowchart-card" aria-label="Optical interaction with unripe green vs ripe fruit peel">
+              <svg viewBox="0 0 860 250" xmlns="http://www.w3.org/2000/svg" font-family="Inter, system-ui, sans-serif">
+                <rect x="0" y="0" width="860" height="250" fill="#ffffff" rx="8" />
+                <text x="20" y="25" font-size="13" font-weight="700" fill="#0f172a">Optical Photon Interaction Across Ripening Stages (Reflectance Shift Driven by Pigment Turnover)</text>
+
+                <!-- Left: Unripe Green -->
+                <rect x="20" y="42" width="395" height="190" rx="8" fill="#f0fdf4" stroke="#86efac" />
+                <text x="217" y="64" text-anchor="middle" font-size="12" font-weight="700" fill="#166534">Green / Unripe Surface (High Chlorophyll)</text>
+                <ellipse cx="115" cy="145" rx="68" ry="52" fill="#4d7c0f" stroke="#365314" stroke-width="2" />
+                <text x="115" y="141" text-anchor="middle" font-size="11" font-weight="700" fill="#ffffff">High 670–680nm</text>
+                <text x="115" y="156" text-anchor="middle" font-size="10.5" fill="#ecfccb">Absorption</text>
+                <text x="295" y="102" text-anchor="middle" font-size="11" font-weight="700" fill="#14532d">Strong 555 nm Green Reflectance</text>
+                <text x="295" y="122" text-anchor="middle" font-size="10.5" fill="#334155">Suppressed 590 nm &amp; 630 nm signal</text>
+                <rect x="205" y="140" width="185" height="70" rx="6" fill="#ffffff" stroke="#bbf7d0" />
+                <text x="297" y="160" text-anchor="middle" font-size="10.5" font-weight="700" fill="#166534">Measured Guava Ref (0 Score):</text>
+                <text x="297" y="178" text-anchor="middle" font-size="11" fill="#0f172a">R630 (630/555) = 0.499</text>
+                <text x="297" y="195" text-anchor="middle" font-size="11" fill="#0f172a">R590 (590/555) = 0.785</text>
+
+                <!-- Arrow -->
+                <text x="430" y="140" text-anchor="middle" font-size="22" font-weight="700" fill="#2563eb">→</text>
+
+                <!-- Right: Ripe Yellow -->
+                <rect x="445" y="42" width="395" height="190" rx="8" fill="#fefce8" stroke="#fde047" />
+                <text x="642" y="64" text-anchor="middle" font-size="12" font-weight="700" fill="#854d0e">Ripe Surface (Chlorophyll Loss + Carotenoids)</text>
+                <ellipse cx="540" cy="145" rx="68" ry="52" fill="#eab308" stroke="#a16207" stroke-width="2" />
+                <text x="540" y="141" text-anchor="middle" font-size="11" font-weight="700" fill="#422006">Higher 590–630nm</text>
+                <text x="540" y="156" text-anchor="middle" font-size="10.5" fill="#713f12">Scattering</text>
+                <text x="722" y="102" text-anchor="middle" font-size="11" font-weight="700" fill="#713f12">Orange/Red Rise vs. 555 nm</text>
+                <text x="722" y="122" text-anchor="middle" font-size="10.5" fill="#334155">Reduced chlorophyll red absorption</text>
+                <rect x="630" y="140" width="190" height="70" rx="6" fill="#ffffff" stroke="#fde047" />
+                <text x="725" y="160" text-anchor="middle" font-size="10.5" font-weight="700" fill="#854d0e">Measured Guava Ref (100 Score):</text>
+                <text x="725" y="178" text-anchor="middle" font-size="11" fill="#0f172a">R630 (630/555) = 0.789</text>
+                <text x="725" y="195" text-anchor="middle" font-size="11" fill="#0f172a">R590 (590/555) = 1.017</text>
+              </svg>
+            </div>
+          </section>
+
+          <!-- 5. White, IR & UV Illumination -->
+          <section id="illumination" class="doc-section">
+            <span class="part-tag tag-blue">5 · Triple Illumination Methodology</span>
+            <h2>White, Near-Infrared (890 nm) &amp; Ultraviolet (395 nm) Acquisition</h2>
+            <p>
+              Inspired by multi-illumination studies such as Lin et al. (2025) and Pertiwi et al. (2023), FRUITFULL’s optical pod sequentially fires three distinct light sources inside one dark baseline sequence:
+            </p>
+            <div class="grid-3" style="margin-top:0.75rem;">
+              <div class="card">
+                <h3>1. Broadband White LED (Gain 8×)</h3>
+                <p>Built onto the AS7341 breakout (<code>current = 10</code>). Captures diffuse surface &amp; shallow subsurface reflectance across 415–680 nm. Supplies the two active white-light classification ratios (<code>630/555</code> and <code>590/555</code>).</p>
+              </div>
+              <div class="card">
+                <h3>2. External 890 nm NIR LED (Gain 32×)</h3>
+                <p>Driven on <code>GPIO 43</code> (<code>PWM 200</code>). Probes subsurface cellular/moisture scattering into the AS7341 NIR channel. Exploratory guava measurements showed <code>NIR / visible</code> dropping (~2.65 Green → ~0.82 Ripe), though sensitivity to orientation warrants further fixture control.</p>
+              </div>
+              <div class="card">
+                <h3>3. External 395 nm UV LED (Gain 256×)</h3>
+                <p>Driven on <code>GPIO 44</code> (<code>PWM 220</code>). Probes optical response under near-UV excitation across visible channels. Unlike Pertiwi et al. (2023) (who used 365 nm excitation with a filtered UV-Vis spectrometer to isolate chlorophyll fluorescence peaks around 680 nm), FRUITFULL uses 395 nm LEDs without an optical long-pass emission filter; empirical guava 395 nm UV bands showed no consistent monotonic maturity trend and are therefore logged for research without driving the ripeness score.</p>
+              </div>
+            </div>
+            <p style="margin-top:0.85rem;">
+              <strong>Key Methodological Difference vs. Lin et al. (2025):</strong> Lin et al. utilized 2D colour camera + 365 nm UV fluorescence <em>imaging</em> coupled with PLSR models to resolve spatial texture across whole ‘Crystal’ guavas. FRUITFULL uses discrete <em>point multispectral sensing</em> with the compact AS7341 photodiode array—dramatically lower cost and hardware footprint, at the tradeoff of sampling one small spatial spot rather than whole-fruit spatial heterogeneity.
+            </p>
+          </section>
+
+          <!-- 6. Spectral Ratio Classification & Calibration -->
+          <section id="spectral-ratios" class="doc-section">
+            <span class="part-tag tag-red">6 · Mathematical Foundation of Our Algorithm</span>
+            <h2>Spectral Ratio Formulation &amp; Deterministic Logic</h2>
+            <p>
+              Rather than using absolute raw digital counts (which fluctuate heavily with sensor-to-fruit distance, LED current aging, and surface tilt), FRUITFULL adapts the normalized two-wavelength ratio concept (analogous to pigment &amp; maturity index frameworks in Merzlyak et al., 2003 and Ziosi et al., 2008) using white-light channels acquired at identical <code>8×</code> gain and ~281 ms integration:
+            </p>
+            <div class="callout">
+              <strong>Measured Ratios (White LED, raw counts — not dark-subtracted):</strong><br>
+              <code>R630 = Intensity(630 nm) / Intensity(555 nm)</code> &nbsp;|&nbsp;
+              <code>R590 = Intensity(590 nm) / Intensity(555 nm)</code><br>
+              <strong>Linear Scaling Equations (Preliminary Guava Reference Calibration):</strong><br>
+              <code>S630 = [(R630 − 0.499) / (0.789 − 0.499)] × 100</code> &nbsp;|&nbsp;
+              <code>S590 = [(R590 − 0.785) / (1.017 − 0.785)] × 100</code> &nbsp;|&nbsp;
+              <code>Ripeness Score = (S630 + S590) / 2</code>
+            </div>
+            <p style="margin-top:0.75rem;">
+              <strong>Provenance Clarification:</strong> These exact ratios, calibration endpoints (Green: <code>0.499 / 0.785</code>; Ripe: <code>0.789 / 1.017</code>), and classification thresholds were derived exclusively from Team Magenta’s preliminary Dec 2026 guava experiments and embedded C++ firmware (<code>training data code.txt</code>)—<em>not</em> directly copied from the cited literature papers. The device uses <strong>experimental ratio calculations and deterministic IF–ELSE conditional logic; zero AI or machine learning models are implemented</strong>.
+            </p>
+          </section>
+
+          <!-- 7. Guava Thresholds & Interactive Demo -->
+          <section id="guava-calibration" class="doc-section">
+            <span class="part-tag tag-red">7 · Guava Calibration &amp; Interactive Demonstration</span>
+            <h2>Preliminary Reference Values, Thresholds &amp; Live Rule Engine</h2>
+            <div class="grid-2" style="margin-top:0.65rem;">
+              <div class="table-wrap">
+                <table>
+                  <thead><tr><th>White Ratio</th><th>Green Guava (Score 0)</th><th>Ripe Guava (Score 100)</th></tr></thead>
+                  <tbody>
+                    <tr><td><code>R630 = I630 / I555</code></td><td><code>0.499</code></td><td><code>0.789</code></td></tr>
+                    <tr><td><code>R590 = I590 / I555</code></td><td><code>0.785</code></td><td><code>1.017</code></td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <div class="table-wrap">
+                <table>
+                  <thead><tr><th>Raw Score Rule (IF–ELSE)</th><th>Output Class / Warning</th></tr></thead>
+                  <tbody>
+                    <tr><td><code>Score &lt; 25</code></td><td><strong>GREEN</strong> (display clamped 0–100)</td></tr>
+                    <tr><td><code>25 ≤ Score &lt; 75</code></td><td><strong>MEDIUM</strong> (semi-ripe)</td></tr>
+                    <tr><td><code>75 ≤ Score ≤ 110</code></td><td><strong>RIPE</strong></td></tr>
+                    <tr><td><code>Score &gt; 110</code> or <code>&lt; −10</code></td><td><strong>OVER-RIPE? / Outside calibration</strong></td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <div class="algo-demo" aria-label="Interactive Guava Rule-Based Algorithm Demonstration">
+              <div class="algo-demo-warn">Interactive Algorithm Demonstration — Not a Live Food Measurement</div>
+              <h3 style="margin: 0 0 0.35rem;">Interactive Guava Ripeness Calculator (Exact Firmware Equations)</h3>
+              <p style="font-size:0.86rem; color:var(--text-muted); margin:0;">
+                Adjust <code>R630</code> and <code>R590</code> or load Team Magenta’s recorded bench presets to inspect raw vs. clamped scores, conditional stage transitions, outside-calibration flags (<code>&lt; −10</code> or <code>&gt; 110</code>), and inter-ratio disagreement warnings (<code>|S630 − S590| &gt; 25</code>).
+              </p>
+
+              <div class="algo-presets">
+                <button class="filter-pill" type="button" data-preset="0.458,0.753">Lab Scan #6 (Green Guava)</button>
+                <button class="filter-pill" type="button" data-preset="0.499,0.785">Green Ref (0.499 / 0.785)</button>
+                <button class="filter-pill" type="button" data-preset="0.663,0.941">Lab Scan #7 (Medium Guava)</button>
+                <button class="filter-pill" type="button" data-preset="0.789,1.017">Ripe Ref (0.789 / 1.017)</button>
+                <button class="filter-pill" type="button" data-preset="0.814,1.025">Lab Scan #9 (Ripe Guava)</button>
+              </div>
+
+              <div class="algo-sliders">
+                <div class="slider-box">
+                  <label for="demoR630"><span>Red Ratio <code>R630 = I630 / I555</code></span> <span id="demoR630Val">0.663</span></label>
+                  <input id="demoR630" type="range" min="0.400" max="0.900" step="0.001" value="0.663">
+                </div>
+                <div class="slider-box">
+                  <label for="demoR590"><span>Orange Ratio <code>R590 = I590 / I555</code></span> <span id="demoR590Val">0.941</span></label>
+                  <input id="demoR590" type="range" min="0.700" max="1.150" step="0.001" value="0.941">
+                </div>
+              </div>
+
+              <div class="algo-readout">
+                <div class="algo-metric"><div class="m-lbl">S630 Index</div><div class="m-val" id="demoS630">56.6</div></div>
+                <div class="algo-metric"><div class="m-lbl">S590 Index</div><div class="m-val" id="demoS590">67.2</div></div>
+                <div class="algo-metric"><div class="m-lbl">Raw Score</div><div class="m-val" id="demoRawScore">61.9</div></div>
+                <div class="algo-metric"><div class="m-lbl">Display (0–100)</div><div class="m-val" id="demoDispScore">62</div></div>
+                <div class="algo-metric"><div class="m-lbl">Stage Rule</div><div class="m-val"><span id="demoStage" class="demo-stage-pill stage-medium">MEDIUM</span></div></div>
+              </div>
+
+              <div class="demo-scale-bar"><div id="demoPointer" class="demo-pointer" style="left:61.9%;"></div></div>
+              <p id="demoFlags" style="font-size:0.83rem; color:var(--text-muted); margin:0.45rem 0 0;"></p>
+            </div>
+          </section>
+
+          <!-- 8. Research Mapping & Filterable Papers -->
+          <section id="research-mapping" class="doc-section">
+            <span class="part-tag tag-blue">8 · Research-to-Product Mapping &amp; Verified Literature</span>
+            <h2>Supporting Publications Mapped to FRUITFULL Subsystems</h2>
+            <div class="table-wrap" style="margin-top:0.65rem;">
+              <table>
+                <thead><tr><th>FRUITFULL Technology Component</th><th>Supporting Published Research / Documentation</th></tr></thead>
+                <tbody>
+                  <tr><td>Low-cost handheld multispectral sensing</td><td>Noguera et al. (2023)</td></tr>
+                  <tr><td>Visible spectral reflectance &amp; pigment basis</td><td>Merzlyak et al. (2003)</td></tr>
+                  <tr><td>UV excitation-based assessment</td><td>Pertiwi et al. (2023)</td></tr>
+                  <tr><td>Multi-light optical assessment</td><td>Lin et al. (2025)</td></tr>
+                  <tr><td>Mathematical spectral ripeness index</td><td>Ziosi et al. (2008)</td></tr>
+                  <tr><td>Visible–NIR point spectroscopy methodology</td><td>Walsh et al. (2020)</td></tr>
+                  <tr><td>Guava experimental ripeness classification</td><td>Ahmad et al. (2018)</td></tr>
+                  <tr><td>Physicochemical reference measurements</td><td>Hartanto &amp; Pertiwi (2024)</td></tr>
+                  <tr><td>Sensor optical channels &amp; electrical limits</td><td>ams OSRAM AS7341 Datasheet (Technical Reference, separate from peer-reviewed papers)</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <h3 style="margin-top: 1.45rem;">Filter Verified Peer-Reviewed Studies by Topic</h3>
+            <div class="filter-bar" role="group" aria-label="Filter research publications by topic">
+              <button class="filter-pill active" data-research-filter="all" type="button">All (8 Papers)</button>
+              <button class="filter-pill" data-research-filter="multispectral" type="button">Multispectral sensing</button>
+              <button class="filter-pill" data-research-filter="portable" type="button">Portable instrumentation</button>
+              <button class="filter-pill" data-research-filter="uv" type="button">UV spectroscopy</button>
+              <button class="filter-pill" data-research-filter="nir" type="button">NIR spectroscopy</button>
+              <button class="filter-pill" data-research-filter="guava" type="button">Guava assessment</button>
+              <button class="filter-pill" data-research-filter="indices" type="button">Mathematical spectral indices</button>
+              <button class="filter-pill" data-research-filter="calibration" type="button">Calibration &amp; validation</button>
+            </div>
+
+            <div class="research-grid">
+              <!-- Paper 1 -->
+              <article class="paper-card" data-topics="multispectral,portable,calibration">
+                <div class="paper-header">
+                  <span class="paper-year">2023</span>
+                  <span class="paper-journal">Agriculture, 13(1), Article 4</span>
+                </div>
+                <h3>New, Low-Cost, Hand-Held Multispectral Device for In-Field Fruit-Ripening Assessment</h3>
+                <div class="paper-authors">Miguel Noguera, Borja Millan, &amp; José Manuel Andújar</div>
+                <ul class="paper-details">
+                  <li><strong>Objective:</strong> Design and field-validate an affordable portable multispectral device for non-destructive ripeness monitoring directly in orchards/vineyards.</li>
+                  <li><strong>Methodology &amp; Tech:</strong> Built around an <code>AS7265x</code> 18-channel Vis–NIR chip triad (410–940 nm) calibrated against red-grape reference chemistry using artificial neural networks (ANN).</li>
+                  <li><strong>Major Findings:</strong> Demonstrated practical in-field cross-validation prediction (<em>R</em>² = 0.70 for soluble solids content; <em>R</em>² = 0.67 for titratable acidity).</li>
+                  <li><strong>Relevance to FRUITFULL:</strong> Directly supports handheld low-cost multi-channel sensor architecture for field fruit inspection.</li>
+                  <li><strong>Differences &amp; Limitations:</strong> Uses 18-band AS7265x + ANN trained on vineyard grapes, whereas FRUITFULL uses a 10-band AS7341 + deterministic IF–ELSE rules calibrated on preliminary guava ratios.</li>
+                </ul>
+                <div class="paper-actions">
+                  <a class="btn btn-sm btn-primary" href="https://doi.org/10.3390/agriculture13010004" target="_blank" rel="noopener">DOI ↗</a>
+                  <button class="btn btn-sm copy-apa-btn" type="button" data-apa="Noguera, M., Millan, B., &amp; Andújar, J. M. (2023). New, low-cost, hand-held multispectral device for in-field fruit-ripening assessment. Agriculture, 13(1), Article 4. https://doi.org/10.3390/agriculture13010004">Copy APA Citation</button>
+                </div>
+              </article>
+
+              <!-- Paper 2 -->
+              <article class="paper-card" data-topics="uv,guava,calibration">
+                <div class="paper-header">
+                  <span class="paper-year">2023</span>
+                  <span class="paper-journal">INMATEH – Agricultural Engineering, 71(3), 115–123</span>
+                </div>
+                <h3>Non-Destructive Estimation of Maturity Level of ‘Crystal’ Guava Fruit by Means of Fluorescence Spectroscopy</h3>
+                <div class="paper-authors">Setyo Pertiwi, Alexander Salvatoris Febrian Hutomo, &amp; Slamet Widodo</div>
+                <ul class="paper-details">
+                  <li><strong>Objective:</strong> Estimate internal maturity and physicochemical traits of ‘Crystal’ guava non-destructively via UV fluorescence spectra.</li>
+                  <li><strong>Methodology &amp; Tech:</strong> 365 nm UV-LED excitation paired with fluorescence spectroscopy and PLSR models against reference water content, TSS, firmness, and pH.</li>
+                  <li><strong>Major Findings:</strong> Fluorescence spectra correlated with maturity-related physicochemical shifts in Crystal guava.</li>
+                  <li><strong>Relevance to FRUITFULL:</strong> Motivates including a UV excitation channel in multi-source guava testing.</li>
+                  <li><strong>Differences &amp; Limitations:</strong> Lab setup uses 365 nm excitation with full fluorescence spectrometer dispersion, whereas FRUITFULL uses 395 nm LEDs without an optical emission filter (making selective fluorescence separation unverified).</li>
+                </ul>
+                <div class="paper-actions">
+                  <a class="btn btn-sm btn-primary" href="https://doi.org/10.35633/inmateh-71-09" target="_blank" rel="noopener">DOI ↗</a>
+                  <button class="btn btn-sm copy-apa-btn" type="button" data-apa="Pertiwi, S., Hutomo, A. S. F., &amp; Widodo, S. (2023). Non-destructive estimation of maturity level of ‘Crystal’ guava fruit by means of fluorescence spectroscopy. INMATEH – Agricultural Engineering, 71(3), 115–123. https://doi.org/10.35633/inmateh-71-09">Copy APA Citation</button>
+                </div>
+              </article>
+
+              <!-- Paper 3 -->
+              <article class="paper-card" data-topics="uv,multispectral,guava,calibration">
+                <div class="paper-header">
+                  <span class="paper-year">2025</span>
+                  <span class="paper-journal">Postharvest Biology and Technology, 227, Article 113620</span>
+                </div>
+                <h3>Non-Destructive Prediction of Soluble Solids Content and Firmness and Maturity Determination of Guava Fruit Using Color and Fluorescence Imaging</h3>
+                <div class="paper-authors">Shaozhen Lin, Kangting Yan, Zhilei Sun, Zhijie Zhang, Yubin Lan, Linlin Wang, &amp; Yali Zhang</div>
+                <ul class="paper-details">
+                  <li><strong>Objective:</strong> Combine colour and UV fluorescence imaging to predict TSS, firmness, water content, and maturity stage across harvest ages (90–106 days after anthesis).</li>
+                  <li><strong>Methodology &amp; Tech:</strong> Camera-based colour imaging + 365 nm UV-excited fluorescence measurements coupled with PLSR models.</li>
+                  <li><strong>Major Findings:</strong> Achieved validation correlations for water content (<em>r</em><sub>val</sub> = 0.84, RPD = 2.59), SSC/TSS (<em>r</em><sub>val</sub> = 0.79, SEP = 0.48 °Brix), and firmness (<em>r</em><sub>val</sub> = 0.74).</li>
+                  <li><strong>Relevance to FRUITFULL:</strong> Supports multi-illumination optical fusion (visible colour + UV excitation) on guava.</li>
+                  <li><strong>Differences &amp; Limitations:</strong> Imaging captures whole-fruit spatial pixel distributions; FRUITFULL acquires single-point averaged spectra and requires controlled contact geometry.</li>
+                </ul>
+                <div class="paper-actions">
+                  <a class="btn btn-sm btn-primary" href="https://doi.org/10.1016/j.postharvbio.2025.113620" target="_blank" rel="noopener">DOI ↗</a>
+                  <button class="btn btn-sm copy-apa-btn" type="button" data-apa="Lin, S., Yan, K., Sun, Z., Zhang, Z., Lan, Y., Wang, L., &amp; Zhang, Y. (2025). Non-destructive prediction of soluble solids content and firmness and maturity determination of guava fruit using color and fluorescence imaging. Postharvest Biology and Technology, 227, Article 113620. https://doi.org/10.1016/j.postharvbio.2025.113620">Copy APA Citation</button>
+                </div>
+              </article>
+
+              <!-- Paper 4 -->
+              <article class="paper-card" data-topics="multispectral,indices">
+                <div class="paper-header">
+                  <span class="paper-year">2003</span>
+                  <span class="paper-journal">Postharvest Biology and Technology, 27(2), 197–211</span>
+                </div>
+                <h3>Reflectance Spectral Features and Non-Destructive Estimation of Chlorophyll, Carotenoid and Anthocyanin Content in Apple Fruit</h3>
+                <div class="paper-authors">Mark N. Merzlyak, Alexei E. Solovchenko, &amp; Anatoly A. Gitelson</div>
+                <ul class="paper-details">
+                  <li><strong>Objective:</strong> Characterize how peel pigments (chlorophylls, carotenoids, anthocyanins) govern visible–red reflectance spectra during ripening.</li>
+                  <li><strong>Methodology &amp; Tech:</strong> Integrating-sphere reflectance spectrophotometry and destructive pigment extraction across multiple cultivars.</li>
+                  <li><strong>Major Findings:</strong> Formulated optical wavelength-ratio indices isolating pigment concentrations non-destructively in intact peel.</li>
+                  <li><strong>Relevance to FRUITFULL:</strong> Establishes physical justification for monitoring 555 nm, 590 nm, 630 nm, and 680 nm ratios during chlorophyll loss and yellowing.</li>
+                  <li><strong>Differences &amp; Limitations:</strong> Apple-specific optical calibration cannot transfer directly without guava/multi-food recalibration.</li>
+                </ul>
+                <div class="paper-actions">
+                  <a class="btn btn-sm btn-primary" href="https://doi.org/10.1016/S0925-5214(02)00066-2" target="_blank" rel="noopener">DOI ↗</a>
+                  <button class="btn btn-sm copy-apa-btn" type="button" data-apa="Merzlyak, M. N., Solovchenko, A. E., &amp; Gitelson, A. A. (2003). Reflectance spectral features and non-destructive estimation of chlorophyll, carotenoid and anthocyanin content in apple fruit. Postharvest Biology and Technology, 27(2), 197–211. https://doi.org/10.1016/S0925-5214(02)00066-2">Copy APA Citation</button>
+                </div>
+              </article>
+
+              <!-- Paper 5 -->
+              <article class="paper-card" data-topics="indices,portable">
+                <div class="paper-header">
+                  <span class="paper-year">2008</span>
+                  <span class="paper-journal">Postharvest Biology and Technology, 49(3), 319–329</span>
+                </div>
+                <h3>A New Index Based on Vis Spectroscopy to Characterize the Progression of Ripening in Peach Fruit</h3>
+                <div class="paper-authors">Vanina Ziosi, Massimo Noferini, Giuseppina Fiori, Alessandro Tadiello, Livio Trainotti, Giorgio Casadoro, &amp; Guglielmo Costa</div>
+                <ul class="paper-details">
+                  <li><strong>Objective:</strong> Validate a non-destructive visible-wavelength mathematical index (<em>I</em><sub>AD</sub>) tracking ripening physiology and ethylene transition.</li>
+                  <li><strong>Methodology &amp; Tech:</strong> Two-wavelength absorbance difference near chlorophyll-<em>a</em> (670 nm vs. 720 nm) measured via portable spectrometer.</li>
+                  <li><strong>Major Findings:</strong> Paired narrow visible band ratios accurately partitioned ripening progression without statistical black-box ML.</li>
+                  <li><strong>Relevance to FRUITFULL:</strong> Precedent for lightweight mathematical band-ratio indicators running directly on embedded hardware.</li>
+                  <li><strong>Differences &amp; Limitations:</strong> Peaches/nectarines use 670/720 nm absorbance difference; FRUITFULL evaluates 630/555 and 590/555 reflectance ratios on guava.</li>
+                </ul>
+                <div class="paper-actions">
+                  <a class="btn btn-sm btn-primary" href="https://doi.org/10.1016/j.postharvbio.2008.01.017" target="_blank" rel="noopener">DOI ↗</a>
+                  <button class="btn btn-sm copy-apa-btn" type="button" data-apa="Ziosi, V., Noferini, M., Fiori, G., Tadiello, A., Trainotti, L., Casadoro, G., &amp; Costa, G. (2008). A new index based on vis spectroscopy to characterize the progression of ripening in peach fruit. Postharvest Biology and Technology, 49(3), 319–329. https://doi.org/10.1016/j.postharvbio.2008.01.017">Copy APA Citation</button>
+                </div>
+              </article>
+
+              <!-- Paper 6 -->
+              <article class="paper-card" data-topics="nir,multispectral,calibration,portable">
+                <div class="paper-header">
+                  <span class="paper-year">2020</span>
+                  <span class="paper-journal">Postharvest Biology and Technology, 168, Article 111246</span>
+                </div>
+                <h3>Visible-NIR ‘Point’ Spectroscopy in Postharvest Fruit and Vegetable Assessment: The Science Behind Three Decades of Commercial Use</h3>
+                <div class="paper-authors">Kerry B. Walsh, José Blasco, Manuela Zude-Sasse, &amp; Xudong Sun</div>
+                <ul class="paper-details">
+                  <li><strong>Objective:</strong> Synthesize physics, hardware geometry, stray-light shielding, chemometrics, and validation pitfalls of point Vis–NIR sensors.</li>
+                  <li><strong>Methodology &amp; Tech:</strong> Comprehensive engineering &amp; postharvest validation review covering interactance, reflectance, and transmittance probes.</li>
+                  <li><strong>Major Findings:</strong> Emphasizes fixed optical geometry, sample-level batch validation (no data leakage across scans of one fruit), and temperature/cultivar drift limits.</li>
+                  <li><strong>Relevance to FRUITFULL:</strong> Directly shapes our chamber light-shielding priorities, ambient-light gate, and independent batch validation protocol.</li>
+                  <li><strong>Differences &amp; Limitations:</strong> Commercial systems typically use full short-wave NIR spectrometers (650–1100+ nm) with >500-sample models.</li>
+                </ul>
+                <div class="paper-actions">
+                  <a class="btn btn-sm btn-primary" href="https://doi.org/10.1016/j.postharvbio.2020.111246" target="_blank" rel="noopener">DOI ↗</a>
+                  <button class="btn btn-sm copy-apa-btn" type="button" data-apa="Walsh, K. B., Blasco, J., Zude-Sasse, M., &amp; Sun, X. (2020). Visible-NIR ‘point’ spectroscopy in postharvest fruit and vegetable assessment: The science behind three decades of commercial use. Postharvest Biology and Technology, 168, Article 111246. https://doi.org/10.1016/j.postharvbio.2020.111246">Copy APA Citation</button>
+                </div>
+              </article>
+
+              <!-- Paper 7 -->
+              <article class="paper-card" data-topics="nir,guava,calibration">
+                <div class="paper-header">
+                  <span class="paper-year">2024</span>
+                  <span class="paper-journal">Jurnal Keteknikan Pertanian, 12(2), 230–241</span>
+                </div>
+                <h3>Analisis Kelayakan Penggunaan NIR Spektroskopi untuk Memprediksi Parameter Kematangan Buah Jambu Biji Merah (<em>Psidium guajava</em> L.)</h3>
+                <div class="paper-authors">Rezza Naftari Hartanto &amp; Setyo Pertiwi</div>
+                <ul class="paper-details">
+                  <li><strong>Objective:</strong> Evaluate NIRS + PLSR feasibility for predicting red guava firmness, moisture content, acidity, and sugar–acid ratio across harvest maturity.</li>
+                  <li><strong>Methodology &amp; Tech:</strong> FT-NIR / NIRS spectra processed with MSC and SNV pre-treatments calibrated via PLSR against laboratory physicochemical assays.</li>
+                  <li><strong>Major Findings:</strong> Reported calibration correlations of <em>r</em> = 0.935 (firmness, RPD 2.90), <em>r</em> = 0.88 (moisture), <em>r</em> = 0.816 (acidity), and <em>r</em> = 0.747 (sugar–acid ratio).</li>
+                  <li><strong>Relevance to FRUITFULL:</strong> Establishes laboratory ground-truth parameters needed in our upcoming guava validation campaign.</li>
+                  <li><strong>Differences &amp; Limitations:</strong> Probes deeper NIR overtones (1170–2250 nm range) unavailable on AS7341 (~415–940 nm). <em>Note: Original Crossref title is Indonesian; English translation bracketed in APA list.</em></li>
+                </ul>
+                <div class="paper-actions">
+                  <a class="btn btn-sm btn-primary" href="https://doi.org/10.19028/jtep.012.2.230-241" target="_blank" rel="noopener">DOI ↗</a>
+                  <button class="btn btn-sm copy-apa-btn" type="button" data-apa="Hartanto, R. N., &amp; Pertiwi, S. (2024). Analisis kelayakan penggunaan NIR spektroskopi untuk memprediksi parameter kematangan buah jambu biji merah (Psidium guajava L.) [Feasibility analysis of using NIR spectroscopy to predict ripeness parameters of red guava fruit (Psidium guajava L.)]. Jurnal Keteknikan Pertanian, 12(2), 230–241. https://doi.org/10.19028/jtep.012.2.230-241">Copy APA Citation</button>
+                </div>
+              </article>
+
+              <!-- Paper 8 -->
+              <article class="paper-card" data-topics="nir,guava,calibration">
+                <div class="paper-header">
+                  <span class="paper-year">2018</span>
+                  <span class="paper-journal">Acta Horticulturae, (1210), 43–50</span>
+                </div>
+                <h3>Study on Measuring the Ripeness Level of the ‘Crystal’ Guava Fruit Using NIR (Near Infrared) Spectroscopy</h3>
+                <div class="paper-authors">Usman Ahmad, Yohanes Aris Purwanto, &amp; L. D. Cahyo</div>
+                <ul class="paper-details">
+                  <li><strong>Objective:</strong> Develop non-destructive NIR methodology for grading maturity stages of ‘Crystal’ guava fruit.</li>
+                  <li><strong>Methodology &amp; Tech:</strong> NIR diffuse reflectance spectroscopy paired with multivariate calibration against reference maturity parameters.</li>
+                  <li><strong>Major Findings:</strong> Validated non-destructive separation of Crystal guava ripeness stages via spectral calibration.</li>
+                  <li><strong>Relevance to FRUITFULL:</strong> Supports pairing discrete guava stage categorization (Green / Medium / Ripe) with quantitative maturity progression.</li>
+                  <li><strong>Differences &amp; Limitations:</strong> Full-range NIR spectrometer calibration on Indonesian ‘Crystal’ cultivar vs. low-cost point sensor on local market guavas.</li>
+                </ul>
+                <div class="paper-actions">
+                  <a class="btn btn-sm btn-primary" href="https://doi.org/10.17660/ActaHortic.2018.1210.6" target="_blank" rel="noopener">DOI ↗</a>
+                  <button class="btn btn-sm copy-apa-btn" type="button" data-apa="Ahmad, U., Purwanto, Y. A., &amp; Cahyo, L. D. (2018). Study on measuring the ripeness level of the ‘Crystal’ guava fruit using NIR (near infrared) spectroscopy. Acta Horticulturae, (1210), 43–50. https://doi.org/10.17660/ActaHortic.2018.1210.6">Copy APA Citation</button>
+                </div>
+              </article>
+            </div>
+
+            <h3 style="margin-top: 1.5rem;">Manufacturer Hardware Technical Reference (Separate from Peer-Reviewed Literature)</h3>
+            <article class="paper-card" style="margin-top:0.5rem;">
+              <div class="paper-header">
+                <span class="paper-year">Manufacturer Datasheet</span>
+                <span class="paper-journal">ams OSRAM · Publication DS000504</span>
+              </div>
+              <h3>AS7341: 11-Channel Multi-Spectral Digital Sensor [Technical Datasheet]</h3>
+              <div class="paper-authors">ams OSRAM AG (n.d.)</div>
+              <ul class="paper-details">
+                <li><strong>Electrical &amp; Optical Architecture:</strong> 3.1 × 2.0 × 1.0 mm LGA CMOS photodiode array with 6 parallel 16-bit ADCs, fast-mode I²C interface (up to 400 kHz), programmable gain (0.5× up to 512×), automatic gain adjustment, and 1.8 V core supply (3.3 V breakout-regulated).</li>
+                <li><strong>Spectral Bands &amp; Limits:</strong> 8 narrow visible bands (415, 445, 480, 515, 555, 590, 630, 680 nm), 1 Clear photodiode, 1 NIR photodiode (~900–910 nm), and 1 Flicker detector. Firmware saturates at 65,535 counts under <code>ATIME 100 / ASTEP 999</code>.</li>
+              </ul>
+              <div class="paper-actions">
+                <a class="btn btn-sm btn-primary" href="https://ams-osram.com/products/sensor-solutions/ambient-light-color-spectral-proximity-sensors/ams-as7341-11-channel-spectral-color-sensor" target="_blank" rel="noopener">Product Page ↗</a>
+                <a class="btn btn-sm" href="https://look.ams-osram.com/m/3fcebb1b48b792ca/original/AS7341-DS000504.pdf" target="_blank" rel="noopener">Datasheet PDF ↗</a>
+                <button class="btn btn-sm copy-apa-btn" type="button" data-apa="ams OSRAM. (n.d.). AS7341: 11-channel multi-spectral digital sensor [Data sheet DS000504]. https://ams-osram.com/products/sensor-solutions/ambient-light-color-spectral-proximity-sensors/ams-as7341-11-channel-spectral-color-sensor">Copy APA Citation</button>
+              </div>
+            </article>
+          </section>
+
+          <!-- 9. Research Gap & Contribution -->
+          <section id="research-gap" class="doc-section">
+            <span class="part-tag tag-teal">9 · Research Gap &amp; Project Contribution</span>
+            <h2>Systems Integration Opportunity Identified in Literature</h2>
+            <p>
+              While peer-reviewed literature thoroughly establishes spectral pigment physics, handheld 18-channel agricultural tools (Noguera et al., 2023), laboratory guava fluorescence/imaging systems (Pertiwi et al., 2023; Lin et al., 2025), and benchtop NIR–PLSR calibrations (Ahmad et al., 2018; Hartanto &amp; Pertiwi, 2024), most high-performing guava instrumentation relies on costly laboratory spectrometers, imaging dark-boxes, or multivariate ML calibration requiring laptops. This creates an exploratory engineering opportunity for consumer-facing embedded prototyping.
+            </p>
+            <div class="grid-2" style="margin-top:0.75rem;">
+              <div class="card">
+                <h3>How FRUITFULL Integrates Existing Principles</h3>
+                <ul>
+                  <li>Affordable 10-band <code>AS7341</code> point multispectral sensing on retail shopper budgets.</li>
+                  <li>Sequential White, 890 nm IR, and 395 nm UV illumination inside one compact optical pod.</li>
+                  <li>Standalone embedded <code>ESP32-S3 + 2.8″ TFT</code> unit requiring no external PC during scanning.</li>
+                  <li>Experimental reference-based linear normalization canceling brightness/tilt drift.</li>
+                </ul>
+              </div>
+              <div class="card">
+                <h3>Accessible Point-of-Purchase Design</h3>
+                <ul>
+                  <li>Transparent deterministic IF–ELSE classification with zero ML runtime overhead.</li>
+                  <li>On-device bar-chart visualization alongside plain-language Green / Medium / Ripe indicators and explicit safety gates.</li>
+                  <li>Ergonomic consumer handheld form vision (conceptual render) plus fabricated MDF test box.</li>
+                  <li>Modular architecture structured to expand across fruits, vegetables, grains, and dairy once calibrated.</li>
+                </ul>
+              </div>
+            </div>
+          </section>
+
+          <!-- 10. Scientific Limitations -->
+          <section id="limitations" class="doc-section">
+            <span class="part-tag tag-amber">10 · Scientific Limitations &amp; Scope Boundaries</span>
+            <h2>Explicit Boundaries of Current Evidence</h2>
+            <ul>
+              <li><strong>Literature vs. Prototype Validation:</strong> Cited studies validate underlying optical sensing principles across their specific instruments—they do <em>not</em> independently validate FRUITFULL’s exact hardware configuration, ratios, or threshold boundaries.</li>
+              <li><strong>No Transfer Without Recalibration:</strong> Guava-specific calibration ratios (<code>0.499 / 0.789</code> and <code>0.785 / 1.017</code>) apply only to the documented preliminary guava specimens and cannot be applied directly to mangoes, apples, bananas, or other foods.</li>
+              <li><strong>Sample Size &amp; Ground Truth Gaps:</strong> Larger multi-batch reference datasets paired with independent laboratory measurements (refractometry °Brix, firmness penetrometry, moisture, acidity) and formal repeatability trials are required.</li>
+              <li><strong>Instrument Class Limits:</strong> The <code>AS7341</code> is a discrete 10-channel point multispectral sensor (~415–910 nm)—not a hyperspectral imaging camera and not a full-range laboratory NIR spectrometer (missing deep 1450–2250 nm chemical bands).</li>
+              <li><strong>Safety &amp; Ripening-Treatment Disclaimer:</strong> The current prototype <strong>cannot</strong> conclusively detect prior artificial ripening chemicals (e.g., calcium carbide vs. permitted ethylene), does <strong>not</strong> certify food safety or contaminant absence, and publishes no unsupported accuracy percentages.</li>
+            </ul>
+          </section>
+
+          <!-- 11. APA References & Verification Log -->
+          <section id="apa-references" class="doc-section">
+            <span class="part-tag tag-blue">11 · References (APA 7th Edition)</span>
+            <h2>Verified Alphabetical Reference List &amp; Verification Log</h2>
+            <p>
+              All references below were verified against Crossref API records and official publisher documentation prior to publication. Full BibTeX and tabular mappings are available in <a href="references/references.bib"><code>references/references.bib</code></a> and <a href="references/research-mapping.csv"><code>references/research-mapping.csv</code></a>.
+            </p>
+
+            <h3>Peer-Reviewed Journal &amp; Proceedings References (Alphabetical)</h3>
+            <ol class="apa-list">
+              <li>Ahmad, U., Purwanto, Y. A., &amp; Cahyo, L. D. (2018). Study on measuring the ripeness level of the ‘Crystal’ guava fruit using NIR (near infrared) spectroscopy. <em>Acta Horticulturae</em>, <em>(1210)</em>, 43–50. <a href="https://doi.org/10.17660/ActaHortic.2018.1210.6" target="_blank" rel="noopener">https://doi.org/10.17660/ActaHortic.2018.1210.6</a></li>
+              <li>Hartanto, R. N., &amp; Pertiwi, S. (2024). Analisis kelayakan penggunaan NIR spektroskopi untuk memprediksi parameter kematangan buah jambu biji merah (<em>Psidium guajava</em> L.) [Feasibility analysis of using NIR spectroscopy to predict ripeness parameters of red guava fruit (<em>Psidium guajava</em> L.)]. <em>Jurnal Keteknikan Pertanian</em>, <em>12</em>(2), 230–241. <a href="https://doi.org/10.19028/jtep.012.2.230-241" target="_blank" rel="noopener">https://doi.org/10.19028/jtep.012.2.230-241</a></li>
+              <li>Lin, S., Yan, K., Sun, Z., Zhang, Z., Lan, Y., Wang, L., &amp; Zhang, Y. (2025). Non-destructive prediction of soluble solids content and firmness and maturity determination of guava fruit using color and fluorescence imaging. <em>Postharvest Biology and Technology</em>, <em>227</em>, Article 113620. <a href="https://doi.org/10.1016/j.postharvbio.2025.113620" target="_blank" rel="noopener">https://doi.org/10.1016/j.postharvbio.2025.113620</a></li>
+              <li>Merzlyak, M. N., Solovchenko, A. E., &amp; Gitelson, A. A. (2003). Reflectance spectral features and non-destructive estimation of chlorophyll, carotenoid and anthocyanin content in apple fruit. <em>Postharvest Biology and Technology</em>, <em>27</em>(2), 197–211. <a href="https://doi.org/10.1016/S0925-5214(02)00066-2" target="_blank" rel="noopener">https://doi.org/10.1016/S0925-5214(02)00066-2</a></li>
+              <li>Noguera, M., Millan, B., &amp; Andújar, J. M. (2023). New, low-cost, hand-held multispectral device for in-field fruit-ripening assessment. <em>Agriculture</em>, <em>13</em>(1), Article 4. <a href="https://doi.org/10.3390/agriculture13010004" target="_blank" rel="noopener">https://doi.org/10.3390/agriculture13010004</a></li>
+              <li>Pertiwi, S., Hutomo, A. S. F., &amp; Widodo, S. (2023). Non-destructive estimation of maturity level of ‘Crystal’ guava fruit by means of fluorescence spectroscopy. <em>INMATEH – Agricultural Engineering</em>, <em>71</em>(3), 115–123. <a href="https://doi.org/10.35633/inmateh-71-09" target="_blank" rel="noopener">https://doi.org/10.35633/inmateh-71-09</a></li>
+              <li>Walsh, K. B., Blasco, J., Zude-Sasse, M., &amp; Sun, X. (2020). Visible-NIR ‘point’ spectroscopy in postharvest fruit and vegetable assessment: The science behind three decades of commercial use. <em>Postharvest Biology and Technology</em>, <em>168</em>, Article 111246. <a href="https://doi.org/10.1016/j.postharvbio.2020.111246" target="_blank" rel="noopener">https://doi.org/10.1016/j.postharvbio.2020.111246</a></li>
+              <li>Ziosi, V., Noferini, M., Fiori, G., Tadiello, A., Trainotti, L., Casadoro, G., &amp; Costa, G. (2008). A new index based on vis spectroscopy to characterize the progression of ripening in peach fruit. <em>Postharvest Biology and Technology</em>, <em>49</em>(3), 319–329. <a href="https://doi.org/10.1016/j.postharvbio.2008.01.017" target="_blank" rel="noopener">https://doi.org/10.1016/j.postharvbio.2008.01.017</a></li>
+            </ol>
+
+            <h3 style="margin-top: 1.25rem;">Manufacturer Technical Documentation</h3>
+            <ul class="apa-list" style="list-style:none; padding-left:0;">
+              <li>ams OSRAM. (n.d.). <em>AS7341: 11-channel multi-spectral digital sensor</em> [Data sheet DS000504]. <a href="https://ams-osram.com/products/sensor-solutions/ambient-light-color-spectral-proximity-sensors/ams-as7341-11-channel-spectral-color-sensor" target="_blank" rel="noopener">Product Page</a> · <a href="https://look.ams-osram.com/m/3fcebb1b48b792ca/original/AS7341-DS000504.pdf" target="_blank" rel="noopener">Official Datasheet PDF</a></li>
+            </ul>
+
+            <div class="callout" style="margin-top: 1rem;">
+              <strong>Bibliographic Corrections Applied After Crossref Audit:</strong>
+              <ul style="margin:0.4rem 0 0; padding-left:1.15rem;">
+                <li><strong>Hartanto &amp; Pertiwi (2024):</strong> Restored original registered Indonesian article title (<em>Analisis kelayakan penggunaan NIR spektroskopi…</em>) with bracketed English translation per APA 7th edition rules for non-English works.</li>
+                <li><strong>Pertiwi et al. (2023):</strong> Confirmed correct spelling <code>Pertiwi, S.</code> and Volume <code>71(3)</code> via publisher <em>INMATEH</em> / IPB University records (noting Crossref metadata omits Vol/Issue and misspells <code>PERTIW</code>).</li>
+                <li><strong>Noguera et al. (2023):</strong> Confirmed <code>Millan</code> (without diacritic on Crossref/MDPI record; online date Dec 20, 2022 under 2023 Vol. 13 Issue 1 Article 4).</li>
+                <li><strong>Ahmad et al. (2018):</strong> Formatted <code>1210</code> cleanly as the <em>Acta Horticulturae</em> issue/series number <code>(1210)</code>.</li>
+              </ul>
+            </div>
+          </section>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>Research &amp; Scientific Foundation · FRUITFULL · <a href="https://makerspace.iitd.ac.in/About.html" target="_blank" rel="noopener">IIT Delhi Makerspace</a></span>
+      <span><a href="index.html">Overview</a> · <a href="workshop.html">Part I: Workshop Learnings</a> · <a href="project.html">Part II: Team Magenta Project</a></span>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
